@@ -4,12 +4,34 @@ Makes playable [OpenTTD](https://www.openttd.org) scenarios of real places from 
 under their local names, industries at real and historical sites, bridges where there are real ones. It drives an
 unmodified OpenTTD 16.0; the finished maps need nothing but the game and one small graphics file.
 
-![Budapest in the game](docs/budapest.png)
+![Budapest: the Danube with its bridges, Margit-sziget, the Parliament and the castle](docs/budapest.webp)
 
-Two examples are included: `hungary` (1024x1024, with everything in it, below) and `slovenia` (512x512, with sea and Alps).
-`hungary-512` is Hungary again at 1 km per tile.
+## Examples
 
-![The map of Hungary](docs/hungary.jpg)
+### Hungary
+
+`hungary`, 1024x1024 tiles at 0.5 km: 158 towns, 458 industries, famous buildings, vineyards and steppe. `hungary-512` is the same
+area at 1 km per tile.
+
+![The whole map of Hungary](docs/hungary.webp)
+
+### Slovenia
+
+`slovenia`, 512x512 tiles at 0.5 km: 42 towns between the Alps and the Adriatic. A smaller example, to start from.
+
+![The whole map of Slovenia](docs/slovenia.webp)
+
+Ljubljana, with the Sava north of it:
+
+![Ljubljana](docs/ljubljana.webp)
+
+Piran on its headland:
+
+![Piran and the coast](docs/piran.webp)
+
+Triglav and the Julian Alps:
+
+![Triglav and the Julian Alps](docs/triglav.webp)
 
 ## Make a map of your own area
 
@@ -49,11 +71,11 @@ here to the OpenTTD project: it does not accept work made with an LLM.
 |---|---|
 | The program and everything not named below | [GPL-2.0](LICENSE), version 2 only, like OpenTTD |
 | The drawings: `newgrf/objects.png` and `newgrf/realmap-objects.grf` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `regions/*/plan.yaml`, `docs/hungary.jpg`, and the maps you make | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
+| `regions/*/plan.yaml`, `docs/hungary.webp`, `docs/slovenia.webp`, and the maps you make | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
 
 Copyright (C) 2026 SirArep. The program comes without any warranty; see the license.
 
-`docs/budapest.png` shows the game with the [OpenGFX](https://github.com/OpenTTD/OpenGFX) graphics (GPL-2.0). `setup.sh` downloads OpenTTD and OpenGFX from
+The other pictures in `docs/` show the game with the [OpenGFX](https://github.com/OpenTTD/OpenGFX) graphics (GPL-2.0). `setup.sh` downloads OpenTTD and OpenGFX from
 their own site; they are not part of this repository.
 
 ### Data
