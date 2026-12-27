@@ -28,18 +28,21 @@ riverfronts:
     bridges: {Margit híd: 546, Széchenyi lánchíd: 549}   # name as in OpenStreetMap: its row
     centre: [553, 471]       # the main half of the city
     other: [548, 447]        # the other half
-    share: 0.86              # of the people live in the main half
+    share: 0.9               # of the people live in the main half
+    tunnel: {bridge: Széchenyi lánchíd, mouths: [445, 443]}   # y of both ends, near one first; optional
 ```
 
 - Bridges at least three rows apart, so that a block of houses fits between them.
 - Towns grow over their bridges, so give the main half more than its real share, and check the houses on each bank.
 - The program prefers builds where the main half stays the bigger one.
+- `tunnel:` builds a road tunnel straight on from a bridge. It needs a hill of `terrain_by_hand` above it, with a long top:
+  the ground must be equally high at both mouths, and rise by one level over the whole width of the tile there.
 
 ## Ground for stations
 
 Players want their big terminus where the real one is, and find the place built over. `stations:` keeps it free: a yard for
-the platforms, a throat for the switches, and a way out of the city, all level, covered with grey "railway land". Towns
-cannot build on it; players clear it for nothing. This makes the `-rail` maps.
+the platforms, a throat for the switches, and a way out of the city, covered with grey "railway land". The yard is level,
+the way out follows the land gently. Towns cannot build on it; players clear it for nothing. This makes the `-rail` maps.
 
 ```yaml
 stations:                    # tiles counted from the town's centre
@@ -49,8 +52,15 @@ crossings:                   # strips to both banks where the player can build a
 ```
 
 `along`: the direction of the tracks. `tracks`: first and last, across. `from`: the closed end of the platforms, `to`: end
-of the way out. `streets`: where streets cross the way out. `beside`: streets along the yard. `up: 1`: one level higher,
-where the ground rises anyway; needless earthworks look bad.
+of the way out. `streets`: where streets cross the way out. `beside`: streets along the yard. `up: 1`, for crossings only:
+one level higher, where the ground rises anyway; needless earthworks look bad.
+
+`tunnel: [17, 20]` on a station: the two ends of a tunnel that the player can build on the way out. The ground on top stays
+free. It needs a hill of `terrain_by_hand` with a long top, at least as wide as the two tracks and one tile more on each side.
+
+People know their hills and tunnels. Compare the real height and length with the map before drawing them: most city
+tunnels are shorter than one tile, so make them as short as the hill allows (three or four tiles), and the hill no higher
+than it is.
 
 Only reserve. Building the tracks, stations or railway bridges is the player's game. Two to four stations in the biggest
 city and one or two in the next ones are enough.

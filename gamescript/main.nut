@@ -32,6 +32,7 @@ class RealmapBuilder extends GSController {
 	function SweepBridges(t);
 	function OtherHalf(t);
 	function BuildFront(t);
+	function BuildTunnel(r);
 	function BuildStreets(streets);
 	function AddHalf(t, id);
 	function Streets(t, most);
@@ -339,6 +340,7 @@ function RealmapBuilder::Streets(t, most)
 			if (GSMap.IsValidTile(a + d) && GSRoad.AreRoadTilesConnected(a, a + d)) next.append(a + d);
 		}
 		if (GSBridge.IsBridgeTile(a)) next.append(GSBridge.GetOtherBridgeEnd(a));
+		if (GSTunnel.IsTunnelTile(a)) next.append(GSTunnel.GetOtherTunnelEnd(a));
 		foreach (n in next) {
 			if (n in seen) continue;
 			seen[n] <- true;
@@ -468,6 +470,7 @@ function RealmapBuilder::BuildFront(t)
 			this.Report("setting", "riverfront road " + r[0] + "," + r[1], GSError.GetLastErrorString());
 		}
 	}
+	local behind = "tunnel" in t.front ? this.BuildTunnel(t.front.tunnel) : -1;
 	local tile = this.Spiral(GSMap.GetTileIndex(t.front.other[0], t.front.other[1]), 4, function(tile) : (t) {
 		return GSTown.FoundTown(tile, GSTown.TOWN_SIZE_SMALL, t.city, t.layout, "Half " + t.key);
 	});
@@ -480,7 +483,28 @@ function RealmapBuilder::BuildFront(t)
 	if (!this.Connect(GSMap.GetTileIndex(middle.x, middle.b + 1), t) || !this.Connect(GSMap.GetTileIndex(middle.x, middle.a - 1), half)) {
 		this.Report("setting", "riverfront streets of " + t.name, "not connected");
 	}
+	if (behind >= 0 && !this.Connect(behind, half)) this.Report("setting", "road tunnel of " + t.name, "not connected");
 	return half;
+}
+
+/* A road tunnel on from a bridge: [row, its street, near mouth, far mouth]. Returns the road tile behind it, or -1. */
+function RealmapBuilder::BuildTunnel(r)
+{
+	local street = GSMap.GetTileIndex(r[0], r[1]);
+	local mouth = GSMap.GetTileIndex(r[0], r[2]);
+	local behind = GSMap.GetTileIndex(r[0], r[3] - 1);
+	for (local y = r[3] - 1; y < r[1]; y++) {
+		local tile = GSMap.GetTileIndex(r[0], y);
+		if (GSTile.IsHouseTile(tile)) GSTile.DemolishTile(tile);
+	}
+	if (GSTunnel.GetOtherTunnelEnd(mouth) != GSMap.GetTileIndex(r[0], r[3]) || !GSTunnel.BuildTunnel(GSVehicle.VT_ROAD, mouth)) {
+		this.Report("setting", "road tunnel at " + r[0] + "," + r[2], GSError.GetLastErrorString());
+		return -1;
+	}
+	/* In two parts: one long road would run over the hill. */
+	local before = GSMap.GetTileIndex(r[0], r[2] + 1);
+	if (!this.RoadTo(street, before) || !this.RoadTo(before, mouth) || !this.RoadTo(behind, GSMap.GetTileIndex(r[0], r[3]))) this.Report("setting", "road to the tunnel at " + r[0] + "," + r[2], GSError.GetLastErrorString());
+	return behind;
 }
 
 /* The streets around and across the ground kept for stations, joined to the nearest town. */

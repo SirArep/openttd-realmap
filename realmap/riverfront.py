@@ -48,6 +48,12 @@ def shape(spec: dict, heights, water, courses, number: dict[str, int]):
     for x, y, x2, y2 in roads:
         flat[min(x, x2):max(x, x2) + 2, min(y, y2):max(y, y2) + 2] = True
     h[flat] = level
+    build = {}
+    if "tunnel" in spec:  # a road tunnel straight on from a bridge, under a hill of terrain_by_hand
+        (near, far), (x, a) = spec["tunnel"]["mouths"], next((x, a) for name, x, a, _ in spans if name == spec["tunnel"]["bridge"])
+        ramp = np.s_[x:x + 2, near:a - 1]  # as high on both sides, or a street would climb it at a slant
+        h[ramp] = h[ramp].min(0)
+        build["tunnel"] = [x, a - 2, near, far]
     h = terrain.limit_slopes(h)
     wet &= river | water  # nothing new outside the design
 
@@ -71,5 +77,5 @@ def shape(spec: dict, heights, water, courses, number: dict[str, int]):
         else:
             courses = np.concatenate((courses[~old], new, rest))
 
-    build = {"spans": spans, "roads": [list(map(int, r)) for r in roads], "other": spec["other"], "park": park, "share": spec.get("share")}
+    build |= {"spans": spans, "roads": [list(map(int, r)) for r in roads], "other": spec["other"], "park": park, "share": spec.get("share")}
     return h, wet, courses, build

@@ -40,6 +40,11 @@ def test_hill_rises_one_level_a_tile():
     assert abs(np.diff(h.astype(int), axis=0)).max() == 1 and abs(np.diff(h.astype(int), axis=1)).max() == 1
 
 
+def test_a_long_hill_has_even_slopes():
+    h = terrain.hill(np.full((32, 32), 3, np.uint8), np.zeros((32, 32), bool), 10, 16, 5, 14, 16)
+    assert (h[10:16, 16:18] == 5).all() and (h[10:16, 15] == 4).all() and (h[10:16, 18] == 4).all() and (h[10:16, 14] == 3).all()
+
+
 def test_only_wide_rivers_are_never_crossed():
     real, q = {"River": Course([(x, 64.5) for x in range(0, 128)])}, np.array([[60.5, 60.5], [60.5, 70.5]])
     town, built = city()

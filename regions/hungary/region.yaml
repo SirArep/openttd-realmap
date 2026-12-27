@@ -40,31 +40,36 @@ riverfronts:            # rivers designed by hand, in tiles of this map (x runs 
     island: [540, 545]  # Margit-sziget
     arm: {name: Ráckevei (Soroksári)-Duna, row: 566, to: 482}  # Csepel starts below the last bridge
     bridges: {Árpád híd: 539, Margit híd: 546, Széchenyi lánchíd: 549, Erzsébet híd: 552, Szabadság híd: 555, Petőfi híd: 558, Rákóczi híd: 562}
+    tunnel: {bridge: Széchenyi lánchíd, mouths: [445, 443]}  # the Alagút, a road tunnel straight on from the bridge
     centre: [553, 471]  # Pest
     other: [548, 447]   # Buda
-    share: 0.86         # of the people live in Pest
+    share: 0.9          # of the people live in Pest
 stations:               # ground kept free for the player's stations. All numbers are tiles from the town's centre.
                         # tracks: first and last, across; from: at the platforms' closed end; to: end of the way out;
                         # streets: across the way out; beside: along the yard. x runs south-west, y south-east
-  Budapest Nyugati: {town: Budapest, along: x, tracks: [-7, -2], from: -7, to: -33, streets: [-21], beside: [-1], up: 1}
+                        # tunnel: where the player's tunnel starts and ends, under a hill of terrain_by_hand
+  Budapest Nyugati: {town: Budapest, along: x, tracks: [-7, -2], from: -7, to: -33, streets: [-21], beside: [-1]}
   Budapest Keleti: {town: Budapest, along: y, tracks: [-3, 2], from: 8, to: 39, streets: [23], beside: [-4, 3]}
-  Budapest Déli: {town: Budapest, along: x, tracks: [-21, -18], from: 0, to: 32, streets: [14, 23]}
+  Budapest Déli: {town: Budapest, along: x, tracks: [-21, -18], from: 0, to: 41, streets: [15, 25], tunnel: [17, 20]}
   Wien Hauptbahnhof: {town: Wien, along: y, tracks: [6, 11], from: 12, to: 40, streets: [28], beside: [5]}
   Wien Westbahnhof: {town: Wien, along: x, tracks: [-12, -8], from: 10, to: 30, streets: [24], beside: [-7]}
   Kraków Główny: {town: Kraków, along: x, tracks: [-2, 3], from: -12, to: -32, beside: [-3, 4]}
   Kraków Płaszów: {town: Kraków, along: y, tracks: [8, 11], from: 16, to: 32}
 crossings:              # strips kept free on both banks for the player's own railway bridges; numbers as above
-                        # up: 1 puts a strip, or a station's way out, one level higher
+                        # up: 1 puts a strip one level higher
   Déli összekötő híd: {town: Budapest, along: y, tracks: [10, 11], from: -17, to: 27, streets: [-10, 9, 18]}
   Északi összekötő híd: {town: Budapest, along: y, tracks: [-23, -22], from: -39, to: -6, streets: [-14], up: 1}
-terrain_by_hand:        # small hills: x, y, level
+terrain_by_hand:        # small hills: x, y, level; for a long top also its last x, y
   Széchenyi-hegy: [562, 440, 9]  # the real one is right at the edge of Buda
+  Kis-Gellért-hegy: [571, 450, 4, 572, 453]  # over the railway tunnel out of Déli
+  Gellért-hegy: [571, 454, 5]   # its higher neighbour, towards the river
+  Várhegy: [549, 444, 4, 552, 444]  # Castle Hill, over the Alagút
 dams:                   # where a river drops one level, with a lock for ships: [longitude, latitude]; from the mouth up
   Bős: {river: Danube, at: [17.54, 47.88]}
   Kisköre: {river: Tisza, at: [20.51, 47.49]}
 landmarks:              # famous buildings, from newgrf/realmap-objects.grf. at: longitude, latitude; tile: puts it by hand
   Országház: {at: [19.046, 47.507], tile: [547, 460], design: parliament}  # between Margit híd and Lánchíd
-  Budavári palota: {at: [19.040, 47.496], tile: [550, 457], design: buda_castle}
+  Budavári palota: {at: [19.040, 47.496], tile: [550, 444], design: buda_castle}  # on Várhegy
   Esztergomi bazilika: {at: [18.736, 47.799], design: esztergom}
   Pannonhalma: {at: [17.761, 47.553], design: pannonhalma, high: true}
   Debreceni nagytemplom: {at: [21.624, 47.532], design: debrecen}

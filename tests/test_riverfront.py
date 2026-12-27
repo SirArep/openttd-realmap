@@ -16,7 +16,7 @@ def test_all_bridges_cross_the_same_width_from_level_banks():
     h[water] = 4
     courses = np.array([(x + 0.5, 52.0 + x // 16 * 8 - 24, 0, 1) for x in range(n)])
     spec = {"river": "R", "start": [40, 42], "end": [66, 58], "width": 4, "island": [43, 46],
-            "bridges": {"A": 42, "B": 48, "C": 52, "D": 60}, "centre": [55, 70], "other": [50, 35]}
+            "bridges": {"A": 42, "B": 48, "C": 52, "D": 60}, "centre": [55, 70], "other": [50, 35], "tunnel": {"bridge": "B", "mouths": [38, 36]}}
     h2, wet, line, build = riverfront.shape(spec, h, water, courses, {"R": 0})
     for _, x, a, b in build["spans"]:
         assert wet[x, a + 1:b].all() and b - a == 5 and not wet[x, a] and not wet[x, b]
@@ -27,3 +27,6 @@ def test_all_bridges_cross_the_same_width_from_level_banks():
     for x, y, x2, y2 in build["roads"]:
         assert not wet[min(x, x2):max(x, x2) + 1, min(y, y2):max(y, y2) + 1].any()
     assert label(wet[39:68], np.ones((3, 3)))[1] == 1
+    x, street, near, far = build["tunnel"]
+    assert (x, near, far) == (48, 38, 36) and street == next(a for _, row, a, _ in build["spans"] if row == 48) - 2
+    assert (h2[48, near:street + 1] == h2[49, near:street + 1]).all()  # no slant on the way up

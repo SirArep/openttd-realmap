@@ -24,7 +24,8 @@ Contents: [Map](#map), [Terrain](#terrain), [Surface](#surface), [Rivers](#river
 - `smooth`: blurs the terrain by so many tiles. 0.6 keeps shapes, 1.0 gives more building land.
 - `max_level`: up to 255 in the game; 90 is plenty.
 - `terrain_by_hand: {Name: [x, y, level]}` raises a small hill that is too narrow for the data, such as the one with the
-  castle or the transmitter.
+  castle or the transmitter. `[x, y, level, x2, y2]` gives it a long top. Check it against the real height first: level 1
+  is the lowest land of the map, and each level is `metres_per_level` higher.
 
 Sea is where the elevation data says 0 or less. The sea and islands need no setting. Land below sea level, as in the
 Netherlands, would be flooded; that needs a change in `realmap/terrain.py` first.

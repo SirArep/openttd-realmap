@@ -45,16 +45,17 @@ anywhere else, so without a dam broad rivers stay level from end to end.
 railways (`-rail`) or not. `--only open` or `--only rail` builds half of them; both can run side by side.
 `stations:` keeps ground free for the player's stations in big cities (Budapest, Wien, Kraków): a yard, room
 for switches and a way out, covered with "railway land" from the same file. Towns cannot build on
-it, players clear it for nothing. `crossings:` does the same for strips to the banks of a river, where
+it, players clear it for nothing. The yard is level; the way out follows the land, one level a tile at most and never
+two slopes in a row. `tunnel:` leaves room for the player's tunnel under a hill. `crossings:` does the same for strips to the banks of a river, where
 players can build railway bridges. All its numbers count from the town's centre.
 Cities are drawn moved and at another size than they have, so real towers and industries near one are
 placed as seen from it (`realmap/nearby.py`): same direction, inside or outside of it, same bank.
 `python -m realmap resite <region>` does this for the industries in an existing plan.yaml; those
-marked `why: placed by hand` stay. `terrain_by_hand:` raises small hills.
+marked `why: placed by hand` stay. `terrain_by_hand:` raises small hills, with a pointed or a long top.
 `names:` under `towns:` replaces GeoNames spellings, so that places abroad have their local names.
 `always:` under `towns:` in region.yaml names small places that must be on the map.
 `riverfronts:` holds hand-designed rivers through a city, so far for Budapest: an even Danube
-with its seven bridges and Margit-sziget (`realmap/riverfront.py`).
+with its seven bridges, Margit-sziget and the Alagút, a road tunnel on from the Lánchíd (`realmap/riverfront.py`).
 Towns stay on their real side of each river (`realmap/banks.py`), and big ones spread over both
 banks like the real built-up land. Bridges look like the real ones where Wikidata, OpenStreetMap
 or `bridges:` in region.yaml knows the type; the rest are plain concrete. Bridges are built only where

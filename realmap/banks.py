@@ -137,6 +137,8 @@ def use_front(town: dict, front: dict, river: str, crossings: list[dict]) -> Non
         town["spans"].append({"group": group, "along": 0, "design": design(real), "course": [(0, (x, (a + b) / 2))]})
         spans.append({"x": int(x), "a": int(a), "b": int(b), "group": group})
     town["front"] = {"spans": spans, "roads": front["roads"], "other": list(front["other"])}
+    if "tunnel" in front:
+        town["front"]["tunnel"] = front["tunnel"]
 
 
 def match_designs(built: list[tuple], crossings: list[dict]) -> list[int]:

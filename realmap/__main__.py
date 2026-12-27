@@ -172,6 +172,9 @@ def famous(region: Region, heights, water, towns, planned, land, nearby):
         front = t.get("front") or {}
         for x, y, x2, y2 in front.get("roads", ()):
             taken[min(x, x2):max(x, x2) + 1, min(y, y2):max(y, y2) + 1] = True
+        if "tunnel" in front:
+            x, street, near, far = front["tunnel"]
+            taken[x, near:street + 1] = taken[x, far - 1:far + 1] = True
         if "park" in t:
             taken |= t["park"]
     for i in planned:
@@ -194,8 +197,8 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
     here = located(region, p["towns"])
     metres, cover, heights, water, here, sites_for_bridges, nearby, locks = layers(region, here)
     planned = located(region, p.get("industries", []))
-    for x, y, level in ((c.get("terrain_by_hand") or {}).values()):
-        heights = terrain.hill(heights, water, x, y, level)
+    for spot in (c.get("terrain_by_hand") or {}).values():
+        heights = terrain.hill(heights, water, *spot)
     land = None
     if reserve:
         heights, land = stations(region, heights, water, here)

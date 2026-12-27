@@ -19,10 +19,11 @@ def limit_slopes(h: np.ndarray) -> np.ndarray:
     return h.astype(np.uint8)
 
 
-def hill(h: np.ndarray, water: np.ndarray, x: int, y: int, level: int) -> np.ndarray:
-    """Raise the ground to a small level top at tile (x, y), with slopes down to what is there."""
+def hill(h: np.ndarray, water: np.ndarray, x: int, y: int, level: int, x2: int | None = None, y2: int | None = None) -> np.ndarray:
+    """Raise the ground to a level top at tile (x, y), or from there to (x2, y2), with slopes down to what is there."""
+    x2, y2 = x if x2 is None else x2, y if y2 is None else y2
     i, j = np.ogrid[:h.shape[0], :h.shape[1]]
-    away = np.maximum(np.maximum(x - i, i - x - 1), 0) + np.maximum(np.maximum(y - j, j - y - 1), 0)
+    away = np.maximum(np.maximum(x - i, i - x2 - 1), 0) + np.maximum(np.maximum(y - j, j - y2 - 1), 0)
     out = np.maximum(h.astype(int), level - away)
     if (out != h)[water].any():
         raise ValueError(f"a hill at {x}, {y} would reach into a river")
