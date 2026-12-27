@@ -1,0 +1,210 @@
+# The map is a square turned by 45 degrees, so that north is at the top in the game.
+name: Hungary
+centre: [19.49, 47.47]  # longitude, latitude
+size: [1024, 1024]      # tiles along the upper left and upper right edges (powers of two)
+km_per_tile: 0.5
+north: top              # or "upper right": covers an upright rectangle instead
+climate: temperate
+start_year: 1950
+seed: 1
+terrain:
+  metres_per_level: 30  # smaller = steeper, more dramatic hills
+  smooth: 0.6           # tiles; higher = flatter building land
+  max_level: 90
+rivers:
+  min_km: 90            # shorter rivers are left out (length inside the wider map area)
+  wide_from: 0.8        # share of open water along a river that makes it three tiles wide (the Danube)
+  two_wide: {Tisza: [21.41, 48.12]}  # from here to the mouth: below the Bodrog, at Tokaj
+  also: [Kettős-Körös, Bodrog]  # shorter ones wanted anyway, by OpenStreetMap name
+  arms: [Szentendrei-Duna, Ráckevei (Soroksári)-Duna]  # kept apart from the main river, to show the island
+  skip: [Криваја, Piesting, Dudváh]  # end in canals or small streams
+bridges:                # how bridges are built, where Wikidata does not say or picks another word
+  Megyeri híd: cable-stayed
+  Tomori Pál híd: cable-stayed      # extradosed
+  Pentele híd: arch
+  Prístavný most: truss
+  Andreas-Maurer-Brücke: cable-stayed
+  Варадински Мост: beam             # its predecessor was a cantilever
+  Margit híd: arch
+  Mária Valéria híd: arch           # trusses with arched tops
+  Belvárosi híd: arch
+  Old town bridge: arch             # the same, in Wikidata
+  Türr István híd: truss
+  Beszédes József híd: truss
+riverfronts:            # rivers designed by hand, in tiles of this map (x runs south-west, y south-east)
+  Budapest:
+    river: Danube
+    start: [538, 448]   # first row of the design and its first water tile
+    end: [564, 470]
+    width: 4
+    island: [540, 545]  # Margit-sziget
+    arm: {name: Ráckevei (Soroksári)-Duna, row: 566, to: 482}  # Csepel starts below the last bridge
+    bridges: {Árpád híd: 539, Margit híd: 546, Széchenyi lánchíd: 549, Erzsébet híd: 552, Szabadság híd: 555, Petőfi híd: 558, Rákóczi híd: 562}
+    centre: [553, 471]  # Pest
+    other: [548, 447]   # Buda
+    share: 0.86         # of the people live in Pest
+stations:               # ground kept free for the player's stations. All numbers are tiles from the town's centre.
+                        # tracks: first and last, across; from: at the platforms' closed end; to: end of the way out;
+                        # streets: across the way out; beside: along the yard. x runs south-west, y south-east
+  Budapest Nyugati: {town: Budapest, along: x, tracks: [-7, -2], from: -7, to: -33, streets: [-21], beside: [-1], up: 1}
+  Budapest Keleti: {town: Budapest, along: y, tracks: [-3, 2], from: 8, to: 39, streets: [23], beside: [-4, 3]}
+  Budapest Déli: {town: Budapest, along: x, tracks: [-21, -18], from: 0, to: 32, streets: [14, 23]}
+  Wien Hauptbahnhof: {town: Wien, along: y, tracks: [6, 11], from: 12, to: 40, streets: [28], beside: [5]}
+  Wien Westbahnhof: {town: Wien, along: x, tracks: [-12, -8], from: 10, to: 30, streets: [24], beside: [-7]}
+  Kraków Główny: {town: Kraków, along: x, tracks: [-2, 3], from: -12, to: -32, beside: [-3, 4]}
+  Kraków Płaszów: {town: Kraków, along: y, tracks: [8, 11], from: 16, to: 32}
+crossings:              # strips kept free on both banks for the player's own railway bridges; numbers as above
+                        # up: 1 puts a strip, or a station's way out, one level higher
+  Déli összekötő híd: {town: Budapest, along: y, tracks: [10, 11], from: -17, to: 27, streets: [-10, 9, 18]}
+  Északi összekötő híd: {town: Budapest, along: y, tracks: [-23, -22], from: -39, to: -6, streets: [-14], up: 1}
+terrain_by_hand:        # small hills: x, y, level
+  Széchenyi-hegy: [562, 440, 9]  # the real one is right at the edge of Buda
+dams:                   # where a river drops one level, with a lock for ships: [longitude, latitude]; from the mouth up
+  Bős: {river: Danube, at: [17.54, 47.88]}
+  Kisköre: {river: Tisza, at: [20.51, 47.49]}
+landmarks:              # famous buildings, from newgrf/realmap-objects.grf. at: longitude, latitude; tile: puts it by hand
+  Országház: {at: [19.046, 47.507], tile: [547, 460], design: parliament}  # between Margit híd and Lánchíd
+  Budavári palota: {at: [19.040, 47.496], tile: [550, 457], design: buda_castle}
+  Esztergomi bazilika: {at: [18.736, 47.799], design: esztergom}
+  Pannonhalma: {at: [17.761, 47.553], design: pannonhalma, high: true}
+  Debreceni nagytemplom: {at: [21.624, 47.532], design: debrecen}
+  Szegedi dóm: {at: [20.149, 46.249], design: szeged}
+  Egri vár: {at: [20.379, 47.904], design: eger}
+  Stephansdom: {at: [16.373, 48.208], design: stephansdom}
+  Riesenrad: {at: [16.396, 48.217], design: riesenrad}
+  Schönbrunn: {at: [16.312, 48.185], design: schonbrunn}
+  Bratislavský hrad: {at: [17.100, 48.142], design: bratislava}
+  Spišský hrad: {at: [20.768, 49.000], design: spis, high: true}
+  Dóm svätej Alžbety: {at: [21.258, 48.720], design: kosice}
+  Wawel: {at: [19.935, 50.054], design: wawel}
+  Uhrturm: {at: [15.437, 47.074], design: graz}
+  Catedrala Mitropolitană: {at: [21.224, 45.751], design: timisoara}
+  Petrovaradin: {at: [19.863, 45.253], design: petrovaradin}
+  Паланок: {at: [22.688, 48.432], design: palanok}
+landscape:              # covers that anything can be built over. Places: longitude, latitude, km around it
+  vineyards:            # real ones, from OpenStreetMap
+    Tokaj: [21.35, 48.22, 18]
+    Pannonhalma: [17.76, 47.55, 9]
+    Zala: [17.05, 46.75, 14]
+    Eger: [20.38, 47.90, 14]
+    Mátra: [19.93, 47.80, 14]
+    Villány: [18.42, 45.87, 14]
+    Szekszárd: [18.68, 46.33, 13]
+    Badacsony: [17.50, 46.82, 12]
+    Balatonfüred: [17.88, 46.95, 13]
+    Somló: [17.37, 47.14, 4]
+    Sopron: [16.65, 47.66, 8]
+    Neusiedler See: [16.75, 47.85, 20]
+    Weinviertel: [16.60, 48.58, 20]
+    Thermenregion: [16.25, 47.99, 11]
+    Malé Karpaty: [17.28, 48.30, 14]
+    Soltvadkert: [19.39, 46.58, 14]
+    Fruška gora: [19.85, 45.17, 20]
+    Berehove: [22.65, 48.22, 8]
+    Slovak Tokaj: [21.70, 48.45, 9]
+    Nitra: [18.10, 48.35, 14]
+    Modrý Kameň: [19.30, 48.20, 14]
+    Oststeiermark: [15.95, 46.95, 14]
+    Međimurje: [16.40, 46.48, 9]
+    Kutjevo: [17.88, 45.42, 12]
+    Baranja: [18.65, 45.78, 9]
+    Ilok: [19.35, 45.20, 10]
+    Miniș: [21.60, 46.13, 12]
+    Recaș: [21.52, 45.82, 12]
+    Silvania: [22.85, 47.25, 16]
+    Diosig: [22.00, 47.30, 12]
+    Subotica: [19.70, 46.12, 13]
+  vineyard_from: 0.05   # share of a tile, with those around it
+  vineyard_tiles: [30, 300]  # at least and at most for each of these places, the densest first
+  reeds_from: 0.5       # share of marsh
+  puszta:               # dry steppe with a few wells and herds, where there is grassland
+    Hortobágy: [21.12, 47.58, 15]
+    Kiskunság: [19.10, 47.05, 8]
+    Bugac: [19.66, 46.67, 7]
+    Seewinkel: [16.83, 47.78, 9]
+    Subotička peščara: [19.70, 46.13, 9]
+    Slano Kopovo: [20.20, 45.62, 8]
+    Rusanda: [20.30, 45.52, 8]
+  pastures:             # flocks of sheep, hay stacks and huts on open grass
+    Podhale: [19.95, 49.38, 16]
+    Orava: [19.50, 49.38, 12]
+    Liptov: [19.60, 49.05, 14]
+    Spiš: [20.45, 49.20, 14]
+    Horehronie: [19.60, 48.80, 14]
+    Beskydy: [18.60, 49.45, 14]
+    Krupina: [18.95, 48.30, 14]
+    Semmering: [15.85, 47.60, 16]
+    Munții Apuseni: [22.85, 46.60, 16]
+    Bihor: [22.40, 46.95, 14]
+    Oaș: [23.30, 47.85, 14]
+roads:                  # main roads between towns, in a second map; leave out for none
+  detour: 1.8           # a direct road is built if the way over others is longer than this many times
+  detour_real: 1.4      # the same where a real main road runs
+towers:                 # radio and television towers, from OpenStreetMap; leave out for none
+  least: 60             # metres; lower ones only if they are in Wikidata
+  apart: 10             # tiles between them
+  known:                # always shown, with this design: mast, lakihegy, concrete, danube, kamzik, lattice, szechenyi
+    Lakihegy: {at: [19.005, 47.373], design: lakihegy}
+    Széchenyi-hegy: {at: [18.979, 47.492], tile: [562, 440], design: szechenyi}
+    Kékes: {at: [20.009, 47.873], design: concrete}
+    Pécs, Misina: {at: [18.220, 46.099], design: concrete}
+    Donauturm: {at: [16.410, 48.240], design: danube}
+    Kamzík: {at: [17.095, 48.183], design: kamzik}
+surface:
+  trees_from: 0.45      # share of a tile that must be wooded to get trees
+  rough_from: 500       # metres; open hills above this look rough
+  outcrops_from: 700    # metres; rocky patches on steep slopes above this
+  rocks_from: 1000      # metres; forest starts giving way to bare rock
+  rocks_full: 1450      # metres; nothing but rock above this
+  snow_from: 1350       # metres; first patches of snow
+  snow_full: 1700       # metres; white all year
+towns:
+  count: 150
+  spacing: 22           # tiles between towns
+  biggest: 12000        # game population of the largest city
+  exponent: 0.6         # lower = small towns closer in size to big ones
+  always:               # wanted whatever their size, with this game population
+    Martonvásár: 250
+    Ráckeve: 300
+    Keszthely: 500
+    Mohács: 500
+    Kalocsa: 500
+    Szentendre: 500
+    Hatvan: 500
+    Sátoraljaújhely: 500
+  names:                # as written where the town is; GeoNames has some in English or without accents
+    Vienna: Wien
+    Bielsko-Biala: Bielsko-Biała
+    Jastrzębie Zdrój: Jastrzębie-Zdrój
+    Timişoara: Timișoara
+  city_from: 100000     # real people; "cities" grow twice as fast in the game
+industries:
+  density: 25           # per 256x256 tiles; the game's own: very low 10, low 25, normal 55, high 80
+  longest_haul: 120     # tiles; every producer gets a customer within this distance
+  mix:                  # share of each type; a few more customers are added where needed
+    coal_mine: 15
+    iron_ore_mine: 6
+    oil_wells: 5
+    power_station: 7
+    steel_mill: 5
+    oil_refinery: 3
+    forest: 15
+    farm: 24
+    sawmill: 7
+    factory: 9
+    bank: 5
+  areas:                # box: west, south, east, north; below: metres. least/most: how many of a type;
+                        # extra: on top of the mix above
+    Great Plain:
+      box: [18.95, 45.4, 22.3, 48.15]
+      below: 145
+      least: {farm: 50}
+      extra: {farm: 35}
+      most: {farm: 55, coal_mine: 3, oil_wells: 7, oil_refinery: 3, steel_mill: 0, iron_ore_mine: 0, forest: 2, sawmill: 2}
+    Tatabánya and Dorog:
+      box: [18.05, 47.4, 19.0, 47.9]
+      most: {coal_mine: 4}
+settings:               # any OpenTTD game setting
+  economy.town_growth_rate: 1  # 0 none, 1 slow, 2 normal, 3 fast, 4 very fast
+  construction.extra_tree_placement: 0  # 0 trees never spread, 2 the game's default: spread everywhere
+  difficulty.industry_density: 1  # no random extra industries during play (4 is the game's default)

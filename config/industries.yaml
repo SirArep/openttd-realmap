@@ -1,0 +1,14 @@
+# Built-in industries of the temperate climate.
+# id: number in the game. apart: tiles between two of the same type.
+# avoid: the game refuses these within 14 tiles. to: who buys the cargo.
+coal_mine:      {id: 0,  apart: 22, avoid: [power_station], to: [power_station]}
+iron_ore_mine:  {id: 18, apart: 26, avoid: [steel_mill], to: [steel_mill]}
+oil_wells:      {id: 11, apart: 30, avoid: [oil_refinery], to: [oil_refinery]}
+forest:         {id: 3,  apart: 45, avoid: [sawmill], to: [sawmill]}
+farm:           {id: 9,  apart: 45, avoid: [factory], to: [factory]}
+power_station:  {id: 1,  apart: 40, avoid: [coal_mine]}
+steel_mill:     {id: 8,  apart: 60, avoid: [iron_ore_mine, factory], to: [factory]}
+oil_refinery:   {id: 4,  apart: 60, avoid: [oil_wells]}
+sawmill:        {id: 2,  apart: 60, avoid: [forest]}
+factory:        {id: 6,  apart: 70, avoid: [farm, steel_mill]}
+bank:           {id: 12, apart: 70, late: true}   # needs a grown town

@@ -1,0 +1,46 @@
+##grflangid 0x01
+STR_GRF_NAME        :Realmap Objects
+STR_GRF_DESC        :Radio towers, landmarks, landscape and railway land for the maps of openttd-realmap. Without this file, those maps show the game's own transmitter instead.
+STR_CLASS_LAND      :Railway land
+STR_LAND            :Railway land (clear it to build)
+STR_LAND_X          :Old railway line (clear it to build)
+STR_LAND_Y          :Old railway line (clear it to build)
+STR_CLASS           :Radio towers
+STR_LAKIHEGY        :Radio mast (Lakihegy type)
+STR_CONCRETE        :Television tower (concrete)
+STR_DANUBE          :Television tower (Donauturm type)
+STR_KAMZIK          :Television tower (Kamzík type)
+STR_SZECHENYI       :Television tower (Széchenyi-hegy type)
+STR_LATTICE         :Television tower (steel lattice)
+STR_PARLIAMENT      :Parliament, Budapest
+STR_BUDA_CASTLE     :Buda Castle
+STR_ESZTERGOM       :Esztergom Basilica
+STR_PANNONHALMA     :Pannonhalma Archabbey
+STR_DEBRECEN        :Great Church, Debrecen
+STR_SZEGED          :Votive Church, Szeged
+STR_EGER            :Eger Castle
+STR_STEPHANSDOM     :Stephansdom, Wien
+STR_RIESENRAD       :Riesenrad, Wien
+STR_SCHONBRUNN      :Schönbrunn Palace, Wien
+STR_BRATISLAVA      :Bratislava Castle
+STR_SPIS            :Spiš Castle
+STR_KOSICE          :St Elisabeth's Cathedral, Košice
+STR_WAWEL           :Wawel, Kraków
+STR_GRAZ            :Clock tower, Graz
+STR_TIMISOARA       :Orthodox Cathedral, Timișoara
+STR_PETROVARADIN    :Petrovaradin Fortress
+STR_PALANOK         :Palanok Castle, Mukachevo
+STR_VINES_X         :Vineyard
+STR_VINES_Y         :Vineyard
+STR_REEDS_1         :Reeds
+STR_REEDS_2         :Reeds
+STR_REEDS_3         :Reeds
+STR_PUSZTA_1        :Puszta
+STR_PUSZTA_2        :Puszta
+STR_WELL            :Sweep well
+STR_CATTLE          :Grey cattle
+STR_SHEEP           :Flock of sheep
+STR_HAY             :Hay stacks
+STR_HUT             :Shepherd's hut
+STR_CLASS_LANDMARKS :Landmarks
+STR_CLASS_LANDSCAPE :Landscape

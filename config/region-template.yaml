@@ -1,0 +1,70 @@
+# {name}. What each setting does: .claude/skills/openttd-real-map/references/region-yaml.md
+name: {name}
+centre: [{lon}, {lat}]  # longitude, latitude
+size: [{size}, {size}]      # tiles along the upper left and upper right edges (powers of two)
+km_per_tile: {km}
+north: top              # the map is a square standing on its corner; "upper right" covers an upright one
+climate: temperate
+start_year: 1950
+seed: 1
+terrain:
+  metres_per_level: {metres}  # smaller = steeper, more dramatic hills
+  smooth: 0.6           # tiles; higher = flatter building land
+  max_level: 90
+rivers:
+  min_km: {river_km}            # shorter rivers are left out
+  wide_from: 0.8        # share of open water along a river that makes it three tiles wide
+  # two_wide: {{River: [lon, lat]}}   # two tiles wide from here to its mouth
+  # also: [Name]        # shorter ones wanted anyway, by OpenStreetMap name
+  # skip: [Name]        # rivers that end in nothing or run oddly
+# bridges: {{Name of a bridge: arch}}  # cable-stayed, suspension, arch, truss, cantilever, beam
+# landmarks: {{Name: {{at: [lon, lat], design: name}}}}  # designs: realmap/landmarks.py; new ones: drawing.md of the skill
+landscape:              # covers that anything can be built over. Places: longitude, latitude, km around it
+  # vineyards: {{Region: [lon, lat, 14]}}    # real ones, from OpenStreetMap
+  # puszta: {{Region: [lon, lat, 10]}}       # dry steppe with sweep wells and grey cattle
+  # pastures: {{Region: [lon, lat, 14]}}     # sheep, hay stacks and huts on open grass
+  reeds_from: 0.5       # share of marsh
+roads:                  # main roads between towns, in a second map
+  detour: 1.8           # a direct road is built if the way over others is longer than this many times
+  detour_real: 1.4      # the same where a real main road runs
+towers:                 # radio and television towers, from OpenStreetMap
+  least: 60             # metres; lower ones only if they are in Wikidata
+  apart: 10             # tiles between them
+  # known: {{Name: {{at: [lon, lat], design: concrete}}}}  # mast, lakihegy, concrete, danube, kamzik, lattice, szechenyi
+surface:
+  trees_from: 0.45      # share of a tile that must be wooded to get trees
+  rough_from: 500       # metres; open hills above this look rough
+  outcrops_from: 700    # metres; rocky patches on steep slopes above this
+  rocks_from: 1000      # metres; forest starts giving way to bare rock. Set this near the real tree line
+  rocks_full: 1450      # metres; nothing but rock above this
+  snow_from: 1350       # metres; first patches of snow
+  snow_full: 1700       # metres; white all year
+towns:
+  count: {towns}
+  spacing: 22           # tiles between towns
+  biggest: {biggest}        # game population of the largest city
+  exponent: 0.6         # lower = small towns closer in size to big ones
+  # always: {{Small town: 250}}   # wanted whatever their size, with this game population
+  # skip: [Name]                 # mistakes in GeoNames, or places not wanted
+  # names: {{Vienna: Wien}}       # as written where the town is; GeoNames has some in English
+  city_from: 100000     # real people; "cities" grow twice as fast in the game
+industries:
+  density: 25           # per 256x256 tiles; the game's own: very low 10, low 25, normal 55, high 80
+  longest_haul: 120     # tiles; every producer gets a customer within this distance
+  mix:                  # share of each type; a few more customers are added where needed
+    coal_mine: 15
+    iron_ore_mine: 6
+    oil_wells: 5
+    power_station: 7
+    steel_mill: 5
+    oil_refinery: 3
+    forest: 15
+    farm: 24
+    sawmill: 7
+    factory: 9
+    bank: 5
+  # areas: {{Name: {{box: [west, south, east, north], below: 145, least: {{farm: 50}}, most: {{coal_mine: 3}}, extra: {{farm: 35}}}}}}
+settings:               # any OpenTTD game setting
+  economy.town_growth_rate: 1  # 0 none, 1 slow, 2 normal, 3 fast, 4 very fast
+  construction.extra_tree_placement: 0  # 0 trees never spread, 2 the game's default: spread everywhere
+  difficulty.industry_density: 1  # no random extra industries during play (4 is the game's default)

@@ -1,0 +1,12 @@
+affine>=3.0.1
+nml>=0.9.0
+numpy>=2.2.6
+pillow>=12.3.0
+pyproj>=3.7.1
+pyshp>=3.2.0
+pytest>=9.2.0
+PyYAML>=6.0.5
+rasterio>=1.4.4
+requests>=2.34.2
+scipy>=1.15.3
+shapely>=2.1.2

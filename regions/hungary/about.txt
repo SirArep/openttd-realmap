@@ -1,0 +1,25 @@
+What is on it
+-------------
+  - Terrain from satellite data, from the Great Plain to the snow of the High Tatras.
+  - Rivers and lakes: the Danube with its big islands, the Tisza, Balaton, Fertő, and marshes.
+  - 158 real towns under their local names, on the river bank where they really stand. Budapest has
+    its seven bridges and Margit-sziget.
+  - Bridges only where there is a road bridge today, many in a design close to the real one.
+  - 458 industries. Most mines, oil wells, power stations and steelworks stand at real sites, many of
+    them historical; farms and forests are where the land is used that way.
+  - 18 landmarks, among them the Parliament and Buda Castle, the Stephansdom, Wawel, Spiš Castle and
+    the clock tower of Graz. They cannot be removed.
+  - Vineyards where there are real ones, reeds in the marshes, the dry grass of the Hortobágy, and
+    sheep, hay stacks and shepherds' huts from the Alps to the Carpathians. You can build straight
+    over all of these.
+  - Ships can sail the whole Danube and Tisza. Two locks, at Bős and Kisköre, are already there.
+  - More than 80 radio and television towers at or near their real places.
+
+
+{land}Good to know
+------------
+  - Starts in 1950. The first vehicles of that time are slow and the map is large: begin small.
+  - Towns grow slowly. Industries never close, and new ones are rare.
+  - Trees do not spread, so the plains stay open. You can change this in the settings.
+  - It is a game map. Towns are smaller than the real ones, small rivers and many towns are missing,
+    and things had to move a little to fit.

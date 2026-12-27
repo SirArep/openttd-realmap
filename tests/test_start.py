@@ -1,0 +1,47 @@
+import sys
+
+import pytest
+
+from realmap import landmarks, landscape, package, plan, start
+from realmap.region import ROOT, Region
+
+sys.path.insert(0, str(ROOT / "newgrf"))
+
+
+@pytest.fixture
+def folder(tmp_path, monkeypatch):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/region-template.yaml").write_bytes((ROOT / "config/region-template.yaml").read_bytes())
+    for module in (start, sys.modules["realmap.region"]):
+        monkeypatch.setattr(module, "ROOT", tmp_path)
+    return tmp_path
+
+
+@pytest.mark.parametrize("size, km", [(256, 1), (512, 0.5), (1024, 0.5), (2048, 0.25)])
+def test_new_region_has_sensible_settings(folder, size, km):
+    r = start.new("my-land", "My Land", (14.8, 46.0), size, km)
+    assert (r.rows, r.km, r.config["name"]) == (size, km, "My Land")
+    assert 4 <= r.config["towns"]["count"] <= 600 and r.config["rivers"]["min_km"] >= 20
+    x, y = r.to_tile(14.8, 46.0)
+    assert abs(x - size // 2) <= 1 and abs(y - size // 2) <= 1
+    with pytest.raises(ValueError):
+        start.new("my-land", "My Land", (14.8, 46.0), size, km)
+
+
+def test_skipped_towns_are_left_out(folder):
+    r = start.new("a", "A", (14.8, 46.0), 256, 0.5)
+    r.config["towns"]["skip"] = ["Wrong"]
+    found = [{"name": n, "lon": 14.8 + d, "lat": 46.0, "people": 5000, "country": "SI", "source": ""} for n, d in (("Wrong", 0), ("Right", 0.3))]
+    assert [t["name"] for t in plan.draft_towns(r, found)] == ["Right"]
+
+
+def test_numbers_of_landmarks_match_the_drawings():
+    draw = pytest.importorskip("draw")
+    items = [i[0] for i in draw.items()]
+    assert all(items[number] == name for name, number in landmarks.NUMBER.items())
+    assert items[landscape.HUT] == "hut" and landmarks.MORE_FIRST == landscape.HUT + 1
+
+
+def test_readme_of_any_region_can_be_written():
+    text = package.about(Region.load("slovenia"), True)
+    assert "real towns" in text and max(map(len, text.splitlines())) <= 96

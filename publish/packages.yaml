@@ -1,0 +1,103 @@
+# What to enter on https://bananas.openttd.org/manager when publishing. Make the zip files with:
+#   python -m realmap package
+# Limits of the library: name 31 characters, description 511, version 15, tag 31.
+# Upload the objects first: the maps need them, and only find exactly the file they were built with.
+objects:
+  type: NewGRF
+  name: Realmap Objects
+  version: "1.0"
+  license: CC-0 v1.0        # own drawings, free for everyone; chosen on the page, so no license.txt
+  compatibility: ">= 16.0"
+  tags: [objects, eyecandy, landmarks, scenario]
+  regions: []
+  files: {realmap-objects.grf: ../../newgrf/realmap-objects.grf}
+  description: >-
+    18 landmarks of Hungary and its neighbours, from the Parliament in Budapest to the Stephansdom, Wawel and Spiš Castle.
+    Six radio towers after real ones, such as the Lakihegy mast ("the cigar") and the Donauturm.
+    Vineyards, reeds, steppe and mountain pastures that anything can be built over, and railway land that keeps ground free for stations.
+    Made for the scenario "Hungary 1024x1024". You can also place them in the scenario editor.
+hungary:
+  type: Scenario
+  name: Hungary 1024x1024
+  version: "1.0"
+  license: Custom           # license.txt: the ODbL, which the OpenStreetMap data asks for
+  compatibility: ">= 16.0"
+  tags: [hungary, real world, carpathian basin]
+  regions: [HU]
+  needs: [objects]
+  files: {"Hungary 1024x1024.scn": hungary.scn}  # name in the package: from build/hungary/
+  variant: |-
+    Towns are not joined by roads: the network is all yours to build.
+    There are four versions of this map: with or without main roads, with or without rail land.
+  description: >-
+    Hungary and its neighbours, built from real map data: true terrain, rivers and lakes, 158 real
+    towns, and industries at real or historical sites, from Wien to the Tatras and Novi Sad.
+    This version is the open one: no roads between towns, no reserved ground.
+    Starts in 1950, temperate. Look for "Hungary 1024x1024" to find all four versions.
+    Contains OpenStreetMap data (ODbL); credits in the readme.
+hungary-roads:
+  type: Scenario
+  name: Hungary 1024x1024 with roads
+  version: "1.0"
+  license: Custom
+  compatibility: ">= 16.0"
+  tags: [hungary, real world, carpathian basin]
+  regions: [HU]
+  needs: [objects]
+  texts: hungary            # the same readme and license
+  files: {"Hungary 1024x1024 with roads.scn": hungary-roads.scn}
+  variant: |-
+    Main roads join all towns. They follow the real road network in long straight steps, belong to
+    nobody, and leave room for railways.
+    There are four versions of this map: with or without main roads, with or without rail land.
+  description: >-
+    Hungary and its neighbours, built from real map data: true terrain, rivers and lakes, 158 real
+    towns, and industries at real or historical sites, from Wien to the Tatras and Novi Sad.
+    This version has main roads that join all towns.
+    Starts in 1950, temperate. Look for "Hungary 1024x1024" to find all four versions.
+    Contains OpenStreetMap data (ODbL); credits in the readme.
+hungary-rail:
+  type: Scenario
+  name: Hungary 1024x1024 rail land
+  version: "1.0"
+  license: Custom
+  compatibility: ">= 16.0"
+  tags: [hungary, real world, carpathian basin]
+  regions: [HU]
+  needs: [objects]
+  texts: hungary            # the same readme and license
+  land: true                # explain the grey ground in the readme
+  files: {"Hungary 1024x1024 with rail land.scn": hungary-rail.scn}
+  variant: |-
+    Towns are not joined by roads: the network is all yours to build.
+    In the big cities, ground is reserved for your stations.
+    There are four versions of this map: with or without main roads, with or without rail land.
+  description: >-
+    Hungary and its neighbours, built from real map data: true terrain, rivers and lakes, 158 real
+    towns, and industries at real or historical sites, from Wien to the Tatras and Novi Sad.
+    This version keeps ground free for your stations in the big cities; no roads between towns.
+    Starts in 1950, temperate. Look for "Hungary 1024x1024" to find all four versions.
+    Contains OpenStreetMap data (ODbL); credits in the readme.
+hungary-rail-roads:
+  type: Scenario
+  name: Hungary 1024x1024 roads+rail
+  version: "1.0"
+  license: Custom
+  compatibility: ">= 16.0"
+  tags: [hungary, real world, carpathian basin]
+  regions: [HU]
+  needs: [objects]
+  texts: hungary            # the same readme and license
+  land: true                # explain the grey ground in the readme
+  files: {"Hungary 1024x1024 with roads and rail land.scn": hungary-rail-roads.scn}
+  variant: |-
+    Main roads join all towns. They follow the real road network in long straight steps, belong to
+    nobody, and leave room for railways.
+    In the big cities, ground is reserved for your stations.
+    There are four versions of this map: with or without main roads, with or without rail land.
+  description: >-
+    Hungary and its neighbours, built from real map data: true terrain, rivers and lakes, 158 real
+    towns, and industries at real or historical sites, from Wien to the Tatras and Novi Sad.
+    This version has main roads that join all towns, and ground for your stations in the big cities.
+    Starts in 1950, temperate. Look for "Hungary 1024x1024" to find all four versions.
+    Contains OpenStreetMap data (ODbL); credits in the readme.

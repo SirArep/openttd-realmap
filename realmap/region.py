@@ -1,0 +1,116 @@
+"""Region settings, and conversion between real places and map tiles.
+
+The game draws tile X towards the lower left and tile Y towards the lower right.
+Rasters are [row, col] = [x, y]; arrays for the engine are [y, x], so a raster
+becomes an engine array by transposing it.
+
+With "north: top" the raster is turned by 45 degrees against the real world: X
+runs south-west and Y south-east, which the game's view turns back, so north
+ends up at the top and west on the left. With "north: upper right" X runs south
+and Y east.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import yaml
+from pyproj import CRS, Transformer
+from affine import Affine
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@lru_cache
+def _transformer(a, b) -> Transformer:
+    return Transformer.from_crs(a, b, always_xy=True)  # slow to make, quick to use
+
+
+# Degrees the raster is turned (negative = clockwise)
+_TURN = {"top": -45, "upper right": 0}
+
+
+def _merged(path: Path) -> dict:
+    """Settings of a region. With "based_on: <region>" they only change those of the other one."""
+    c = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if "based_on" not in c:
+        return c
+
+    def over(old, new):
+        if not (isinstance(old, dict) and isinstance(new, dict)):
+            return new
+        return {**old, **{k: over(old.get(k), v) for k, v in new.items()}}
+    return over(_merged(path.parent.parent / c["based_on"] / "region.yaml"), c)
+
+
+@dataclass
+class Region:
+    key: str
+    config: dict
+
+    @classmethod
+    def load(cls, key: str) -> "Region":
+        path = ROOT / "regions" / key / "region.yaml"
+        r = cls(key, _merged(path))
+        for n in r.config["size"]:
+            if n not in (64, 128, 256, 512, 1024, 2048, 4096):
+                raise ValueError(f"map side {n} is not a power of two from 64 to 4096")
+        if r.config.setdefault("north", "top") not in _TURN:
+            raise ValueError(f"north must be one of {list(_TURN)}")
+        return r
+
+    @property
+    def dir(self) -> Path:
+        return ROOT / "regions" / self.key
+
+    def file(self, name: str) -> Path:
+        """A file of this region, or of the one it is based on."""
+        mine = self.dir / name
+        return mine if mine.exists() or "based_on" not in self.config else ROOT / "regions" / self.config["based_on"] / name
+
+    @property
+    def km(self) -> float:
+        return self.config["km_per_tile"]
+
+    @property
+    def cols(self) -> int:
+        return self.config["size"][0]
+
+    @property
+    def rows(self) -> int:
+        return self.config["size"][1]
+
+    @property
+    def _proj(self) -> str:
+        lon, lat = self.config["centre"]
+        return f"+proj=laea +lat_0={lat} +lon_0={lon} +datum=WGS84 +units=m"
+
+    @property
+    def crs(self) -> CRS:
+        return CRS.from_proj4(self._proj)
+
+    @property
+    def transform(self):
+        m = self.config["km_per_tile"] * 1000
+        return (Affine.rotation(_TURN[self.config["north"]]) @ Affine.scale(m, -m)
+                @ Affine.translation(-self.cols / 2, -self.rows / 2))
+
+    def to_tile(self, lon, lat):
+        """Longitude and latitude to tile (x, y). Works on numbers and arrays."""
+        e, n = _transformer(4326, self._proj).transform(lon, lat)
+        col, row = ~self.transform @ (np.asarray(e), np.asarray(n))
+        return np.floor(row).astype(int), np.floor(col).astype(int)
+
+    def to_lonlat(self, x, y):
+        e, n = self.transform @ (np.asarray(y) + 0.5, np.asarray(x) + 0.5)
+        return _transformer(self._proj, 4326).transform(e, n)
+
+    def bounds(self) -> tuple[float, float, float, float]:
+        """West, south, east, north in degrees, covering every tile."""
+        r, c = np.arange(self.rows), np.arange(self.cols)
+        x = np.concatenate([r, r, np.zeros_like(c), np.full_like(c, self.rows - 1)])
+        y = np.concatenate([np.zeros_like(r), np.full_like(r, self.cols - 1), c, c])
+        lon, lat = self.to_lonlat(x, y)
+        return lon.min() - .05, lat.min() - .05, lon.max() + .05, lat.max() + .05

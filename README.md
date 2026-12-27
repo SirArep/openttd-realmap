@@ -1,0 +1,70 @@
+# openttd-realmap
+
+Makes playable [OpenTTD](https://www.openttd.org) scenarios of real places from open map data: real terrain, rivers and coasts, real towns
+under their local names, industries at real and historical sites, bridges where there are real ones. It drives an
+unmodified OpenTTD 16.0; the finished maps need nothing but the game and one small graphics file.
+
+![Budapest in the game](docs/budapest.png)
+
+Two examples are included: `hungary` (1024x1024, with everything in it, below) and `slovenia` (512x512, with sea and Alps).
+`hungary-512` is Hungary again at 1 km per tile.
+
+![The map of Hungary](docs/hungary.jpg)
+
+## Make a map of your own area
+
+With [Claude Code](https://claude.com/claude-code): open it in this folder and say, for example, "make me an OpenTTD map of Bavaria". The skill in
+`.claude/skills/openttd-real-map/` tells it how: which choices make a good map, what to check, and how to improve it with you.
+
+By hand, on Linux or WSL (the finished maps run everywhere):
+
+    ./setup.sh
+    .venv/bin/python -m realmap new slovenia --name Slovenia --centre 14.8 46.0 --size 512
+    .venv/bin/python -m realmap draft slovenia     # writes regions/slovenia/plan.yaml: check and edit it
+    .venv/bin/python -m realmap build slovenia     # writes build/slovenia/*.scn and preview.png
+    .venv/bin/python -m realmap look slovenia Ljubljana Trieste    # screenshots
+    .venv/bin/python -m realmap package slovenia   # a zip with maps, graphics file and readme
+
+`region.yaml` holds the settings, explained in `.claude/skills/openttd-real-map/references/region-yaml.md`.
+
+Building a map fetches open data for its area from public servers and keeps it in `cache/`. Please leave the cache in
+place, so that nothing is downloaded twice.
+
+## More
+
+- [How it works](docs/how-it-works.md): how the program decides, how a map is built, tests, packages.
+- [All settings of a region](.claude/skills/openttd-real-map/references/region-yaml.md)
+- [Drawing landmarks](.claude/skills/openttd-real-map/references/drawing.md)
+- [Troubleshooting](.claude/skills/openttd-real-map/references/troubleshooting.md)
+
+## About
+
+The program, its drawings and its texts were made with an AI assistant (Claude Code), directed and play-tested by a person.
+This is an independent project, not part of OpenTTD and not endorsed by it. Please do not send anything from
+here to the OpenTTD project: it does not accept work made with an LLM.
+
+## Licenses
+
+| What | License |
+|---|---|
+| The program and everything not named below | [GPL-2.0](LICENSE), version 2 only, like OpenTTD |
+| The drawings: `newgrf/objects.png` and `newgrf/realmap-objects.grf` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `regions/*/plan.yaml`, `docs/hungary.jpg`, and the maps you make | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
+
+Copyright (C) 2026 SirArep. The program comes without any warranty; see the license.
+
+`docs/budapest.png` shows the game with the [OpenGFX](https://github.com/OpenTTD/OpenGFX) graphics (GPL-2.0). `setup.sh` downloads OpenTTD and OpenGFX from
+their own site; they are not part of this repository.
+
+### Data
+
+- (c) [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL: rivers, lakes, bridges, industry sites, radio towers, vineyards
+- [GeoNames](https://www.geonames.org), CC BY 4.0: towns
+- Copernicus DEM GLO-90: elevation. Produced using Copernicus WorldDEM-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space
+  GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved
+- (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover
+  consortium, CC BY 4.0: land cover
+- [Wikidata](https://www.wikidata.org), CC0: bridge types
+- [Natural Earth](https://www.naturalearthdata.com), public domain: main roads
+
+All of it is changed for the game: simplified, moved and combined.

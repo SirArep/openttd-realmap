@@ -1,0 +1,206 @@
+# What goes on the map. Edit freely, then run: python -m realmap build hungary-512
+towns:
+- {name: Budapest, lon: 19.04045, lat: 47.49835, population: 7000, city: true, people: 1741041, country: HU, source: 'geonames:3054643'}
+- {name: Vienna, lon: 16.37208, lat: 48.20849, population: 6880, city: true, people: 1691468, country: AT, source: 'geonames:2761369'}
+- {name: Kraków, lon: 19.93658, lat: 50.06143, population: 4440, city: true, people: 816614, country: PL, source: 'geonames:3094802'}
+- {name: Bratislava, lon: 17.10674, lat: 48.14816, population: 3000, city: true, people: 423737, country: SK, source: 'geonames:3060972'}
+- {name: Timişoara, lon: 21.22571, lat: 45.75372, population: 2190, city: true, people: 250849, country: RO, source: 'geonames:665087'}
+- {name: Sosnowiec, lon: 19.10385, lat: 50.28682, population: 2060, city: true, people: 227295, country: PL, source: 'geonames:3085128'}
+- {name: Košice, lon: 21.25802, lat: 48.71441, population: 2050, city: true, people: 225044, country: SK, source: 'geonames:724443'}
+- {name: Novi Sad, lon: 19.83694, lat: 45.25167, population: 2000, city: true, people: 215400, country: RS, source: 'geonames:3194360'}
+- {name: Debrecen, lon: 21.62444, lat: 47.53167, population: 1920, city: true, people: 202402, country: HU, source: 'geonames:721472'}
+- {name: Oradea, lon: 21.91833, lat: 47.0458, population: 1810, city: true, people: 183105, country: RO, source: 'geonames:671768'}
+- {name: Bielsko-Biala, lon: 19.04686, lat: 49.82245, population: 1770, city: true, people: 176515, country: PL, source: 'geonames:3103402'}
+- {name: Arad, lon: 21.31667, lat: 46.18333, population: 1730, city: true, people: 169065, country: RO, source: 'geonames:686254'}
+- {name: Szeged, lon: 20.14824, lat: 46.253, population: 1680, city: true, people: 160766, country: HU, source: 'geonames:715429'}
+- {name: Uzhhorod, lon: 22.2947, lat: 48.6242, population: 1670, city: true, people: 160000, country: UA, source: 'geonames:690548'}
+- {name: Miskolc, lon: 20.77806, lat: 48.10327, population: 1640, city: true, people: 154521, country: HU, source: 'geonames:717582'}
+- {name: Pécs, lon: 18.22814, lat: 46.07617, population: 1580, city: true, people: 145347, country: HU, source: 'geonames:3046526'}
+- {name: Győr, lon: 17.63512, lat: 47.68333, population: 1470, city: true, people: 129301, country: HU, source: 'geonames:3052009'}
+- {name: Nyíregyháza, lon: 21.71671, lat: 47.95539, population: 1390, city: true, people: 117689, country: HU, source: 'geonames:716935'}
+- {name: Satu Mare, lon: 22.86255, lat: 47.79926, population: 1350, city: true, people: 112490, country: RO, source: 'geonames:667873'}
+- {name: Kecskemét, lon: 19.69128, lat: 46.90618, population: 1330, city: true, people: 109847, country: HU, source: 'geonames:3050434'}
+- {name: Baia Mare, lon: 23.56808, lat: 47.65729, population: 1330, city: true, people: 108759, country: RO, source: 'geonames:685826'}
+- {name: Székesfehérvár, lon: 18.41034, lat: 47.18995, population: 1270, city: true, people: 101600, country: HU, source: 'geonames:3044774'}
+- {name: Subotica, lon: 19.66667, lat: 46.1, population: 1260, city: true, people: 100000, country: RS, source: 'geonames:3189595'}
+- {name: Nitra, lon: 18.08453, lat: 48.30763, population: 1150, city: false, people: 86329, country: SK, source: 'geonames:3058531'}
+- {name: Nowy Sącz, lon: 20.69705, lat: 49.62177, population: 1140, city: false, people: 84376, country: PL, source: 'geonames:763534'}
+- {name: Prešov, lon: 21.2355, lat: 48.99923, population: 1130, city: false, people: 82927, country: SK, source: 'geonames:723819'}
+- {name: Havířov, lon: 18.43688, lat: 49.77984, population: 1130, city: false, people: 82768, country: CZ, source: 'geonames:3075921'}
+- {name: Žilina, lon: 18.73941, lat: 49.22315, population: 1110, city: false, people: 81219, country: SK, source: 'geonames:3056508'}
+- {name: Zrenjanin, lon: 20.38194, lat: 45.38361, population: 1100, city: false, people: 79773, country: RS, source: 'geonames:783814'}
+- {name: Szombathely, lon: 16.62155, lat: 47.23088, population: 1090, city: false, people: 78025, country: HU, source: 'geonames:3044310'}
+- {name: Osijek, lon: 18.6942, lat: 45.55066, population: 1070, city: false, people: 75535, country: HR, source: 'geonames:3193935'}
+- {name: Banská Bystrica, lon: 19.14932, lat: 48.73947, population: 1060, city: false, people: 74590, country: SK, source: 'geonames:3061186'}
+- {name: Zlín, lon: 17.67065, lat: 49.22645, population: 1040, city: false, people: 72973, country: CZ, source: 'geonames:3061370'}
+- {name: Szolnok, lon: 20.19835, lat: 47.18066, population: 1030, city: false, people: 71285, country: HU, source: 'geonames:715126'}
+- {name: Tatabánya, lon: 18.38099, lat: 47.59247, population: 980, city: false, people: 65849, country: HU, source: 'geonames:3044082'}
+- {name: Kaposvár, lon: 17.8, lat: 46.36667, population: 970, city: false, people: 64280, country: HU, source: 'geonames:3050616'}
+- {name: Trnava, lon: 17.58603, lat: 48.37773, population: 950, city: false, people: 62806, country: SK, source: 'geonames:3057124'}
+- {name: Sopron, lon: 16.59049, lat: 47.68501, population: 950, city: false, people: 62246, country: HU, source: 'geonames:3045190'}
+- {name: Zalaegerszeg, lon: 16.84401, lat: 46.83695, population: 950, city: false, people: 61898, country: HU, source: 'geonames:3042638'}
+- {name: Békéscsaba, lon: 21.1, lat: 46.68333, population: 930, city: false, people: 59732, country: HU, source: 'geonames:722437'}
+- {name: Trenčín, lon: 18.04436, lat: 48.89452, population: 910, city: false, people: 58278, country: SK, source: 'geonames:3057140'}
+- {name: Veszprém, lon: 17.91149, lat: 47.09327, population: 900, city: false, people: 56927, country: HU, source: 'geonames:3042929'}
+- {name: Šabac, lon: 19.69, lat: 44.74667, population: 880, city: false, people: 55114, country: RS, source: 'geonames:3191376'}
+- {name: Eger, lon: 20.37329, lat: 47.90265, population: 870, city: false, people: 53876, country: HU, source: 'geonames:721239'}
+- {name: Zawiercie, lon: 19.41679, lat: 50.48766, population: 860, city: false, people: 53159, country: PL, source: 'geonames:3080526'}
+- {name: Zalău, lon: 23.05, lat: 47.2, population: 860, city: false, people: 52359, country: RO, source: 'geonames:662334'}
+- {name: Martin, lon: 18.92399, lat: 49.06651, population: 840, city: false, people: 51139, country: SK, source: 'geonames:3058780'}
+- {name: Dunaújváros, lon: 18.93974, lat: 46.96479, population: 830, city: false, people: 50084, country: HU, source: 'geonames:3053438'}
+- {name: Wiener Neustadt, lon: 16.23196, lat: 47.80485, population: 830, city: false, people: 50025, country: AT, source: 'geonames:2761353'}
+- {name: Poprad, lon: 20.29798, lat: 49.06144, population: 820, city: false, people: 49091, country: SK, source: 'geonames:723846'}
+- {name: Sombor, lon: 19.11222, lat: 45.77417, population: 820, city: false, people: 48454, country: RS, source: 'geonames:3190342'}
+- {name: Nagykanizsa, lon: 16.99104, lat: 46.45347, population: 810, city: false, people: 47349, country: HU, source: 'geonames:3047679'}
+- {name: Hódmezővásárhely, lon: 20.33333, lat: 46.41667, population: 770, city: false, people: 44009, country: HU, source: 'geonames:719965'}
+- {name: Prievidza, lon: 18.6275, lat: 48.77446, population: 770, city: false, people: 43645, country: SK, source: 'geonames:3058000'}
+- {name: Kikinda, lon: 20.46528, lat: 45.82972, population: 750, city: false, people: 41935, country: RS, source: 'geonames:789518'}
+- {name: Chrzanów, lon: 19.40203, lat: 50.13546, population: 730, city: false, people: 39973, country: PL, source: 'geonames:3101547'}
+- {name: Zvolen, lon: 19.15324, lat: 48.57442, population: 730, city: false, people: 39844, country: SK, source: 'geonames:3056459'}
+- {name: Sremska Mitrovica, lon: 19.61222, lat: 44.97639, population: 720, city: false, people: 39084, country: RS, source: 'geonames:3190103'}
+- {name: Brčko, lon: 18.8163, lat: 44.87162, population: 720, city: false, people: 38968, country: BA, source: 'geonames:3203521'}
+- {name: Baja, lon: 18.95307, lat: 46.18299, population: 700, city: false, people: 37714, country: HU, source: 'geonames:3055685'}
+- {name: Bijeljina, lon: 19.21437, lat: 44.75874, population: 700, city: false, people: 37692, country: BA, source: 'geonames:3204186'}
+- {name: Považská Bystrica, lon: 18.42169, lat: 49.12153, population: 700, city: false, people: 37483, country: SK, source: 'geonames:3058060'}
+- {name: Nové Zámky, lon: 18.16195, lat: 47.98544, population: 690, city: false, people: 36781, country: SK, source: 'geonames:3058472'}
+- {name: Cegléd, lon: 19.79952, lat: 47.17266, population: 680, city: false, people: 35959, country: HU, source: 'geonames:3054543'}
+- {name: Michalovce, lon: 21.9195, lat: 48.75434, population: 680, city: false, people: 35874, country: SK, source: 'geonames:724144'}
+- {name: Spišská Nová Ves, lon: 20.56153, lat: 48.94464, population: 670, city: false, people: 34855, country: SK, source: 'geonames:723526'}
+- {name: Salgótarján, lon: 19.80303, lat: 48.09872, population: 670, city: false, people: 34627, country: HU, source: 'geonames:3045643'}
+- {name: Szekszárd, lon: 18.71189, lat: 46.34723, population: 660, city: false, people: 34174, country: HU, source: 'geonames:3044760'}
+- {name: Nowy Targ, lon: 20.03228, lat: 49.47783, population: 660, city: false, people: 33763, country: PL, source: 'geonames:763523'}
+- {name: Vác, lon: 19.13612, lat: 47.77591, population: 660, city: false, people: 33646, country: HU, source: 'geonames:3043293'}
+- {name: Martonvásár, lon: 18.79045, lat: 47.31601, population: 250, city: false, people: 5166, country: HU, source: 'geonames:3048326'}
+industries:
+- {type: coal_mine, name: Tatabánya, lon: 18.4479, lat: 47.51616, why: hand-picked place}
+- {type: coal_mine, name: Dorog, lon: 18.72658, lat: 47.72187, why: hand-picked place}
+- {type: coal_mine, name: Várpalota, lon: 18.12708, lat: 47.21385, why: hand-picked place}
+- {type: coal_mine, name: Ajka, lon: 17.54264, lat: 47.10998, why: hand-picked place}
+- {type: coal_mine, name: Komló, lon: 18.25312, lat: 46.20379, why: hand-picked place}
+- {type: coal_mine, name: Salgótarján, lon: 19.6704, lat: 48.10583, why: hand-picked place}
+- {type: coal_mine, name: Farkaslyuk, lon: 20.31722, lat: 48.17934, why: hand-picked place}
+- {type: coal_mine, name: Sajószentpéter, lon: 20.66943, lat: 48.19539, why: hand-picked place}
+- {type: coal_mine, name: Visonta, lon: 20.03726, lat: 47.78034, why: hand-picked place}
+- {type: coal_mine, name: Handlová, lon: 18.77712, lat: 48.84785, why: hand-picked place}
+- {type: coal_mine, name: Karviná, lon: 18.55603, lat: 49.85744, why: hand-picked place}
+- {type: coal_mine, name: Katowice, lon: 18.95498, lat: 50.23509, why: hand-picked place}
+- {type: coal_mine, name: Jaworzno, lon: 19.26233, lat: 50.19155, why: hand-picked place}
+- {type: coal_mine, name: Brzeszcze, lon: 19.16479, lat: 49.97512, why: hand-picked place}
+- {type: coal_mine, name: Szyb Ostatek, lon: 19.29137, lat: 50.35058, why: 'osm:node/2459527896'}
+- {type: coal_mine, name: Szyb nr 3, lon: 19.31152, lat: 50.27431, why: 'osm:node/4313324779'}
+- {type: coal_mine, name: Szyb V, lon: 19.03472, lat: 50.18455, why: 'osm:node/3016406936'}
+- {type: coal_mine, name: Szyb Dorota, lon: 19.33089, lat: 50.41423, why: 'osm:node/3999524020'}
+- {type: iron_ore_mine, name: Rudabánya, lon: 20.63563, lat: 48.38652, why: hand-picked place}
+- {type: iron_ore_mine, name: Nižná Slaná, lon: 20.37427, lat: 48.73221, why: hand-picked place}
+- {type: iron_ore_mine, name: Rudňany, lon: 20.79029, lat: 48.83645, why: hand-picked place}
+- {type: iron_ore_mine, name: Martin, lon: 19.18071, lat: 49.01494, why: 'osm:node/3595026677'}
+- {type: iron_ore_mine, name: Lúčanská štôlňa, lon: 19.41238, lat: 49.20609, why: 'osm:node/3148697829'}
+- {type: iron_ore_mine, name: Trenčín, lon: 18.14444, lat: 48.72783, why: 'osm:node/7222491130'}
+- {type: iron_ore_mine, name: Malé Železné, lon: 19.22933, lat: 48.95783, why: 'osm:node/3148015711'}
+- {type: oil_wells, name: Algyő, lon: 20.10633, lat: 46.42518, why: hand-picked place}
+- {type: oil_wells, name: Lovászi, lon: 16.55528, lat: 46.58612, why: hand-picked place}
+- {type: oil_wells, name: Nagylengyel, lon: 16.75936, lat: 46.75032, why: hand-picked place}
+- {type: oil_wells, name: Hajdúszoboszló, lon: 21.4029, lat: 47.44773, why: hand-picked place}
+- {type: oil_wells, name: Matzen, lon: 16.70113, lat: 48.39697, why: hand-picked place}
+- {type: oil_wells, name: Hodonín, lon: 17.04067, lat: 48.88809, why: hand-picked place}
+- {type: oil_wells, name: Kikinda, lon: 20.33585, lat: 45.80021, why: hand-picked place}
+- {type: oil_wells, name: Suplacu de Barcău, lon: 22.45283, lat: 47.26636, why: hand-picked place}
+- {type: oil_wells, name: Szeged, lon: 20.25031, lat: 46.19528, why: 'osm:node/9151021459'}
+- {type: oil_wells, name: Subotica, lon: 19.72876, lat: 46.33119, why: 'osm:node/12591294455'}
+- {type: power_station, name: Paks, lon: 18.76142, lat: 46.56447, why: hand-picked place}
+- {type: power_station, name: Mátra, lon: 20.22775, lat: 47.90648, why: hand-picked place}
+- {type: power_station, name: Bánhida, lon: 18.22016, lat: 47.61564, why: hand-picked place}
+- {type: power_station, name: Inota, lon: 18.32573, lat: 47.09518, why: hand-picked place}
+- {type: power_station, name: Pécs, lon: 18.33969, lat: 46.00747, why: hand-picked place}
+- {type: power_station, name: Kazincbarcika, lon: 20.81617, lat: 48.35281, why: hand-picked place}
+- {type: power_station, name: Nováky, lon: 18.42165, lat: 48.80063, why: hand-picked place}
+- {type: power_station, name: Vojany, lon: 21.98397, lat: 48.61995, why: hand-picked place}
+- {type: steel_mill, name: Ózd, lon: 20.27055, lat: 48.2369, why: hand-picked place}
+- {type: steel_mill, name: Dunaújváros, lon: 19.09051, lat: 46.96048, why: hand-picked place}
+- {type: steel_mill, name: Košice, lon: 21.17683, lat: 48.58348, why: hand-picked place}
+- {type: steel_mill, name: Třinec, lon: 18.68644, lat: 49.69941, why: hand-picked place}
+- {type: steel_mill, name: Nowa Huta, lon: 20.13088, lat: 49.99928, why: hand-picked place}
+- {type: steel_mill, name: Podbrezová, lon: 19.47078, lat: 48.73554, why: hand-picked place}
+- {type: oil_refinery, name: Százhalombatta, lon: 18.81557, lat: 47.39806, why: hand-picked place}
+- {type: oil_refinery, name: Schwechat, lon: 16.53773, lat: 48.08116, why: hand-picked place}
+- {type: oil_refinery, name: Zalaegerszeg, lon: 16.97604, lat: 46.86985, why: hand-picked place}
+- {type: oil_refinery, name: Tiszaújváros, lon: 20.95647, lat: 47.91862, why: hand-picked place}
+- {type: oil_refinery, name: Novi Sad, lon: 19.96801, lat: 45.33153, why: hand-picked place}
+- {type: forest, name: Debrecen, lon: 22.13373, lat: 47.61776, why: wooded land}
+- {type: forest, name: Vienna, lon: 15.99165, lat: 48.14872, why: wooded land}
+- {type: forest, name: Košice, lon: 20.92841, lat: 48.61224, why: wooded land}
+- {type: forest, name: Prievidza, lon: 18.50531, lat: 48.45795, why: wooded land}
+- {type: forest, name: Veszprém, lon: 17.87335, lat: 47.2678, why: wooded land}
+- {type: forest, name: Zalaegerszeg, lon: 17.21441, lat: 46.93849, why: wooded land}
+- {type: forest, name: Bratislava, lon: 17.01087, lat: 48.51212, why: wooded land}
+- {type: forest, name: Zalaegerszeg, lon: 16.16125, lat: 46.83623, why: wooded land}
+- {type: forest, name: Osijek, lon: 18.22554, lat: 45.40811, why: wooded land}
+- {type: forest, name: Šabac, lon: 19.56103, lat: 44.43518, why: wooded land}
+- {type: forest, name: Nowy Sącz, lon: 20.45409, lat: 49.889, why: wooded land}
+- {type: forest, name: Timişoara, lon: 21.64173, lat: 45.92914, why: wooded land}
+- {type: forest, name: Veszprém, lon: 17.49393, lat: 47.16639, why: wooded land}
+- {type: forest, name: Kaposvár, lon: 17.54401, lat: 46.30197, why: wooded land}
+- {type: forest, name: Nagykanizsa, lon: 17.19787, lat: 46.45456, why: wooded land}
+- {type: forest, name: Kraków, lon: 19.84435, lat: 49.9178, why: wooded land}
+- {type: forest, name: Pécs, lon: 17.40757, lat: 45.78408, why: wooded land}
+- {type: forest, name: Salgótarján, lon: 20.15502, lat: 48.13587, why: wooded land}
+- {type: forest, name: Salgótarján, lon: 20.08326, lat: 48.50511, why: wooded land}
+- {type: farm, name: Subotica, lon: 19.40788, lat: 45.98151, why: farmland}
+- {type: farm, name: Michalovce, lon: 22.17449, lat: 48.77479, why: farmland}
+- {type: farm, name: Zrenjanin, lon: 20.78404, lat: 45.51596, why: farmland}
+- {type: farm, name: Kaposvár, lon: 17.34862, lat: 45.89752, why: farmland}
+- {type: farm, name: Arad, lon: 21.39166, lat: 46.34726, why: farmland}
+- {type: farm, name: Osijek, lon: 18.61717, lat: 45.78092, why: farmland}
+- {type: farm, name: Sombor, lon: 19.44467, lat: 45.62524, why: farmland}
+- {type: farm, name: Bijeljina, lon: 19.20469, lat: 44.6767, why: farmland}
+- {type: farm, name: Uzhhorod, lon: 22.69711, lat: 48.36076, why: farmland}
+- {type: farm, name: Osijek, lon: 18.26, lat: 45.48486, why: farmland}
+- {type: farm, name: Vienna, lon: 16.51724, lat: 48.43697, why: farmland}
+- {type: farm, name: Békéscsaba, lon: 20.81968, lat: 46.62899, why: farmland}
+- {type: farm, name: Kikinda, lon: 20.67874, lat: 46.09615, why: farmland}
+- {type: farm, name: Székesfehérvár, lon: 18.3002, lat: 46.98678, why: farmland}
+- {type: farm, name: Szeged, lon: 20.22156, lat: 46.10004, why: farmland}
+- {type: farm, name: Pécs, lon: 18.21278, lat: 45.96793, why: farmland}
+- {type: farm, name: Bratislava, lon: 17.0524, lat: 48.04221, why: farmland}
+- {type: farm, name: Trenčín, lon: 18.25914, lat: 48.75452, why: farmland}
+- {type: farm, name: Pécs, lon: 17.93058, lat: 45.62075, why: farmland}
+- {type: farm, name: Szolnok, lon: 20.46731, lat: 47.05877, why: farmland}
+- {type: farm, name: Kaposvár, lon: 18.09977, lat: 46.46922, why: farmland}
+- {type: farm, name: Baja, lon: 18.89635, lat: 46.03087, why: farmland}
+- {type: sawmill, name: Nowy Targ, lon: 20.02864, lat: 49.66911, why: 'osm:way/1270848958'}
+- {type: sawmill, name: Pila Mališ, lon: 18.34512, lat: 49.62666, why: 'osm:way/437283174'}
+- {type: sawmill, name: Satu Mare, lon: 22.94357, lat: 48.04823, why: 'osm:way/1185166618'}
+- {type: sawmill, name: M. Hechenblaickner HolzhandelsgesmbH, lon: 15.32385, lat: 47.10157, why: 'osm:way/123186330'}
+- {type: sawmill, name: Kirnbauer Holzindustrie, lon: 15.95599, lat: 47.69573, why: 'osm:way/152164188'}
+- {type: sawmill, name: Tartak Murcki, lon: 18.95597, lat: 50.14607, why: 'osm:way/475332960'}
+- {type: sawmill, name: Tartacznictwo Mieczysław Gancarczyk, lon: 20.43846, lat: 49.59023, why: 'osm:way/768435740'}
+- {type: sawmill, name: Tartak, lon: 18.99272, lat: 49.45308, why: 'osm:way/1085010121'}
+- {type: power_station, name: Bielsko-Biala, lon: 19.12792, lat: 49.63162, why: customer for Karviná}
+- {type: oil_refinery, name: Subotica, lon: 19.55411, lat: 46.1851, why: customer for Algyő}
+- {type: oil_refinery, name: Oradea, lon: 22.05487, lat: 46.96417, why: customer for Suplacu de Barcău}
+- {type: factory, name: Miskolc, lon: 20.79742, lat: 47.99049, why: customer for Ózd}
+- {type: factory, name: Kecskemét, lon: 19.54566, lat: 46.87847, why: customer for Dunaújváros}
+- {type: factory, name: Žilina, lon: 18.5883, lat: 49.17088, why: customer for Třinec}
+- {type: factory, name: Chrzanów, lon: 19.41072, lat: 50.24897, why: customer for Nowa Huta}
+- {type: sawmill, name: Prešov, lon: 21.27444, lat: 48.90642, why: customer for Košice}
+- {type: sawmill, name: Zvolen, lon: 19.29829, lat: 48.59549, why: customer for Prievidza}
+- {type: sawmill, name: Tatabánya, lon: 18.52136, lat: 47.60585, why: customer for Veszprém}
+- {type: sawmill, name: Nagykanizsa, lon: 16.86423, lat: 46.49823, why: customer for Zalaegerszeg}
+- {type: sawmill, name: Trnava, lon: 17.44472, lat: 48.43782, why: customer for Bratislava}
+- {type: sawmill, name: Osijek, lon: 18.54895, lat: 45.51312, why: customer for Osijek}
+- {type: sawmill, name: Bijeljina, lon: 19.27535, lat: 44.85506, why: customer for Šabac}
+- {type: sawmill, name: Arad, lon: 21.43509, lat: 46.27653, why: customer for Timişoara}
+- {type: factory, name: Baja, lon: 19.06837, lat: 46.22887, why: customer for Subotica}
+- {type: factory, name: Košice, lon: 21.39427, lat: 48.75825, why: customer for Michalovce}
+- {type: factory, name: Timişoara, lon: 21.27633, lat: 45.91009, why: customer for Zrenjanin}
+- {type: factory, name: Kaposvár, lon: 17.65155, lat: 46.38012, why: customer for Kaposvár}
+- {type: factory, name: Sremska Mitrovica, lon: 19.61532, lat: 44.90612, why: customer for Bijeljina}
+- {type: factory, name: Uzhhorod, lon: 22.45176, lat: 48.57723, why: customer for Uzhhorod}
+- {type: factory, name: Osijek, lon: 18.73095, lat: 45.43815, why: customer for Osijek}
+- {type: factory, name: Bratislava, lon: 17.30927, lat: 48.25089, why: customer for Vienna}
+- {type: bank, name: Budapest, lon: 19.13336, lat: 47.50125, why: large town}
+- {type: bank, name: Vienna, lon: 16.34943, lat: 48.20985, why: large town}
+- {type: bank, name: Kraków, lon: 19.94444, lat: 50.09552, why: large town}
+- {type: bank, name: Bratislava, lon: 17.15122, lat: 48.16512, why: large town}
+- {type: bank, name: Timişoara, lon: 21.22698, lat: 45.78996, why: large town}
+- {type: bank, name: Sosnowiec, lon: 19.12298, lat: 50.29296, why: large town}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mountains-cut-off-towns
+expected_outcome: |
+  Explains that the terrain steps are too steep for roads and that the snow and rock limits do not fit the Alps, with concrete values for both.

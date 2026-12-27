@@ -1,0 +1,1096 @@
+/* Radio towers, railway land, landmarks and landscape, drawn by draw.py. The numbers of the items are used in realmap/towers.py. */
+grf {
+	grfid: "RMT\01";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: 6;
+	min_compatible_version: 3;
+}
+
+// What follows is written by draw.py.
+
+spriteset(pic_lakihegy, "objects.png") {
+	[1, 1, 64, 124, -31, -106]
+}
+spritelayout tile_lakihegy {
+	ground { sprite: 3962; }
+	building { sprite: pic_lakihegy; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 108; }
+}
+item(FEAT_OBJECTS, lakihegy, 0) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_LAKIHEGY);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 14;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_lakihegy; }
+}
+
+spriteset(pic_concrete, "objects.png") {
+	[66, 1, 44, 112, -21, -94]
+}
+spritelayout tile_concrete {
+	ground { sprite: 3962; }
+	building { sprite: pic_concrete; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 96; }
+}
+item(FEAT_OBJECTS, concrete, 1) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_CONCRETE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 12;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_concrete; }
+}
+
+spriteset(pic_danube, "objects.png") {
+	[111, 1, 52, 116, -25, -98]
+}
+spritelayout tile_danube {
+	ground { sprite: 3962; }
+	building { sprite: pic_danube; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 100; }
+}
+item(FEAT_OBJECTS, danube, 2) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_DANUBE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 13;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_danube; }
+}
+
+spriteset(pic_kamzik, "objects.png") {
+	[164, 1, 52, 118, -25, -100]
+}
+spritelayout tile_kamzik {
+	ground { sprite: 3962; }
+	building { sprite: pic_kamzik; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 102; }
+}
+item(FEAT_OBJECTS, kamzik, 3) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_KAMZIK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 13;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_kamzik; }
+}
+
+spriteset(pic_lattice, "objects.png") {
+	[217, 1, 64, 104, -31, -86]
+}
+spritelayout tile_lattice {
+	ground { sprite: 3962; }
+	building { sprite: pic_lattice; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 88; }
+}
+item(FEAT_OBJECTS, lattice, 4) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_LATTICE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_lattice; }
+}
+
+spriteset(pic_land, "objects.png") {
+	[282, 1, 64, 31, -31, 0]
+}
+spritelayout tile_land {
+	ground { sprite: pic_land; }
+}
+item(FEAT_OBJECTS, land, 5) {
+	property {
+		class: "RMLD";
+		classname: string(STR_CLASS_LAND);
+		name: string(STR_LAND);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_land; }
+}
+
+spriteset(pic_land_x, "objects.png") {
+	[347, 1, 64, 31, -31, 0]
+}
+spritelayout tile_land_x {
+	ground { sprite: pic_land_x; }
+}
+item(FEAT_OBJECTS, land_x, 6) {
+	property {
+		class: "RMLD";
+		classname: string(STR_CLASS_LAND);
+		name: string(STR_LAND_X);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_land_x; }
+}
+
+spriteset(pic_land_y, "objects.png") {
+	[412, 1, 64, 31, -31, 0]
+}
+spritelayout tile_land_y {
+	ground { sprite: pic_land_y; }
+}
+item(FEAT_OBJECTS, land_y, 7) {
+	property {
+		class: "RMLD";
+		classname: string(STR_CLASS_LAND);
+		name: string(STR_LAND_Y);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_land_y; }
+}
+
+spriteset(pic_szechenyi, "objects.png") {
+	[477, 1, 50, 106, -24, -100]
+}
+spritelayout tile_szechenyi {
+	ground { sprite: 3962; }
+	building { sprite: pic_szechenyi; xoffset: 3; yoffset: 3; xextent: 10; yextent: 10; zextent: 110; }
+}
+item(FEAT_OBJECTS, szechenyi, 8) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_SZECHENYI);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 14;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_szechenyi; }
+}
+
+spriteset(pic_parliament, "objects.png") {
+	[528, 1, 110, 92, -54, -48]
+	[639, 1, 110, 92, -54, -48]
+}
+spritelayout tile_parliament {
+	ground { sprite: 3981; }
+	building { sprite: pic_parliament(relative_x); xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 62; }
+}
+item(FEAT_OBJECTS, parliament, 9) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PARLIAMENT);
+		climates_available: ALL_CLIMATES;
+		size: [2, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_parliament; }
+}
+
+spriteset(pic_buda_castle, "objects.png") {
+	[750, 1, 110, 84, -54, -40]
+	[861, 1, 110, 84, -54, -40]
+}
+spritelayout tile_buda_castle {
+	ground { sprite: 3981; }
+	building { sprite: pic_buda_castle(relative_x); xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 54; }
+}
+item(FEAT_OBJECTS, buda_castle, 10) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_BUDA_CASTLE);
+		climates_available: ALL_CLIMATES;
+		size: [2, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 7;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_buda_castle; }
+}
+
+spriteset(pic_esztergom, "objects.png") {
+	[972, 1, 64, 84, -31, -54]
+}
+spritelayout tile_esztergom {
+	ground { sprite: 3981; }
+	building { sprite: pic_esztergom; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 68; }
+}
+item(FEAT_OBJECTS, esztergom, 11) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_ESZTERGOM);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_esztergom; }
+}
+
+spriteset(pic_pannonhalma, "objects.png") {
+	[1037, 1, 64, 86, -31, -56]
+}
+spritelayout tile_pannonhalma {
+	ground { sprite: 3981; }
+	building { sprite: pic_pannonhalma; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 70; }
+}
+item(FEAT_OBJECTS, pannonhalma, 12) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PANNONHALMA);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_pannonhalma; }
+}
+
+spriteset(pic_debrecen, "objects.png") {
+	[1102, 1, 64, 76, -31, -46]
+}
+spritelayout tile_debrecen {
+	ground { sprite: 3981; }
+	building { sprite: pic_debrecen; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 60; }
+}
+item(FEAT_OBJECTS, debrecen, 13) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_DEBRECEN);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_debrecen; }
+}
+
+spriteset(pic_szeged, "objects.png") {
+	[1167, 1, 64, 104, -31, -74]
+}
+spritelayout tile_szeged {
+	ground { sprite: 3981; }
+	building { sprite: pic_szeged; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 88; }
+}
+item(FEAT_OBJECTS, szeged, 14) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_SZEGED);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_szeged; }
+}
+
+spriteset(pic_eger, "objects.png") {
+	[1232, 1, 64, 62, -31, -32]
+}
+spritelayout tile_eger {
+	ground { sprite: 3981; }
+	building { sprite: pic_eger; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 46; }
+}
+item(FEAT_OBJECTS, eger, 15) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_EGER);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 6;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_eger; }
+}
+
+spriteset(pic_stephansdom, "objects.png") {
+	[1297, 1, 64, 122, -31, -92]
+}
+spritelayout tile_stephansdom {
+	ground { sprite: 3981; }
+	building { sprite: pic_stephansdom; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 106; }
+}
+item(FEAT_OBJECTS, stephansdom, 16) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_STEPHANSDOM);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 14;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_stephansdom; }
+}
+
+spriteset(pic_riesenrad, "objects.png") {
+	[1, 126, 72, 92, -35, -62]
+}
+spritelayout tile_riesenrad {
+	ground { sprite: 3981; }
+	building { sprite: pic_riesenrad; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, riesenrad, 17) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_RIESENRAD);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_riesenrad; }
+}
+
+spriteset(pic_schonbrunn, "objects.png") {
+	[74, 126, 110, 66, -54, -22]
+	[185, 126, 110, 66, -54, -22]
+}
+spritelayout tile_schonbrunn {
+	ground { sprite: 3981; }
+	building { sprite: pic_schonbrunn(relative_x); xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 36; }
+}
+item(FEAT_OBJECTS, schonbrunn, 18) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_SCHONBRUNN);
+		climates_available: ALL_CLIMATES;
+		size: [2, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 5;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_schonbrunn; }
+}
+
+spriteset(pic_bratislava, "objects.png") {
+	[296, 126, 64, 80, -31, -50]
+}
+spritelayout tile_bratislava {
+	ground { sprite: 3981; }
+	building { sprite: pic_bratislava; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 64; }
+}
+item(FEAT_OBJECTS, bratislava, 19) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_BRATISLAVA);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_bratislava; }
+}
+
+spriteset(pic_spis, "objects.png") {
+	[361, 126, 64, 70, -31, -40]
+}
+spritelayout tile_spis {
+	ground { sprite: 3981; }
+	building { sprite: pic_spis; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 54; }
+}
+item(FEAT_OBJECTS, spis, 20) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_SPIS);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 7;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_spis; }
+}
+
+spriteset(pic_kosice, "objects.png") {
+	[426, 126, 64, 88, -31, -58]
+}
+spritelayout tile_kosice {
+	ground { sprite: 3981; }
+	building { sprite: pic_kosice; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 72; }
+}
+item(FEAT_OBJECTS, kosice, 21) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_KOSICE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_kosice; }
+}
+
+spriteset(pic_wawel, "objects.png") {
+	[491, 126, 64, 88, -31, -58]
+}
+spritelayout tile_wawel {
+	ground { sprite: 3981; }
+	building { sprite: pic_wawel; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 72; }
+}
+item(FEAT_OBJECTS, wawel, 22) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_WAWEL);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_wawel; }
+}
+
+spriteset(pic_graz, "objects.png") {
+	[556, 126, 64, 84, -31, -54]
+}
+spritelayout tile_graz {
+	ground { sprite: 3981; }
+	building { sprite: pic_graz; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 68; }
+}
+item(FEAT_OBJECTS, graz, 23) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_GRAZ);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_graz; }
+}
+
+spriteset(pic_timisoara, "objects.png") {
+	[621, 126, 64, 104, -31, -74]
+}
+spritelayout tile_timisoara {
+	ground { sprite: 3981; }
+	building { sprite: pic_timisoara; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 88; }
+}
+item(FEAT_OBJECTS, timisoara, 24) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_TIMISOARA);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_timisoara; }
+}
+
+spriteset(pic_petrovaradin, "objects.png") {
+	[686, 126, 64, 66, -31, -36]
+}
+spritelayout tile_petrovaradin {
+	ground { sprite: 3981; }
+	building { sprite: pic_petrovaradin; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 50; }
+}
+item(FEAT_OBJECTS, petrovaradin, 25) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PETROVARADIN);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 7;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_petrovaradin; }
+}
+
+spriteset(pic_palanok, "objects.png") {
+	[751, 126, 64, 76, -31, -46]
+}
+spritelayout tile_palanok {
+	ground { sprite: 3981; }
+	building { sprite: pic_palanok; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 60; }
+}
+item(FEAT_OBJECTS, palanok, 26) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PALANOK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_palanok; }
+}
+
+spriteset(pic_vines_x, "objects.png") {
+	[816, 126, 64, 60, -31, -26]
+	[881, 126, 64, 60, -31, -26]
+	[946, 126, 64, 60, -31, -26]
+	[1011, 126, 64, 60, -31, -26]
+	[1076, 126, 64, 60, -31, -26]
+	[1141, 126, 64, 60, -31, -26]
+	[1206, 126, 64, 60, -31, -26]
+	[1271, 126, 64, 60, -31, -26]
+	[1, 231, 64, 60, -31, -26]
+	[66, 231, 64, 60, -31, -26]
+	[131, 231, 64, 60, -31, -26]
+	[196, 231, 64, 60, -31, -26]
+	[261, 231, 64, 60, -31, -26]
+	[326, 231, 64, 60, -31, -26]
+	[391, 231, 64, 60, -31, -26]
+	[456, 231, 64, 60, -31, -26]
+	[521, 231, 64, 60, -31, -26]
+	[586, 231, 64, 60, -31, -26]
+	[651, 231, 64, 60, -31, -26]
+}
+spritelayout tile_vines_x {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_vines_x(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, vines_x, 27) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_VINES_X);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_vines_x; }
+}
+
+spriteset(pic_vines_y, "objects.png") {
+	[716, 231, 64, 60, -31, -26]
+	[781, 231, 64, 60, -31, -26]
+	[846, 231, 64, 60, -31, -26]
+	[911, 231, 64, 60, -31, -26]
+	[976, 231, 64, 60, -31, -26]
+	[1041, 231, 64, 60, -31, -26]
+	[1106, 231, 64, 60, -31, -26]
+	[1171, 231, 64, 60, -31, -26]
+	[1236, 231, 64, 60, -31, -26]
+	[1301, 231, 64, 60, -31, -26]
+	[1, 292, 64, 60, -31, -26]
+	[66, 292, 64, 60, -31, -26]
+	[131, 292, 64, 60, -31, -26]
+	[196, 292, 64, 60, -31, -26]
+	[261, 292, 64, 60, -31, -26]
+	[326, 292, 64, 60, -31, -26]
+	[391, 292, 64, 60, -31, -26]
+	[456, 292, 64, 60, -31, -26]
+	[521, 292, 64, 60, -31, -26]
+}
+spritelayout tile_vines_y {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_vines_y(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, vines_y, 28) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_VINES_Y);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_vines_y; }
+}
+
+spriteset(pic_reeds_1, "objects.png") {
+	[586, 292, 64, 50, -31, -16]
+}
+spritelayout tile_reeds_1 {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_reeds_1; }
+}
+item(FEAT_OBJECTS, reeds_1, 29) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_REEDS_1);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_reeds_1; }
+}
+
+spriteset(pic_reeds_2, "objects.png") {
+	[651, 292, 64, 50, -31, -16]
+}
+spritelayout tile_reeds_2 {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_reeds_2; }
+}
+item(FEAT_OBJECTS, reeds_2, 30) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_REEDS_2);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_reeds_2; }
+}
+
+spriteset(pic_reeds_3, "objects.png") {
+	[716, 292, 64, 50, -31, -16]
+}
+spritelayout tile_reeds_3 {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_reeds_3; }
+}
+item(FEAT_OBJECTS, reeds_3, 31) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_REEDS_3);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_reeds_3; }
+}
+
+spriteset(pic_puszta_1, "objects.png") {
+	[781, 292, 64, 40, -31, -6]
+}
+spritelayout tile_puszta_1 {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_puszta_1; }
+}
+item(FEAT_OBJECTS, puszta_1, 32) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_PUSZTA_1);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_puszta_1; }
+}
+
+spriteset(pic_puszta_2, "objects.png") {
+	[846, 292, 64, 40, -31, -6]
+}
+spritelayout tile_puszta_2 {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_puszta_2; }
+}
+item(FEAT_OBJECTS, puszta_2, 33) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_PUSZTA_2);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_puszta_2; }
+}
+
+spriteset(pic_well, "objects.png") {
+	[911, 292, 64, 74, -31, -40]
+}
+spritelayout tile_well {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_well; }
+}
+item(FEAT_OBJECTS, well, 34) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_WELL);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_well; }
+}
+
+spriteset(pic_cattle, "objects.png") {
+	[976, 292, 64, 74, -31, -40]
+}
+spritelayout tile_cattle {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_cattle; }
+}
+item(FEAT_OBJECTS, cattle, 35) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_CATTLE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_cattle; }
+}
+
+spriteset(pic_sheep, "objects.png") {
+	[1041, 292, 64, 60, -31, -26]
+	[1106, 292, 64, 60, -31, -26]
+	[1171, 292, 64, 60, -31, -26]
+	[1236, 292, 64, 60, -31, -26]
+	[1301, 292, 64, 60, -31, -26]
+	[1, 367, 64, 60, -31, -26]
+	[66, 367, 64, 60, -31, -26]
+	[131, 367, 64, 60, -31, -26]
+	[196, 367, 64, 60, -31, -26]
+	[261, 367, 64, 60, -31, -26]
+	[326, 367, 64, 60, -31, -26]
+	[391, 367, 64, 60, -31, -26]
+	[456, 367, 64, 60, -31, -26]
+	[521, 367, 64, 60, -31, -26]
+	[586, 367, 64, 60, -31, -26]
+	[651, 367, 64, 60, -31, -26]
+	[716, 367, 64, 60, -31, -26]
+	[781, 367, 64, 60, -31, -26]
+	[846, 367, 64, 60, -31, -26]
+}
+spritelayout tile_sheep {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_sheep(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, sheep, 36) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_SHEEP);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_sheep; }
+}
+
+spriteset(pic_hay, "objects.png") {
+	[911, 367, 64, 60, -31, -26]
+	[976, 367, 64, 60, -31, -26]
+	[1041, 367, 64, 60, -31, -26]
+	[1106, 367, 64, 60, -31, -26]
+	[1171, 367, 64, 60, -31, -26]
+	[1236, 367, 64, 60, -31, -26]
+	[1301, 367, 64, 60, -31, -26]
+	[1, 428, 64, 60, -31, -26]
+	[66, 428, 64, 60, -31, -26]
+	[131, 428, 64, 60, -31, -26]
+	[196, 428, 64, 60, -31, -26]
+	[261, 428, 64, 60, -31, -26]
+	[326, 428, 64, 60, -31, -26]
+	[391, 428, 64, 60, -31, -26]
+	[456, 428, 64, 60, -31, -26]
+	[521, 428, 64, 60, -31, -26]
+	[586, 428, 64, 60, -31, -26]
+	[651, 428, 64, 60, -31, -26]
+	[716, 428, 64, 60, -31, -26]
+}
+spritelayout tile_hay {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_hay(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, hay, 37) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_HAY);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_hay; }
+}
+
+spriteset(pic_hut, "objects.png") {
+	[781, 428, 64, 74, -31, -40]
+}
+spritelayout tile_hut {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_hut; }
+}
+item(FEAT_OBJECTS, hut, 38) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_HUT);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_hut; }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-region-first-map
+expected_outcome: |
+  A playable scenario of Wales is built. Aberaeron is on it, all towns are on the main road network, and the reply says what was chosen and what is still off.

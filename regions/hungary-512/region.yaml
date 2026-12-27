@@ -1,0 +1,25 @@
+# All of Hungary on a quarter of the tiles: the same area as "hungary", at half the detail.
+# Anything not set here comes from regions/hungary/region.yaml.
+based_on: hungary
+size: [512, 512]
+km_per_tile: 1
+terrain:
+  metres_per_level: 45  # a tile is twice as wide, so slopes stay about as steep
+  max_level: 60
+rivers:
+  min_km: 140
+  wide_from: 0.5        # only the Danube
+riverfronts: null       # the designs are for the other map
+towns:
+  count: 70
+  spacing: 18
+  biggest: 7000
+industries:
+  density: 30
+  areas: null           # the numbers are for the other map
+  longest_haul: 100
+stations: null
+crossings: null
+terrain_by_hand: null
+dams: null
+landmarks: null

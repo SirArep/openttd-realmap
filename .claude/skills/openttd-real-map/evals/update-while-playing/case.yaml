@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: update-while-playing
+expected_outcome: |
+  Does not replace the graphics file while the game runs; compares before replacing; tells the person to restart the game.

@@ -1,0 +1,152 @@
+# What goes on the map. Edit freely, then run: python -m realmap build slovenia
+towns:
+- {name: Zagreb, lon: 15.97798, lat: 45.81444, population: 6900, city: true, people: 663592, country: HR, source: 'geonames:3186886'}
+- {name: Graz, lon: 15.44197, lat: 47.06733, population: 4310, city: true, people: 303270, country: AT, source: 'geonames:2778067'}
+- {name: Ljubljana, lon: 14.50513, lat: 46.05108, population: 4040, city: true, people: 272220, country: SI, source: 'geonames:3196359'}
+- {name: Trieste, lon: 13.77678, lat: 45.64953, population: 3400, city: true, people: 204338, country: IT, source: 'geonames:3165185'}
+- {name: Rijeka, lon: 14.44241, lat: 45.32673, population: 2320, city: true, people: 107964, country: HR, source: 'geonames:3191648'}
+- {name: Klagenfurt, lon: 14.30528, lat: 46.62472, population: 2220, city: true, people: 100316, country: AT, source: 'geonames:2774326'}
+- {name: Udine, lon: 13.23715, lat: 46.0693, population: 2220, city: true, people: 100170, country: IT, source: 'geonames:3165072'}
+- {name: Maribor, lon: 15.64593, lat: 46.55583, population: 2170, city: false, people: 96209, country: SI, source: 'geonames:3195506'}
+- {name: Villach, lon: 13.85583, lat: 46.61028, population: 1610, city: false, people: 58882, country: AT, source: 'geonames:2762372'}
+- {name: Pordenone, lon: 12.66051, lat: 45.95689, population: 1460, city: false, people: 49878, country: IT, source: 'geonames:3170147'}
+- {name: Karlovac, lon: 15.55, lat: 45.49167, population: 1310, city: false, people: 41869, country: HR, source: 'geonames:3345300'}
+- {name: Celje, lon: 15.26044, lat: 46.23092, population: 1240, city: false, people: 38059, country: SI, source: 'geonames:3202781'}
+- {name: Kranj, lon: 14.35561, lat: 46.23887, population: 1240, city: false, people: 37966, country: SI, source: 'geonames:3197378'}
+- {name: Varaždin, lon: 16.33778, lat: 46.30444, population: 1200, city: false, people: 36187, country: HR, source: 'geonames:3188383'}
+- {name: Gorizia, lon: 13.62167, lat: 45.94088, population: 1170, city: false, people: 34428, country: IT, source: 'geonames:3175986'}
+- {name: Monfalcone, lon: 13.53292, lat: 45.80463, population: 1000, city: false, people: 26706, country: IT, source: 'geonames:3173153'}
+- {name: Koper, lon: 13.72963, lat: 45.5482, population: 980, city: false, people: 25753, country: SI, source: 'geonames:3197753'}
+- {name: Novo Mesto, lon: 15.16886, lat: 45.80397, population: 950, city: false, people: 24446, country: SI, source: 'geonames:3194351'}
+- {name: Bjelovar, lon: 16.85071, lat: 45.89789, population: 950, city: false, people: 24392, country: HR, source: 'geonames:3203982'}
+- {name: Velenje, lon: 15.11277, lat: 46.35719, population: 950, city: false, people: 24327, country: SI, source: 'geonames:3189075'}
+- {name: Velika Kladuša, lon: 15.80579, lat: 45.18497, population: 830, city: false, people: 19330, country: BA, source: 'geonames:3188225'}
+- {name: Zaprešić, lon: 15.80778, lat: 45.85639, population: 810, city: false, people: 18768, country: HR, source: 'geonames:3186781'}
+- {name: Ptuj, lon: 15.87018, lat: 46.42005, population: 790, city: false, people: 17984, country: SI, source: 'geonames:3192241'}
+- {name: Trbovlje, lon: 15.05178, lat: 46.1541, population: 710, city: false, people: 15163, country: SI, source: 'geonames:3188915'}
+- {name: Kamnik, lon: 14.61207, lat: 46.22587, population: 670, city: false, people: 13644, country: SI, source: 'geonames:3198365'}
+- {name: Jesenice, lon: 14.06232, lat: 46.4324, population: 660, city: false, people: 13255, country: SI, source: 'geonames:3198647'}
+- {name: Codroipo, lon: 12.97985, lat: 45.96469, population: 650, city: false, people: 12811, country: IT, source: 'geonames:3178496'}
+- {name: San Vito al Tagliamento, lon: 12.85945, lat: 45.9168, population: 640, city: false, people: 12599, country: IT, source: 'geonames:3167186'}
+- {name: Cervignano del Friuli, lon: 13.33929, lat: 45.82082, population: 630, city: false, people: 12275, country: IT, source: 'geonames:3178992'}
+- {name: Spilimbergo, lon: 12.89241, lat: 46.11345, population: 610, city: false, people: 11789, country: IT, source: 'geonames:3166262'}
+- {name: Knittelfeld, lon: 14.81667, lat: 47.21667, population: 610, city: false, people: 11718, country: AT, source: 'geonames:2773887'}
+- {name: Gemona, lon: 13.12237, lat: 46.27405, population: 590, city: false, people: 11141, country: IT, source: 'geonames:3176234'}
+- {name: Dugo Selo, lon: 16.24444, lat: 45.80611, population: 590, city: false, people: 11097, country: HR, source: 'geonames:3201009'}
+- {name: Križevci, lon: 16.5425, lat: 46.02194, population: 570, city: false, people: 10522, country: HR, source: 'geonames:3197230'}
+- {name: Sankt Veit an der Glan, lon: 14.36028, lat: 46.76806, population: 570, city: false, people: 10477, country: AT, source: 'geonames:2766359'}
+- {name: Leibnitz, lon: 15.53836, lat: 46.78161, population: 540, city: false, people: 9620, country: AT, source: 'geonames:2772753'}
+- {name: Postojna, lon: 14.21528, lat: 45.77435, population: 540, city: false, people: 9605, country: SI, source: 'geonames:3192673'}
+- {name: Voitsberg, lon: 15.15313, lat: 47.04445, population: 540, city: false, people: 9517, country: AT, source: 'geonames:2762327'}
+- {name: Idrija, lon: 14.02787, lat: 46.00295, population: 350, city: false, people: 5955, country: SI, source: 'geonames:3199171'}
+- {name: Kočevje, lon: 14.86036, lat: 45.64323, population: 400, city: false, people: 8113, country: SI, source: 'geonames:3197943'}
+- {name: Bled, lon: 14.11652, lat: 46.36859, population: 350, city: false, people: 5181, country: SI, source: 'geonames:3203925'}
+- {name: Piran, lon: 13.57056, lat: 45.52778, population: 350, city: false, people: 4192, country: SI, source: 'geonames:3193341'}
+industries:
+- {type: coal_mine, name: Velenje, lon: 15.0989, lat: 46.41311, why: hand-picked place}
+- {type: coal_mine, name: Trbovlje, lon: 14.9923, lat: 46.17478, why: hand-picked place}
+- {type: coal_mine, name: Hrastnik, lon: 15.1205, lat: 46.1745, why: hand-picked place}
+- {type: coal_mine, name: Kočevje, lon: 14.84085, lat: 45.68826, why: hand-picked place}
+- {type: coal_mine, name: Raša, lon: 14.0993, lat: 45.09759, why: hand-picked place}
+- {type: coal_mine, name: Köflach, lon: 15.10709, lat: 47.05238, why: hand-picked place}
+- {type: coal_mine, name: Fohnsdorf, lon: 14.65517, lat: 47.27214, why: hand-picked place}
+- {type: coal_mine, name: Trieste, lon: 14.10069, lat: 45.71476, why: 'osm:node/1680350018'}
+- {type: coal_mine, name: Rudnik črnega premoga Vremski Britof, lon: 14.00198, lat: 45.6314, why: 'osm:way/275384641'}
+- {type: coal_mine, name: Frančiškov rov, lon: 14.87374, lat: 46.53752, why: 'osm:node/3623223130'}
+- {type: coal_mine, name: Premogovnik Sečovlje, lon: 13.64268, lat: 45.46289, why: 'osm:node/12045645909'}
+- {type: coal_mine, name: Rudnik Petrov dol, lon: 16.8304, lat: 46.09974, why: 'osm:node/14111578112'}
+- {type: coal_mine, name: Pozzo Adria, lon: 13.94738, lat: 45.64373, why: 'osm:way/54311125'}
+- {type: coal_mine, name: Wodcicki, lon: 14.71144, lat: 47.14498, why: 'osm:way/530570641'}
+- {type: coal_mine, name: Ljubljana, lon: 14.61268, lat: 46.0571, why: 'osm:way/757719787'}
+- {type: iron_ore_mine, name: Hüttenberg, lon: 14.60032, lat: 46.94766, why: hand-picked place}
+- {type: iron_ore_mine, name: Savske jame, lon: 13.9899, lat: 46.46472, why: hand-picked place}
+- {type: iron_ore_mine, name: Erwarthstollen, lon: 14.3738, lat: 46.81664, why: 'osm:node/1451075680'}
+- {type: iron_ore_mine, name: Klagenfurt, lon: 14.19015, lat: 46.66952, why: 'osm:node/1739472594'}
+- {type: iron_ore_mine, name: Štolm - rudniški rov, lon: 14.11643, lat: 46.28424, why: 'osm:node/8690288671'}
+- {type: iron_ore_mine, name: Graz, lon: 15.36751, lat: 47.03868, why: 'osm:node/9588286697'}
+- {type: oil_wells, name: Dugo Selo, lon: 16.46881, lat: 45.63471, why: 'osm:node/2392590455'}
+- {type: oil_wells, name: Dugo Selo, lon: 16.29907, lat: 45.73251, why: 'osm:node/9033059516'}
+- {type: oil_wells, name: Dugo Selo, lon: 16.43569, lat: 45.74336, why: 'osm:node/4968950552'}
+- {type: oil_wells, name: Buštoniski Krug Gornje Plavnice- Dokinci, lon: 16.87064, lat: 45.95266, why: 'osm:way/1048777838'}
+- {type: oil_wells, name: Varaždin, lon: 16.47371, lat: 46.40453, why: 'osm:node/9737537210'}
+- {type: power_station, name: Šoštanj, lon: 15.14428, lat: 46.31756, why: hand-picked place}
+- {type: power_station, name: Trbovlje, lon: 15.06048, lat: 46.06968, why: hand-picked place}
+- {type: power_station, name: Krško, lon: 15.56193, lat: 45.97838, why: hand-picked place}
+- {type: power_station, name: Plomin, lon: 14.13858, lat: 45.19645, why: hand-picked place}
+- {type: power_station, name: Energetika Ljubljana, lon: 14.42954, lat: 46.11391, why: 'osm:relation/15822842'}
+- {type: power_station, name: Blok kotlovnica Švarča, lon: 15.46014, lat: 45.47323, why: 'osm:node/8510718159'}
+- {type: power_station, name: Termoelektrana-toplana Zagreb, lon: 16.07688, lat: 45.75112, why: 'osm:way/33848854'}
+- {type: steel_mill, name: Ravne na Koroškem, lon: 14.9706, lat: 46.55968, why: hand-picked place}
+- {type: steel_mill, name: Štore, lon: 15.33621, lat: 46.22777, why: hand-picked place}
+- {type: steel_mill, name: Donawitz, lon: 15.02475, lat: 47.38969, why: hand-picked place}
+- {type: steel_mill, name: S.I.T. SpA, lon: 12.80595, lat: 45.85221, why: 'osm:way/36430363'}
+- {type: steel_mill, name: Udine, lon: 13.22036, lat: 46.01139, why: 'osm:way/1039449646'}
+- {type: forest, name: Karlovac, lon: 15.62096, lat: 45.33856, why: wooded land}
+- {type: forest, name: Novo Mesto, lon: 15.32427, lat: 45.93518, why: wooded land}
+- {type: forest, name: Koper, lon: 13.93393, lat: 45.33823, why: wooded land}
+- {type: forest, name: Leibnitz, lon: 15.33234, lat: 46.77486, why: wooded land}
+- {type: forest, name: Kočevje, lon: 15.02549, lat: 45.32858, why: wooded land}
+- {type: forest, name: Zagreb, lon: 15.9728, lat: 45.55499, why: wooded land}
+- {type: forest, name: Postojna, lon: 14.17526, lat: 45.54341, why: wooded land}
+- {type: forest, name: Piran, lon: 13.65784, lat: 45.38351, why: wooded land}
+- {type: forest, name: Monfalcone, lon: 13.73564, lat: 45.80737, why: wooded land}
+- {type: forest, name: Gemona, lon: 13.26906, lat: 46.39697, why: wooded land}
+- {type: forest, name: Ptuj, lon: 15.82827, lat: 46.31667, why: wooded land}
+- {type: forest, name: Ljubljana, lon: 14.73162, lat: 45.93, why: wooded land}
+- {type: forest, name: Karlovac, lon: 15.82606, lat: 45.45461, why: wooded land}
+- {type: forest, name: Dugo Selo, lon: 16.32183, lat: 45.56678, why: wooded land}
+- {type: forest, name: Karlovac, lon: 15.77031, lat: 45.63007, why: wooded land}
+- {type: farm, name: Udine, lon: 13.17043, lat: 46.00114, why: farmland}
+- {type: farm, name: San Vito al Tagliamento, lon: 12.74573, lat: 45.87978, why: farmland}
+- {type: farm, name: Ptuj, lon: 16.13724, lat: 46.56161, why: farmland}
+- {type: farm, name: Bjelovar, lon: 16.68698, lat: 45.91766, why: farmland}
+- {type: farm, name: San Vito al Tagliamento, lon: 12.92598, lat: 45.80333, why: farmland}
+- {type: farm, name: Udine, lon: 13.09778, lat: 46.13689, why: farmland}
+- {type: farm, name: Udine, lon: 13.34533, lat: 46.1212, why: farmland}
+- {type: farm, name: Leibnitz, lon: 15.36097, lat: 46.85742, why: farmland}
+- {type: farm, name: Leibnitz, lon: 15.8468, lat: 46.80634, why: farmland}
+- {type: farm, name: Sankt Veit an der Glan, lon: 14.3793, lat: 46.70535, why: farmland}
+- {type: farm, name: Pordenone, lon: 12.65742, lat: 46.04361, why: farmland}
+- {type: farm, name: Cervignano del Friuli, lon: 13.17025, lat: 45.85162, why: farmland}
+- {type: farm, name: Ptuj, lon: 15.70639, lat: 46.44174, why: farmland}
+- {type: farm, name: Križevci, lon: 16.46275, lat: 46.04203, why: farmland}
+- {type: farm, name: Varaždin, lon: 16.21898, lat: 46.33478, why: farmland}
+- {type: farm, name: Dugo Selo, lon: 16.4655, lat: 45.67612, why: farmland}
+- {type: farm, name: Križevci, lon: 16.53819, lat: 45.82457, why: farmland}
+- {type: farm, name: Dugo Selo, lon: 16.27712, lat: 45.76143, why: farmland}
+- {type: farm, name: Leibnitz, lon: 15.64242, lat: 46.76984, why: farmland}
+- {type: farm, name: Leibnitz, lon: 15.57054, lat: 46.92301, why: farmland}
+- {type: farm, name: Kamnik, lon: 14.49297, lat: 46.22224, why: farmland}
+- {type: farm, name: Varaždin, lon: 16.50051, lat: 46.37869, why: farmland}
+- {type: farm, name: Cervignano del Friuli, lon: 13.39926, lat: 45.79739, why: farmland}
+- {type: farm, name: Križevci, lon: 16.724, lat: 46.19701, why: farmland}
+- {type: sawmill, name: Kočevje, lon: 14.91337, lat: 45.63732, why: hand-picked place}
+- {type: sawmill, name: Knittelfeld, lon: 14.85125, lat: 47.11956, why: 'osm:way/564422483'}
+- {type: sawmill, name: Voitsberg, lon: 15.28731, lat: 46.915, why: 'osm:way/82087826'}
+- {type: sawmill, name: M. Hechenblaickner HolzhandelsgesmbH, lon: 15.34949, lat: 47.09601, why: 'osm:way/123186330'}
+- {type: sawmill, name: Drvorez Ino, lon: 15.22954, lat: 44.87623, why: 'osm:way/229020411'}
+- {type: sawmill, name: Monfalcone, lon: 13.57989, lat: 45.85672, why: 'osm:way/308429773'}
+- {type: sawmill, name: Götzenbrugger Sägewerk, lon: 14.51504, lat: 47.26552, why: 'osm:way/351119436'}
+- {type: power_station, name: Knittelfeld, lon: 14.93523, lat: 47.17038, why: customer for Köflach}
+- {type: power_station, name: Križevci, lon: 16.60806, lat: 46.01438, why: customer for Rudnik Petrov dol}
+- {type: steel_mill, name: Klagenfurt, lon: 14.31917, lat: 46.70829, why: customer for Savske jame}
+- {type: oil_refinery, name: Dugo Selo, lon: 16.1926, lat: 45.83566, why: customer for Dugo Selo}
+- {type: oil_refinery, name: Križevci, lon: 16.53662, lat: 46.06638, why: customer for Varaždin}
+- {type: factory, name: Velenje, lon: 15.03897, lat: 46.37826, why: customer for Ravne na Koroškem}
+- {type: factory, name: Knittelfeld, lon: 14.8234, lat: 47.35492, why: customer for Donawitz}
+- {type: factory, name: Spilimbergo, lon: 12.86192, lat: 46.07588, why: customer for S.I.T. SpA}
+- {type: factory, name: Villach, lon: 13.89119, lat: 46.58804, why: customer for Klagenfurt}
+- {type: sawmill, name: Piran, lon: 13.69196, lat: 45.48565, why: customer for Koper}
+- {type: sawmill, name: Zagreb, lon: 15.97103, lat: 45.90495, why: customer for Zagreb}
+- {type: sawmill, name: Udine, lon: 13.15419, lat: 46.08681, why: customer for Gemona}
+- {type: factory, name: Varaždin, lon: 16.37739, lat: 46.25319, why: customer for Ptuj}
+- {type: factory, name: Maribor, lon: 15.62928, lat: 46.51548, why: customer for Leibnitz}
+- {type: factory, name: Dugo Selo, lon: 16.22949, lat: 45.85429, why: customer for Dugo Selo}
+- {type: oil_refinery, name: Varaždin, lon: 16.2836, lat: 46.34669, why: customer for Varaždin}
+- {type: factory, name: Ptuj, lon: 16.0202, lat: 46.48338, why: customer for Ptuj}
+- {type: factory, name: Križevci, lon: 16.58878, lat: 45.98286, why: customer for Bjelovar}
+- {type: bank, name: Zagreb, lon: 15.97826, lat: 45.8158, why: large town}
+- {type: bank, name: Graz, lon: 15.46109, lat: 47.08271, why: large town}
+- {type: bank, name: Ljubljana, lon: 14.50303, lat: 46.05687, why: large town}
+- {type: bank, name: Trieste, lon: 13.79319, lat: 45.64248, why: large town}
+- {type: bank, name: Rijeka, lon: 14.41198, lat: 45.35359, why: large town}
