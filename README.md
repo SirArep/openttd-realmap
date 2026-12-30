@@ -52,6 +52,10 @@ By hand, on Linux or WSL (the finished maps run everywhere):
 Building a map fetches open data for its area from public servers and keeps it in `cache/`. Please leave the cache in
 place, so that nothing is downloaded twice.
 
+## Contributing
+
+Bug reports, wrong places on a map and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## More
 
 - [How it works](docs/how-it-works.md): how the program decides, how a map is built, tests, packages.
@@ -73,7 +77,7 @@ here to the OpenTTD project: it does not accept work made with an LLM.
 | The drawings: `newgrf/objects.png` and `newgrf/realmap-objects.grf` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `regions/*/plan.yaml`, `docs/hungary.webp`, `docs/slovenia.webp`, and the maps you make | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
 
-Copyright (C) 2026 SirArep. The program comes without any warranty; see the license.
+Copyright (C) 2026 SirArep.
 
 The other pictures in `docs/` show the game with the [OpenGFX](https://github.com/OpenTTD/OpenGFX) graphics (GPL-2.0). `setup.sh` downloads OpenTTD and OpenGFX from
 their own site; they are not part of this repository.
@@ -90,3 +94,13 @@ their own site; they are not part of this repository.
 - [Natural Earth](https://www.naturalearthdata.com), public domain: main roads
 
 All of it is changed for the game: simplified, moved and combined.
+
+## No warranty
+
+The program, its drawings, its texts and the maps made with it are provided **as is**, without warranty of any
+kind. You use them at your own risk. The authors accept no responsibility for how or where they are used, or
+for any damage or loss that comes from using them, as far as the law allows.
+
+This is a summary and adds no terms of its own: see sections 11 and 12 of the [GPL-2.0](LICENSE) and the
+disclaimers in [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode) and
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

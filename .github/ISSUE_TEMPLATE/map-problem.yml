@@ -1,0 +1,24 @@
+name: Something wrong on a map
+description: A town, river, bridge, industry or landmark is missing or in the wrong place
+body:
+  - type: input
+    id: region
+    attributes:
+      label: Region and map file
+      placeholder: hungary, hungary-roads.scn
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where
+      placeholder: The town or river nearby
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what is there in reality?
+      description: A screenshot helps.
+    validations:
+      required: true
