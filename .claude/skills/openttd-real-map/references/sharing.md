@@ -27,6 +27,11 @@ Rules that prevent trouble:
 license. Unpack it to a new folder and load the maps from there before handing it out. Text for the readme: `about.txt`
 in the region's folder.
 
+## On GitHub
+
+A pushed tag like `v1.0` builds all regions anew and publishes one zip for each (`docs/how-it-works.md`, Releases). Pushing one is
+publishing: only on a clear request.
+
 ## Licenses
 
 - **Maps:** ODbL, because they contain OpenStreetMap data. Free to share, also commercially; sources must be named, and

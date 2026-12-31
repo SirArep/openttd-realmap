@@ -28,11 +28,13 @@ def credits() -> str:
 
 
 def about(region: Region, land: bool) -> str:
-    """The part of the readmes that all have in common: about.txt of the region, or a short list.
+    """The part of the readmes that all have in common: the region's own about.txt, or a short list.
+
+    Not that of the region it is based on, which counts other towns and landmarks.
 
     land: say what the ground kept for railways is (land.txt).
     """
-    text = region.file("about.txt")
+    text = region.dir / "about.txt"
     if not text.exists():
         return _summary(region)
     more = region.file("land.txt")
@@ -142,3 +144,7 @@ def _fill(text: str, fill: dict) -> str:
     wrapped = "\n".join(textwrap.fill(line, 96, initial_indent="  - ", subsequent_indent="    ", break_long_words=False)
                         for line in credits().splitlines())
     return text.replace("{credits}", wrapped)
+
+
+if __name__ == "__main__":  # the license that goes with the map data (.github/workflows/release.yml)
+    print(_fill((ROOT / "publish/map-data/license.txt").read_text(encoding="utf-8"), {}), end="")

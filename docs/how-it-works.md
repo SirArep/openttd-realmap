@@ -97,6 +97,19 @@ finds which waters of the finished map are joined for ships.
 to enter for each in OpenTTD's online content library. The texts are in `publish/`. It uploads nothing.
 Graphics file and maps belong together: a map asks for exactly the file it was built with.
 
+## Releases
+
+    git tag v1.0 && git push origin v1.0
+
+A pushed tag that starts with `v` makes GitHub build every region that has a `plan.yaml` and put one zip for each, like
+`slovenia-v1.0.zip`, on the release page (`.github/workflows/release.yml`). It publishes only if all regions were built; if one
+failed, choose **Re-run failed jobs**. **Actions > Release > Run workflow** builds the zips without a release, to try them first.
+
+Towns grow at random, so these are not the maps in your `build/`. The report of each build is on the page of the run.
+
+The map data comes from the pre-release `map-data`, so do not delete it. What is missing there, as for a new region, is downloaded
+from the public servers and added to it.
+
 ## Test
 
     .venv/bin/python -m pytest
