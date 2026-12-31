@@ -1,0 +1,26 @@
+# Drawings of Slovenia: python -m realmap drawings slovenia   (how: .claude/skills/openttd-real-map/references/drawing.md)
+# Each item is drawn by the function of the same name in slovenia.py.
+# number: maps know an item by it. Never change one, and never use it twice.
+# kind: landmark, tower (radio) or cover (landscape that anything can be built over). name: what players see.
+# long: 2 for a landmark of two tiles. slopes: true for a cover that may lie on slopes; its function then takes the slope.
+title: Realmap Objects Slovenia
+about: >-
+  Landmarks, radio towers and landscapes of Slovenia, for the maps of openttd-realmap.
+grfid: 'R\C2\A2\AB'   # made at random, so that no two files clash; never change it
+version: 1   # one more after every change to anything but the pictures, once a map has been given away
+items:
+  ljubljana: {number: 0, kind: landmark, name: Ljubljana Castle}
+  bled: {number: 1, kind: landmark, name: Bled Island, long: 2}
+  predjama: {number: 2, kind: landmark, name: Predjama Castle}
+  piran: {number: 3, kind: landmark, name: "St George's Church, Piran"}
+  zagreb: {number: 4, kind: landmark, name: Zagreb Cathedral}
+  hochosterwitz: {number: 5, kind: landmark, name: Hochosterwitz Castle}
+  miramare: {number: 6, kind: landmark, name: "Miramare Castle, Trieste"}
+  sljeme: {number: 7, kind: tower, name: Television tower (Sljeme)}
+  dobratsch: {number: 8, kind: tower, name: Television tower (Dobratsch)}
+  krvavec: {number: 9, kind: tower, name: Television tower (Krvavec)}
+  toplar: {number: 10, kind: cover, name: Hayrack (toplar)}
+  kozolec: {number: 11, kind: cover, name: Hayrack (kozolec)}
+  olives: {number: 12, kind: cover, name: Olive grove, slopes: true}
+  karst_wall: {number: 13, kind: cover, name: Karst with dry stone walls, slopes: true}
+  karst_rock: {number: 14, kind: cover, name: Karst, slopes: true}

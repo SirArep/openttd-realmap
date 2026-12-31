@@ -1,0 +1,21 @@
+##grflangid 0x01
+STR_GRF_NAME        :Realmap Objects Slovenia
+STR_GRF_DESC        :Landmarks, radio towers and landscapes of Slovenia, for the maps of openttd-realmap.
+STR_CLASS           :Radio towers
+STR_CLASS_LANDMARKS :Landmarks
+STR_CLASS_LANDSCAPE :Landscape
+STR_LJUBLJANA       :Ljubljana Castle
+STR_BLED            :Bled Island
+STR_PREDJAMA        :Predjama Castle
+STR_PIRAN           :St George's Church, Piran
+STR_ZAGREB          :Zagreb Cathedral
+STR_HOCHOSTERWITZ   :Hochosterwitz Castle
+STR_MIRAMARE        :Miramare Castle, Trieste
+STR_SLJEME          :Television tower (Sljeme)
+STR_DOBRATSCH       :Television tower (Dobratsch)
+STR_KRVAVEC         :Television tower (Krvavec)
+STR_TOPLAR          :Hayrack (toplar)
+STR_KOZOLEC         :Hayrack (kozolec)
+STR_OLIVES          :Olive grove
+STR_KARST_WALL      :Karst with dry stone walls
+STR_KARST_ROCK      :Karst

@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 from scipy import ndimage as ndi
 
-from . import savegame as sg
+from . import savegame as sg, terrain
 from .drawings import SHARED_ID
 
 HAND_PICKED = 9999  # as height, so that they come first
@@ -37,6 +37,26 @@ def choose(region, found: list[dict], least=60, apart=10, known=None, tile=None)
         if all(np.hypot(x - i, y - j) >= apart for o in out for i, j in (o["tile"], o["real"])):
             out.append({**t, "tile": (x, y), "real": real})
     return out
+
+
+def summits(chosen: list[dict], heights, water, taken, near=6) -> np.ndarray:
+    """Make room for one tile on the mountain top of each tower marked `high`, as steep peaks have no level ground. Returns the heights.
+
+    taken: tiles whose ground must stay as it is. The towers get their tile as if it were chosen by hand.
+    """
+    h, fixed = heights.copy(), terrain.fixed_ground(heights, water)
+    for i, j in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        fixed |= np.roll(taken, (i, j), (0, 1))
+    for t in chosen:
+        if not t.get("high") or t.get("put"):
+            continue
+        x, y = t["tile"]
+        spots = [(i, j) for i in range(x - near, x + near + 1) for j in range(y - near, y + near + 1) if np.hypot(i - x, j - y) <= near and not fixed[i:i + 2, j:j + 2].any()]
+        for i, j in sorted(spots, key=lambda s: np.hypot(s[0] - x, s[1] - y) - 2.0 * h[s[0]:s[0] + 2, s[1]:s[1] + 2].mean()):
+            if terrain.level_plot(h, fixed, i, j, 1):
+                t["put"] = t["tile"] = (i, j)
+                break
+    return h
 
 
 def _picked(t):

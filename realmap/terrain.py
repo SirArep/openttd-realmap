@@ -68,21 +68,22 @@ def fixed_ground(h: np.ndarray, water: np.ndarray) -> np.ndarray:
     return binary_dilation(water, np.ones((3, 3))) | (h == 0)
 
 
-def level_plot(h: np.ndarray, fixed: np.ndarray, x: int, y: int) -> bool:
+def level_plot(h: np.ndarray, fixed: np.ndarray, x: int, y: int, size: int = PLOT) -> bool:
     """Level a plot with its first corner at (x, y), in place. False if that is impossible.
 
     Many industries need perfectly flat land. The ground around the plot rises or falls
     one level per tile, which keeps the slope rule. The plot is then marked as fixed.
     """
-    core = np.s_[x:x + PLOT + 1, y:y + PLOT + 1]
+    core = np.s_[x:x + size + 1, y:y + size + 1]
     x0, y0 = max(x - 24, 0), max(y - 24, 0)
-    win = np.s_[x0:x + PLOT + 25, y0:y + PLOT + 25]
+    win = np.s_[x0:x + size + 25, y0:y + size + 25]
     old = h[win].astype(int)
     i, j = np.ogrid[x0:x0 + old.shape[0], y0:y0 + old.shape[1]]
-    dx = np.maximum(np.maximum(x - i, i - x - PLOT), 0)
-    dy = np.maximum(np.maximum(y - j, j - y - PLOT), 0)
-    d = np.maximum(dx, dy)
-    stay = fixed[win] | (d == 24)  # on long steep slopes a plot would move ground without end
+    dx = np.maximum(np.maximum(x - i, i - x - size), 0)
+    dy = np.maximum(np.maximum(y - j, j - y - size), 0)
+    edge = np.maximum(dx, dy)
+    d = dx + dy if size == 1 else edge  # a summit may keep its steep corners
+    stay = fixed[win] | (edge == 24)  # on long steep slopes a plot would move ground without end
     best = None
     for level in range(max(1, int(h[core].min())), int(h[core].max()) + 1):
         new = np.clip(old, level - d, level + d)

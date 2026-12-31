@@ -18,7 +18,16 @@ rivers:
   # also: [Name]        # shorter ones wanted anyway, by OpenStreetMap name
   # skip: [Name]        # rivers that end in nothing or run oddly
 # bridges: {Name of a bridge: arch}  # cable-stayed, suspension, arch, truss, cantilever, beam
-# landmarks: {Name: {at: [lon, lat], design: name}}  # designs: realmap/landmarks.py; new ones: drawing.md of the skill
+drawings: slovenia      # own landmarks, towers and landscapes: newgrf/regions/slovenia.yaml
+landmarks:              # famous buildings. at: longitude, latitude; high: on the highest place around
+  Ljubljanski grad: {at: [14.508, 46.049], design: ljubljana, high: true}
+  Blejski otok: {at: [14.090, 46.362], design: bled}
+  Predjamski grad: {at: [14.127, 45.816], design: predjama}
+  "Cerkev sv. Jurija, Piran": {at: [13.568, 45.529], design: piran}
+  Zagrebačka katedrala: {at: [15.980, 45.814], design: zagreb}
+  Burg Hochosterwitz: {at: [14.453, 46.755], design: hochosterwitz, high: true}
+  Castello di Miramare: {at: [13.712, 45.703], design: miramare}
+  Uhrturm: {at: [15.437, 47.074], design: graz}
 landscape:              # covers that anything can be built over. Places: longitude, latitude, km around it
   vineyards:            # real ones, from OpenStreetMap
     Goriška brda: [13.55, 46.00, 10]
@@ -34,19 +43,60 @@ landscape:              # covers that anything can be built over. Places: longit
   # puszta: {Region: [lon, lat, 10]}       # dry steppe with sweep wells and grey cattle
   pastures:             # sheep, hay stacks and huts on open grass
     Velika planina: [14.64, 46.29, 9]
-    Bohinj: [13.95, 46.30, 12]
     Nockberge: [13.80, 46.88, 14]
     Koralpe: [14.97, 46.80, 12]
     Pivka: [14.20, 45.70, 12]
   vineyard_tiles: [15, 120]  # at least and at most for each of these places, the densest first
   reeds_from: 0.5       # share of marsh
+  own:                  # from this region's own drawings. grow: real, patches or scattered
+    hayracks:
+      designs: [toplar, kozolec, kozolec]
+      grow: scattered
+      apart: 6
+      below: 800        # metres
+      land: [grass, crop]
+      places:
+        Bohinj: [13.95, 46.30, 12]
+        Gorenjska: [14.35, 46.22, 13]
+        Ljubljansko barje: [14.45, 45.97, 11]
+        Dolenjska: [15.05, 45.90, 16]
+        Mirnska dolina: [15.15, 45.97, 9]
+    sheep in Bohinj:
+      designs: [sheep]
+      grow: scattered
+      apart: 5
+      above: 900
+      places: {Bohinj: [13.95, 46.30, 12]}
+    olive groves:
+      designs: [olives]
+      grow: real        # where OpenStreetMap has them
+      tags: [{landuse: orchard, trees: olive_trees}, {landuse: orchard, produce: olive}, {landuse: orchard, crop: olive}]
+      tiles: [0, 90]    # at least and at most for each place
+      places:
+        Slovenska Istra: [13.70, 45.51, 11]
+        Istria: [13.65, 45.32, 14]
+        Trieste: [13.80, 45.65, 10]
+    karst:
+      designs: [karst_rock, karst_rock, karst_wall]
+      grow: patches
+      share: 0.45       # of the open grass
+      places:
+        Kras: [13.88, 45.76, 11]
+        Pivka: [14.20, 45.68, 9]
 roads:                  # main roads between towns, in a second map
   detour: 1.8           # a direct road is built if the way over others is longer than this many times
   detour_real: 1.4      # the same where a real main road runs
 towers:                 # radio and television towers, from OpenStreetMap
   least: 60             # metres; lower ones only if they are in Wikidata
   apart: 10             # tiles between them
-  # known: {Name: {at: [lon, lat], design: concrete}}  # mast, lakihegy, concrete, danube, kamzik, lattice, szechenyi
+  known:                # always shown, with this design. high: on the top of its mountain
+    Sljeme: {at: [15.948, 45.8995], design: sljeme, high: true}
+    Dobratsch: {at: [13.6728, 46.6032], design: dobratsch, high: true}
+    Krvavec: {at: [14.5336, 46.2977], design: krvavec, high: true}
+    Nanos: {at: [14.0529, 45.7715], design: lattice, high: true}
+    Kum: {at: [15.0730, 46.0879], design: lattice, high: true}
+    Pohorje: {at: [15.5778, 46.5148], design: lattice, high: true}
+    Učka: {at: [14.2034, 45.2876], design: mast, high: true}
 surface:
   trees_from: 0.45      # share of a tile that must be wooded to get trees
   rough_from: 700       # metres; open hills above this look rough

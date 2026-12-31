@@ -109,7 +109,7 @@ def test_patches_are_denser_in_the_middle():
     at, _ = lay({"grow": "patches", "designs": ["grove"], "places": {"A": [32, 32, 28]}, "share": 0.6})
     away = np.array([np.hypot(x - 32, y - 32) for x, y in at])
     assert (away < 14).sum() / (np.pi * 14 ** 2) > 1.4 * (away >= 14).sum() / (np.pi * (28 ** 2 - 14 ** 2))
-    assert lay({"grow": "patches", "designs": ["grove"], "places": {"A": [32, 32, 28]}, "on": ["crop"]})[0] == []
+    assert lay({"grow": "patches", "designs": ["grove"], "places": {"A": [32, 32, 28]}, "land": ["crop"]})[0] == []
 
 
 def test_real_land_is_used_only_where_it_is():

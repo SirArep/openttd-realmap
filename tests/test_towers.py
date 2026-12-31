@@ -41,3 +41,17 @@ def test_a_moved_tower_still_stands_for_the_one_at_its_real_place():
     found = [{"name": "same", "lon": 31, "lat": 30, "metres": 192, "known": True, "kind": "mast"}]
     got = towers.choose(Region(), found, known={"mine": {"at": [30, 30], "tile": [30, 50], "design": "szechenyi"}})
     assert [(t["name"], t["tile"]) for t in got] == [("mine", (30, 50))]
+
+
+def test_a_tower_marked_high_gets_level_ground_on_its_summit():
+    i, j = np.ogrid[:40, :40]
+    peak = np.maximum(1, 14 - np.abs(i - 20) - np.abs(j - 22))
+    chosen = [{"name": "A", "tile": (18, 21), "high": True}, {"name": "B", "tile": (8, 8)}]
+    h = towers.summits(chosen, peak, np.zeros(peak.shape, bool), np.zeros(peak.shape, bool))
+    x, y = chosen[0]["put"]
+    assert np.ptp(h[x:x + 2, y:y + 2]) == 0 and h[x, y] >= 12
+    assert max(np.abs(np.diff(h, axis=k)).max() for k in (0, 1)) <= 1 and (h != peak).sum() <= 6
+    assert "put" not in chosen[1]
+    taken = np.ones(peak.shape, bool)
+    chosen = [{"name": "A", "tile": (18, 21), "high": True}]
+    assert (towers.summits(chosen, peak, np.zeros(peak.shape, bool), taken) == peak).all() and "put" not in chosen[0]

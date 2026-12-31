@@ -48,7 +48,7 @@ def dome(c, x, y, r, z, colour, high=2.6, lantern=5):
         c.body([(top + lantern * 0.6, r * 0.25), (top + lantern, 0.06)], colour, at=(x, y))
 
 
-def mound(c, r, z, colour=ROCK, green=LAWN, seed=1):
+def mound(c, r, z, colour=ROCK, green=LAWN, seed=1, at=(0, 0)):
     """A rocky knoll with grass in patches."""
     rng = np.random.default_rng(seed)
     bumps = gaussian_filter(rng.random((40, 160)), (2.0, 1.5), mode="wrap")
@@ -56,7 +56,7 @@ def mound(c, r, z, colour=ROCK, green=LAWN, seed=1):
     def f(h, u, side):
         k = bumps[(h / max(z, 1) * 39).astype(int).clip(0, 39), (u * 160).astype(int) % 160]
         return np.where(k[:, None] < 0.62, np.array(green) * (0.75 + 0.55 * k[:, None]), np.array(colour) * (2.2 - 1.45 * k[:, None]))
-    c.body([(0, r), (z * 0.55, r * 0.86), (z, r * 0.68)], f)
+    c.body([(0, r), (z * 0.55, r * 0.86), (z, r * 0.68)], f, at=at)
 
 
 def parliament():

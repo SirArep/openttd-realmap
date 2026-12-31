@@ -8,7 +8,7 @@ from solid import Solid
 SLOPES = [*range(15), 29, 23, 27, 30]  # the last four are steep: 16 more, for the one corner that is two levels up
 
 
-def _ground(slope):
+def ground_of(slope):
     """Height in pixels at x, y (-8 to 8) of a tile with this slope."""
     w, s, e, n = (8.0 * (slope >> k & 1) for k in range(4))
     if slope & 16:
@@ -21,7 +21,7 @@ def _ground(slope):
     return z
 
 
-def _cover(c, z, colour, share, rng, step=0.25):
+def specks(c, z, colour, share, rng, step=0.25):
     """Specks of a colour lying on the ground."""
     x, y = (m.ravel() for m in np.meshgrid(*[np.arange(-7.9, 7.95, step)] * 2))
     k = rng.random(len(x)) < share
@@ -34,8 +34,8 @@ def _cover(c, z, colour, share, rng, step=0.25):
 
 def vines(slope, along, seed=0):
     """Rows of vines along x or y, on bare soil."""
-    c, z, rng = Solid(64, 60, 18), _ground(slope), np.random.default_rng(seed + slope)
-    _cover(c, z, (132, 108, 76), 0.6, rng)
+    c, z, rng = Solid(64, 60, 18), ground_of(slope), np.random.default_rng(seed + slope)
+    specks(c, z, (132, 108, 76), 0.6, rng)
     for row in np.arange(-6.6, 7.6, 2.64):
         for t in np.arange(-7.6, 7.8, 0.8):
             x, y = (t, row) if along == "x" else (row, t)
@@ -46,8 +46,8 @@ def vines(slope, along, seed=0):
 
 def reeds(seed):
     """Wet ground with clumps of reed."""
-    c, z, rng = Solid(64, 50, 18), _ground(0), np.random.default_rng(seed)
-    _cover(c, z, (92, 100, 56), 0.7, rng)
+    c, z, rng = Solid(64, 50, 18), ground_of(0), np.random.default_rng(seed)
+    specks(c, z, (92, 100, 56), 0.7, rng)
     for _ in range(3):
         x, y = rng.uniform(-6, 6, 2)
         c.ground(lambda px, py, x=x, y=y: np.hypot(px - x, (py - y) * 1.3) < 1.5, (72, 100, 124), 0.1)
@@ -63,7 +63,7 @@ def reeds(seed):
 
 def puszta(seed):
     """Dry grass."""
-    c, z, rng = Solid(64, 40, 18), _ground(0), np.random.default_rng(seed)
+    c, z, rng = Solid(64, 40, 18), ground_of(0), np.random.default_rng(seed)
     x, y = (m.ravel() for m in np.meshgrid(*[np.arange(-7.95, 7.98, 0.06)] * 2))
     a = gaussian_filter(rng.random((64, 64)), 1.0, mode="wrap")
     a = (a.argsort(axis=None).argsort().reshape(a.shape) / a.size)[((x + 8) * 4).astype(int).clip(0, 63), ((y + 8) * 4).astype(int).clip(0, 63)]
@@ -73,7 +73,7 @@ def puszta(seed):
     return c
 
 
-def _patch(seed, colour, reach=6.6):
+def patch(seed, colour, reach=6.6):
     """Bare or trodden ground with a ragged edge, so that what stands on it is seen."""
     c, rng = Solid(64, 74, 18), np.random.default_rng(seed)
     x, y = (m.ravel() for m in np.meshgrid(*[np.arange(-7.95, 7.98, 0.06)] * 2))
@@ -86,7 +86,7 @@ def _patch(seed, colour, reach=6.6):
 
 def well():
     """A sweep well with its long pole, a trough, and a herdsman's white hut with a thatched roof."""
-    c, wood = _patch(5, (148, 124, 84)), (76, 48, 28)
+    c, wood = patch(5, (148, 124, 84)), (76, 48, 28)
     c.beam((1.5, -2.4, 0), (1.5, -2.4, 21), wood, 2.4)  # the forked post
     c.beam((1.5, -2.4, 20), (1.5, -3.2, 25), wood, 1.6)
     c.beam((1.5, -2.4, 20), (1.5, -1.6, 25), wood, 1.6)
@@ -107,7 +107,7 @@ def well():
 
 def cattle():
     """A herd of grey cattle with long horns, on green grass."""
-    c, rng = _patch(6, (72, 104, 40), 7.4), np.random.default_rng(3)
+    c, rng = patch(6, (72, 104, 40), 7.4), np.random.default_rng(3)
     for x, y, way in ((-4.6, -4.2, 0), (-1.2, 2.2, 1), (3.0, -4.6, 0), (4.6, 4.0, 1), (-5.4, 5.0, 0)):
         grey = np.array(((244, 242, 236), (224, 222, 214), (252, 252, 248))[rng.integers(3)])
         a, b = (2.0, 0.85) if way else (0.85, 2.0)
@@ -127,7 +127,7 @@ def cattle():
     return c
 
 
-def _shade(c, z, x, y, reach, colour):
+def shade(c, z, x, y, reach, colour):
     """A dark spot on sloping ground."""
     a, r = (m.ravel() for m in np.meshgrid(np.arange(0, 2 * np.pi, 0.03), np.arange(0, reach, 0.05)))
     px, py = (x + r * np.cos(a)).clip(-7.99, 7.99), (y + r * np.sin(a)).clip(-7.99, 7.99)
@@ -136,11 +136,11 @@ def _shade(c, z, x, y, reach, colour):
 
 def sheep(slope):
     """A flock of sheep, one of them black."""
-    c, z = Solid(64, 60, 18), _ground(slope)
+    c, z = Solid(64, 60, 18), ground_of(slope)
     flock = ((-5.6, -3.0, 1), (-2.4, -5.4, 0), (-1.6, -0.6, 1), (2.0, -3.4, 1), (5.4, -1.0, 0), (1.6, 2.2, 0), (-4.8, 3.0, 1), (-1.4, 5.6, 0), (4.6, 5.0, 1))
     for k, (x, y, way) in enumerate(flock):
         wool, up = ((72, 64, 60) if k == 5 else (248, 244, 232)), z(x, y)
-        _shade(c, z, x, y, 1.6, (44, 72, 28))
+        shade(c, z, x, y, 1.6, (44, 72, 28))
         for t in (-0.6, 0, 0.6):
             c.body([(up + 1.0, 0.5), (up + 2.0, 1.0), (up + 3.6, 1.0), (up + 4.8, 0.45)], wool, sides=12, at=(x + t * way, y + t * (1 - way)))
         hx, hy = x + 1.8 * way, y + 1.8 * (1 - way)
@@ -150,10 +150,10 @@ def sheep(slope):
 
 def hay(slope):
     """Hay stacks around poles, as in the Carpathians."""
-    c, z = Solid(64, 60, 18), _ground(slope)
+    c, z = Solid(64, 60, 18), ground_of(slope)
     for x, y, big in ((-3.6, -3.4, 1.0), (3.8, -2.4, 0.85), (-0.4, 4.0, 1.1)):
         up = z(x, y)
-        _shade(c, z, x, y, 2.9 * big, (64, 84, 32))
+        shade(c, z, x, y, 2.9 * big, (64, 84, 32))
         def straw(h, u, side):
             return np.where((np.sin(u * 83 + h * 0.7) > 0.3)[:, None], (212, 192, 100), (176, 160, 84))
         c.body([(up, 1.7 * big), (up + 4 * big, 2.2 * big), (up + 9 * big, 1.5 * big), (up + 13 * big, 0.3)], straw, at=(x, y))
@@ -163,7 +163,7 @@ def hay(slope):
 
 def hut():
     """A shepherd's log hut with a steep shingle roof, and its fold."""
-    c = _patch(7, (124, 112, 68), 6.8)
+    c = patch(7, (124, 112, 68), 6.8)
     def logs(z, u, side):
         k = np.where((z % 2 < 0.6)[:, None], (72, 44, 28), (132, 88, 52)).astype(float)
         k[(z < 6) & (np.abs(u - 0.5) < 0.14) & (side == 0)] = (44, 28, 24)

@@ -381,7 +381,10 @@ def pictures(job):
         return [made], 0, 1
     if isinstance(made, Canvas):
         return [made.sprite()], made.below, 1
-    return [matched(*made.picture(t)) for t in range(made.tiles)], made.below, made.tiles
+    try:
+        return [matched(*made.picture(t)) for t in range(made.tiles)], made.below, made.tiles
+    except ValueError as e:
+        raise ValueError(f"{name}: {e}") from None
 
 
 def write(key=None):

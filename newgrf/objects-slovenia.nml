@@ -1,0 +1,453 @@
+/* Realmap Objects Slovenia. Written by newgrf/draw.py from newgrf/regions/slovenia.yaml: change those, not this. */
+grf {
+	grfid: "R\C2\A2\AB";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+spriteset(pic_ljubljana, "objects-slovenia.png") {
+	[1, 1, 64, 92, -31, -62]
+}
+spritelayout tile_ljubljana {
+	ground { sprite: 3981; }
+	building { sprite: pic_ljubljana; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, ljubljana, 0) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_LJUBLJANA);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_ljubljana; }
+}
+
+spriteset(pic_bled, "objects-slovenia.png") {
+	[66, 1, 110, 92, -54, -48]
+	[177, 1, 110, 92, -54, -48]
+}
+spritelayout tile_bled {
+	ground { sprite: 3981; }
+	building { sprite: pic_bled(relative_x); xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 62; }
+}
+item(FEAT_OBJECTS, bled, 1) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_BLED);
+		climates_available: ALL_CLIMATES;
+		size: [2, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_bled; }
+}
+
+spriteset(pic_predjama, "objects-slovenia.png") {
+	[288, 1, 64, 92, -31, -62]
+}
+spritelayout tile_predjama {
+	ground { sprite: 3981; }
+	building { sprite: pic_predjama; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, predjama, 2) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PREDJAMA);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_predjama; }
+}
+
+spriteset(pic_piran, "objects-slovenia.png") {
+	[353, 1, 64, 92, -31, -62]
+}
+spritelayout tile_piran {
+	ground { sprite: 3981; }
+	building { sprite: pic_piran; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, piran, 3) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PIRAN);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_piran; }
+}
+
+spriteset(pic_zagreb, "objects-slovenia.png") {
+	[418, 1, 64, 116, -31, -86]
+}
+spritelayout tile_zagreb {
+	ground { sprite: 3981; }
+	building { sprite: pic_zagreb; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 100; }
+}
+item(FEAT_OBJECTS, zagreb, 4) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_ZAGREB);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 13;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_zagreb; }
+}
+
+spriteset(pic_hochosterwitz, "objects-slovenia.png") {
+	[483, 1, 64, 92, -31, -62]
+}
+spritelayout tile_hochosterwitz {
+	ground { sprite: 3981; }
+	building { sprite: pic_hochosterwitz; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, hochosterwitz, 5) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_HOCHOSTERWITZ);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_hochosterwitz; }
+}
+
+spriteset(pic_miramare, "objects-slovenia.png") {
+	[548, 1, 64, 74, -31, -44]
+}
+spritelayout tile_miramare {
+	ground { sprite: 3981; }
+	building { sprite: pic_miramare; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 58; }
+}
+item(FEAT_OBJECTS, miramare, 6) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_MIRAMARE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_miramare; }
+}
+
+spriteset(pic_sljeme, "objects-slovenia.png") {
+	[613, 1, 52, 108, -25, -90]
+}
+spritelayout tile_sljeme {
+	ground { sprite: 3962; }
+	building { sprite: pic_sljeme; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 92; }
+}
+item(FEAT_OBJECTS, sljeme, 7) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_SLJEME);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 12;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_sljeme; }
+}
+
+spriteset(pic_dobratsch, "objects-slovenia.png") {
+	[666, 1, 64, 108, -31, -90]
+}
+spritelayout tile_dobratsch {
+	ground { sprite: 3962; }
+	building { sprite: pic_dobratsch; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 92; }
+}
+item(FEAT_OBJECTS, dobratsch, 8) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_DOBRATSCH);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 12;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_dobratsch; }
+}
+
+spriteset(pic_krvavec, "objects-slovenia.png") {
+	[731, 1, 64, 88, -31, -70]
+}
+spritelayout tile_krvavec {
+	ground { sprite: 3962; }
+	building { sprite: pic_krvavec; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 72; }
+}
+item(FEAT_OBJECTS, krvavec, 9) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_KRVAVEC);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_krvavec; }
+}
+
+spriteset(pic_toplar, "objects-slovenia.png") {
+	[796, 1, 64, 74, -31, -40]
+}
+spritelayout tile_toplar {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_toplar; }
+}
+item(FEAT_OBJECTS, toplar, 10) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_TOPLAR);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_toplar; }
+}
+
+spriteset(pic_kozolec, "objects-slovenia.png") {
+	[861, 1, 64, 74, -31, -40]
+}
+spritelayout tile_kozolec {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_kozolec; }
+}
+item(FEAT_OBJECTS, kozolec, 11) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_KOZOLEC);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_kozolec; }
+}
+
+spriteset(pic_olives, "objects-slovenia.png") {
+	[926, 1, 64, 60, -31, -26]
+	[991, 1, 64, 60, -31, -26]
+	[1056, 1, 64, 60, -31, -26]
+	[1121, 1, 64, 60, -31, -26]
+	[1186, 1, 64, 60, -31, -26]
+	[1251, 1, 64, 60, -31, -26]
+	[1316, 1, 64, 60, -31, -26]
+	[1, 118, 64, 60, -31, -26]
+	[66, 118, 64, 60, -31, -26]
+	[131, 118, 64, 60, -31, -26]
+	[196, 118, 64, 60, -31, -26]
+	[261, 118, 64, 60, -31, -26]
+	[326, 118, 64, 60, -31, -26]
+	[391, 118, 64, 60, -31, -26]
+	[456, 118, 64, 60, -31, -26]
+	[521, 118, 64, 60, -31, -26]
+	[586, 118, 64, 60, -31, -26]
+	[651, 118, 64, 60, -31, -26]
+	[716, 118, 64, 60, -31, -26]
+}
+spritelayout tile_olives {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_olives(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, olives, 12) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_OLIVES);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_olives; }
+}
+
+spriteset(pic_karst_wall, "objects-slovenia.png") {
+	[781, 118, 64, 60, -31, -26]
+	[846, 118, 64, 60, -31, -26]
+	[911, 118, 64, 60, -31, -26]
+	[976, 118, 64, 60, -31, -26]
+	[1041, 118, 64, 60, -31, -26]
+	[1106, 118, 64, 60, -31, -26]
+	[1171, 118, 64, 60, -31, -26]
+	[1236, 118, 64, 60, -31, -26]
+	[1301, 118, 64, 60, -31, -26]
+	[1, 179, 64, 60, -31, -26]
+	[66, 179, 64, 60, -31, -26]
+	[131, 179, 64, 60, -31, -26]
+	[196, 179, 64, 60, -31, -26]
+	[261, 179, 64, 60, -31, -26]
+	[326, 179, 64, 60, -31, -26]
+	[391, 179, 64, 60, -31, -26]
+	[456, 179, 64, 60, -31, -26]
+	[521, 179, 64, 60, -31, -26]
+	[586, 179, 64, 60, -31, -26]
+}
+spritelayout tile_karst_wall {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_karst_wall(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, karst_wall, 13) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_KARST_WALL);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_karst_wall; }
+}
+
+spriteset(pic_karst_rock, "objects-slovenia.png") {
+	[651, 179, 64, 60, -31, -26]
+	[716, 179, 64, 60, -31, -26]
+	[781, 179, 64, 60, -31, -26]
+	[846, 179, 64, 60, -31, -26]
+	[911, 179, 64, 60, -31, -26]
+	[976, 179, 64, 60, -31, -26]
+	[1041, 179, 64, 60, -31, -26]
+	[1106, 179, 64, 60, -31, -26]
+	[1171, 179, 64, 60, -31, -26]
+	[1236, 179, 64, 60, -31, -26]
+	[1301, 179, 64, 60, -31, -26]
+	[1, 240, 64, 60, -31, -26]
+	[66, 240, 64, 60, -31, -26]
+	[131, 240, 64, 60, -31, -26]
+	[196, 240, 64, 60, -31, -26]
+	[261, 240, 64, 60, -31, -26]
+	[326, 240, 64, 60, -31, -26]
+	[391, 240, 64, 60, -31, -26]
+	[456, 240, 64, 60, -31, -26]
+}
+spritelayout tile_karst_rock {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_karst_rock(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, karst_rock, 14) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_KARST_ROCK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_karst_rock; }
+}

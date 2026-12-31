@@ -21,8 +21,8 @@ SHARED = {"vines_x": 27, "vines_y": 28, "reeds_1": 29, "reeds_2": 30, "reeds_3":
 ON_SLOPES = {"vines_x", "vines_y", "sheep", "hay"}
 # How a landscape of the region's own may grow, and the settings of each with their defaults
 OWN = {"real": {"tags": None, "from": 0.05, "tiles": (0, 300)},  # where OpenStreetMap has it: share of a tile; least and most per place
-       "patches": {"on": ("grass",), "share": 0.5},  # wide patches on this land cover, denser towards the middle of each place
-       "scattered": {"on": ("grass",), "apart": 5}}  # single things so many tiles apart
+       "patches": {"land": ("grass",), "share": 0.5},  # wide patches on this land cover, denser towards the middle of each place
+       "scattered": {"land": ("grass",), "apart": 5}}  # single things so many tiles apart
 ANY = {"designs", "grow", "places", "below", "above"}  # below, above: metres over the sea
 
 
@@ -91,7 +91,7 @@ def choose_own(region, spec: dict, real: dict[str, np.ndarray], cover, water, me
                 got = here.ravel()[order]
                 mask.ravel()[order[(got >= rule["from"]) | (np.arange(len(order)) < least) & (got > 0.6 * rule["from"])]] = True
         else:
-            fits = fits & (sum(cover[k] for k in rule["on"]) >= 0.6)
+            fits = fits & (sum(cover[k] for k in rule["land"]) >= 0.6)
             patches = _noise(water.shape, 2.2, [seed, zlib.crc32(name.encode())])
             for away in within(region, rule["places"]).values():
                 dense = patches > 1 - rule["share"] * (1 - np.clip(away, 0, 1) ** 3) if rule["grow"] == "patches" else True

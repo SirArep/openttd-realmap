@@ -34,6 +34,13 @@ def test_a_landmark_keeps_off_streets_plots_and_the_other_bank():
     assert not taken[x, y] and y < 40 and x != 30
 
 
+def test_a_landmark_by_the_sea_stands_above_it():
+    h = np.ones((64, 64), np.uint8)
+    h[:, :31] = 0  # level, but the sea will come over it
+    (p,), _ = place({"a": {"at": [30, 27], "design": "wawel"}}, h)
+    assert p["at"][1] >= 31
+
+
 def test_a_long_landmark_needs_all_its_ground_level():
     h = np.ones((64, 64), np.uint8)
     h[31:, :] = 2

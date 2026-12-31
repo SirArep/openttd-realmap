@@ -33,7 +33,7 @@ def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[in
     level = np.zeros(h.shape, bool)
     level[:-1, :-1] = (h[:-1, :-1] == h[1:, :-1]) & (h[:-1, :-1] == h[:-1, 1:]) & (h[:-1, :-1] == h[1:, 1:])
     shore = ndi.binary_dilation(water, np.ones((3, 3)))
-    ok = level & ~taken & ~water
+    ok = level & ~taken & ~water & (h > 0)  # the sea comes over land at its own height
     for x, y in towns.values():  # the first streets run along x and y through the centre
         ok[max(x - 4, 0):x + 5, y] = ok[x, max(y - 4, 0):y + 5] = False
     out, failed = [], []
@@ -56,7 +56,7 @@ def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[in
             failed.append(name)
             continue
         x, y = best
-        if water[x:x + n, y].any() or np.ptp(h[x:x + n + 1, y:y + 2]):
+        if water[x:x + n, y].any() or h[x, y] == 0 or np.ptp(h[x:x + n + 1, y:y + 2]):
             raise ValueError(f"{name}: the ground at {x}, {y} is not level and dry")
         ok[max(x - 1, 0):x + n + 1, max(y - 1, 0):y + 2] = False  # streets fit between two of them
         out.append({"name": name, "at": (int(x), int(y)), "number": number, "long": n})

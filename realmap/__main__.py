@@ -161,7 +161,7 @@ def wanted(region: Region, args) -> dict[str, bool]:
     return {end: reserve for end, reserve in variants(region).items() if args.only in (None, "rail" if reserve else "open")}
 
 
-def famous(region: Region, heights, water, towns, planned, land, nearby):
+def famous(region: Region, heights, water, towns, planned, land, nearby, masts=()):
     """Places for the landmarks, off the streets and plots that are planned already: (landmarks, names of those without a place)."""
     c, taken = region.config, np.zeros(heights.shape, bool)
     if land:
@@ -181,9 +181,9 @@ def famous(region: Region, heights, water, towns, planned, land, nearby):
         x, y = i["tile"]
         if i["type"] != "bank":
             taken[max(x - 1, 0):x + terrain.PLOT + 1, max(y - 1, 0):y + terrain.PLOT + 1] = True
-    for t in ((c.get("towers") or {}).get("known") or {}).values():
-        if "tile" in t:
-            taken[tuple(t["tile"])] = True
+    for t in masts:
+        if t.get("put"):
+            taken[tuple(t["put"])] = True
     return landmarks.place(region, c.get("landmarks") or {}, nearby, heights, water, {t["name"]: t["tile"] for t in towns}, taken, own=drawings.own(c))
 
 
@@ -194,6 +194,9 @@ def cmd_build(region: Region, args) -> None:
 
 def build_map(region: Region, end: str, reserve: bool) -> None:
     c, p = region.config, plan.read(region)
+    mine = drawings.own(c)
+    for rule in landscape.rules(c.get("landscape")).values():  # a wrong setting should show before the long part
+        landscape.numbers(rule, mine)
     here = located(region, p["towns"])
     metres, cover, heights, water, here, sites_for_bridges, nearby, locks = layers(region, here)
     planned = located(region, p.get("industries", []))
@@ -204,6 +207,12 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
         heights, land = stations(region, heights, water, here)
     heights, skipped = terrain.level_plots(
         heights, water, [i["tile"] for i in planned if i["type"] != "bank"], land and land.all)
+    masts = towers.choose(region, real_towers.load(region), **(c["towers"] or {}), tile=nearby.tile) if "towers" in c else []
+    kept = np.zeros(heights.shape, bool) if land is None else land.all.copy()
+    for ind in planned:
+        x, y = ind["tile"]
+        kept[x:x + terrain.PLOT, y:y + terrain.PLOT] |= ind["type"] != "bank"
+    heights = towers.summits(masts, heights, water, kept)
     trees, ground, snow = terrain.surface(metres, heights, cover, seed=c["seed"], **c["surface"])
     for t in here:
         if "park" in t:
@@ -221,13 +230,13 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
                      climate=c["climate"], start_year=c["start_year"], seed=c["seed"], land=land,
                      settings={"economy.town_min_distance": 10, **c.get("settings", {})})
     b.locks = locks
-    b.own = drawings.own(c)
-    b.landmarks, homeless = famous(region, heights, water, here, planned, land, nearby)
-    b.trees = np.where(landmarks.view(b.landmarks, trees.shape), 0, trees).T
+    b.own = mine
+    b.landmarks, homeless = famous(region, heights, water, here, planned, land, nearby, masts)
+    seen = b.landmarks + [{"at": t["put"], "long": 1} for t in masts if t.get("high") and t.get("put")]
+    b.trees = np.where(landmarks.view(seen, trees.shape), 0, trees).T
     if c.get("landscape"):
         b.covers = True
-    if "towers" in c:
-        b.towers = towers.choose(region, real_towers.load(region), **(c["towers"] or {}), tile=nearby.tile)
+    b.towers = masts
     out = ROOT / "build" / region.key
     scn = out / f"{region.key}{end}.scn"
     bare = out / f"{region.key}{end}-bare.scn"  # without vineyards and the like, which main roads pass through
@@ -257,7 +266,9 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
     for t in b.towers:
         if t["tile"] not in {p["tile"] for p in report.towers}:
             print(f"  no room for the radio tower {t['name'] or t['tile']}")
-    print(f"landmarks: {len(b.landmarks)}" + (f", no room for {', '.join(homeless)}" if homeless else ""))
+    kinds = savegame.tile_types(savegame.Savegame.load(bare).tiles())
+    homeless += [m["name"] for m in b.landmarks if kinds[m["at"][1], m["at"][0]] != savegame.TT_OBJECT]
+    print(f"landmarks: {len(c.get('landmarks') or {}) - len(homeless)}" + (f", no room for {', '.join(homeless)}" if homeless else ""))
     print(f"bridges: {len(report.bridges)}, radio towers: {len(report.towers)} of {len(b.towers)}")
     if c.get("roads"):
         add_roads(region, bare, scn, here, sites_for_bridges, cover, water, works[0])
