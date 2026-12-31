@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from . import plan, savegame, towers
+from . import drawings, plan, savegame
 from .region import ROOT, Region
 from .sources import bridges, elevation, landcover, mainroads, places, sites, waterways
 from .sources import towers as real_towers
@@ -46,8 +46,12 @@ def _summary(region: Region) -> str:
             "Bridges only where there is a road bridge today."]
     if c.get("landmarks"):
         rows.append(f"Landmarks, which cannot be removed: {', '.join(c['landmarks'])}.")
+    famous = [name for name, t in ((c.get("towers") or {}).get("known") or {}).items()]
+    if famous:
+        rows.append(f"Radio towers drawn after the real ones: {', '.join(famous)}.")
     if c.get("landscape"):
-        rows.append("Vineyards, reeds or pastures where the real ones are. You can build straight over them.")
+        more = "".join(f", {name}" for name in c["landscape"].get("own") or {})
+        rows.append(f"Vineyards, reeds or pastures{more} where the real ones are. You can build straight over them.")
     rows += [f"Starts in {c['start_year']}. It is a game map: towns are smaller than the real ones, and many are missing."]
     return "What is on it\n-------------\n" + "\n".join(
         textwrap.fill(r, 96, initial_indent="  - ", subsequent_indent="    ") for r in rows) + "\n"
@@ -91,7 +95,8 @@ def make(region: Region, library: bool = False) -> None:
         sheet += [f"{p['type']}: {key}-{p['version']}.zip", f"  Name:          {p['name']}", f"  Version:       {p['version']}",
                   f"  License:       {p['license']}", f"  Dependencies:  {needs}"]
         if key in prints:
-            sheet.append(f"                 (fingerprint must begin with {prints[key][towers.GRF][:8]})")
+            for f in drawings.files(drawings.own(region.config)):
+                sheet.append(f"                 ({f}: fingerprint must begin with {prints[key][f][:8]})")
         sheet += [f"  Compatibility: OpenTTD {p['compatibility']}", f"  Regions:       {', '.join(p['regions']) or 'none'}",
                   f"  Tags:          {', '.join(p['tags'])}", "  Description:", textwrap.indent(p["description"], "    "), ""]
     share(region, out)
@@ -108,17 +113,18 @@ def maps(region: Region) -> dict[str, str]:
 
 
 def share(region: Region, out) -> Path:
-    """One zip with all maps and the graphics file, laid out like OpenTTD's own folder, to hand to friends."""
+    """One zip with all maps and the graphics files they need, laid out like OpenTTD's own folder, to hand to friends."""
     names, title = maps(region), region.config["name"]
     if not names:
         raise ValueError(f"no finished maps of {region.key}; build them first")
     wide = max(map(len, names)) + 4
     table = "\n".join([" " * (wide + 2) + "main roads   rail land"] + [
         "  " + name.ljust(wide) + f"   {'yes' if 'roads' in file else 'no '}          {'yes' if '-rail' in file else 'no'}" for name, file in names.items()])
-    texts = {"title": title, "line": "=" * len(f"{title} for OpenTTD"), "table": table, "about": about(region, True),
+    grfs = drawings.files(drawings.own(region.config))
+    texts = {"title": title, "grfs": " and ".join(f'"{f}"' for f in grfs), "are": "are" if len(grfs) > 1 else "is", "line": "=" * len(f"{title} for OpenTTD"), "table": table, "about": about(region, True),
              "km": f"{region.km:g} km", "north": "North is at the top of the screen." if region.config["north"] == "top" else "North is at the upper right."}
     files = {**{f"scenario/{name}.scn": ROOT / "build" / region.key / f"{file}.scn" for name, file in names.items()},
-             f"newgrf/{towers.GRF}": ROOT / "newgrf" / towers.GRF}
+             **{f"newgrf/{f}": ROOT / "newgrf" / f for f in grfs}}
     path = out / f"{title} for OpenTTD.zip"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, file in files.items():

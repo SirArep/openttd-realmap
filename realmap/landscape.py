@@ -1,5 +1,10 @@
-"""Vineyards, reeds, dry steppe and mountain pastures on a finished map: objects that anything can be built over."""
+"""Vineyards, reeds, dry steppe and mountain pastures on a finished map: objects that anything can be built over.
+
+A region can have more, from drawings of its own: `own:` under `landscape:`, see OWN.
+"""
 from __future__ import annotations
+
+import zlib
 
 import numpy as np
 from scipy import ndimage as ndi
@@ -11,6 +16,14 @@ SHEEP, HAY, HUT = 36, 37, 38  # numbers in newgrf/realmap-objects.grf
 TOWN, INDUSTRY = 5, 3  # tiles to keep away from: towns cannot remove any object, and farms want room for fields
 FIELDS = 3  # ground of a clear tile
 PASTURE_APART = 4  # tiles between flocks, hay stacks and huts
+SHARED = {"vines_x": 27, "vines_y": 28, "reeds_1": 29, "reeds_2": 30, "reeds_3": 31, "puszta_1": 32, "puszta_2": 33, "well": 34, "cattle": 35,
+          "sheep": 36, "hay": 37, "hut": 38}
+ON_SLOPES = {"vines_x", "vines_y", "sheep", "hay"}
+# How a landscape of the region's own may grow, and the settings of each with their defaults
+OWN = {"real": {"tags": None, "from": 0.05, "tiles": (0, 300)},  # where OpenStreetMap has it: share of a tile; least and most per place
+       "patches": {"on": ("grass",), "share": 0.5},  # wide patches on this land cover, denser towards the middle of each place
+       "scattered": {"on": ("grass",), "apart": 5}}  # single things so many tiles apart
+ANY = {"designs", "grow", "places", "below", "above"}  # below, above: metres over the sea
 
 
 def _noise(shape, sigma, seed):
@@ -47,11 +60,83 @@ def choose(region, spec: dict, vines, cover, water, seed=0) -> dict[str, np.ndar
     return {"vines": wanted, "reeds": reeds, "puszta": puszta & ~reeds & ~water, "pasture": pasture & ~reeds & ~water}
 
 
-def lay(tiles, wanted: dict[str, np.ndarray], seed=0) -> list[tuple[int, int, int]]:
-    """What to put where on this map: (x, y, number of the object)."""
+def rules(spec: dict | None) -> dict[str, dict]:
+    """The landscapes of the region's own, checked and with their defaults."""
+    out = {}
+    for name, rule in ((spec or {}).get("own") or {}).items():
+        grow = rule.get("grow")
+        if grow not in OWN:
+            raise ValueError(f"landscape {name}: grow must be one of {', '.join(OWN)}, not {grow}")
+        if wrong := set(rule) - ANY - set(OWN[grow]):
+            raise ValueError(f"landscape {name}: {', '.join(sorted(wrong))} means nothing to {grow}")
+        if missing := {"designs", "places"} - set(rule) | ({"tags"} - set(rule) if grow == "real" else set()):
+            raise ValueError(f"landscape {name} lacks {', '.join(sorted(missing))}")
+        out[name] = {**OWN[grow], **rule}
+    return out
+
+
+def choose_own(region, spec: dict, real: dict[str, np.ndarray], cover, water, metres=None, seed=0) -> dict[str, np.ndarray]:
+    """Where each landscape of the region's own is wanted, as masks [x, y]. real: share of each tile, for those that grow so."""
+    out = {}
+    for name, rule in rules(spec).items():
+        mask = np.zeros(water.shape, bool)
+        fits = ~water
+        if metres is not None:
+            fits = fits & (metres <= rule.get("below", np.inf)) & (metres >= rule.get("above", -np.inf))
+        if rule["grow"] == "real":
+            (least, most), share = rule["tiles"], ndi.gaussian_filter(real[name], 0.8)
+            for away in within(region, rule["places"]).values():
+                here = np.where((away <= 1.1) & fits, share, 0)
+                order = np.argsort(-here, axis=None)[:most]
+                got = here.ravel()[order]
+                mask.ravel()[order[(got >= rule["from"]) | (np.arange(len(order)) < least) & (got > 0.6 * rule["from"])]] = True
+        else:
+            fits = fits & (sum(cover[k] for k in rule["on"]) >= 0.6)
+            patches = _noise(water.shape, 2.2, [seed, zlib.crc32(name.encode())])
+            for away in within(region, rule["places"]).values():
+                dense = patches > 1 - rule["share"] * (1 - np.clip(away, 0, 1) ** 3) if rule["grow"] == "patches" else True
+                mask |= fits & dense & (away <= 1)
+        out[name] = mask
+    return out
+
+
+def numbers(rule: dict, own) -> list[tuple]:
+    """The designs of a landscape: (number for towers.cover, may it lie on slopes)."""
+    out = []
+    for name in rule["designs"]:
+        if own and own.items.get(name, {}).get("kind") == "cover":
+            out.append((own.number(name), own.items[name].get("slopes", False)))
+        elif name in SHARED:
+            out.append((SHARED[name], name in ON_SLOPES))
+        else:
+            raise ValueError(f"no landscape is drawn under the name {name!r}; there are {', '.join([*(own.items if own else ()), *SHARED])}")
+    return out
+
+
+def lay_own(tiles, spec: dict, wanted: dict[str, np.ndarray], before: list, own=None, seed=0) -> dict[str, list[tuple]]:
+    """What the region's own landscapes add on this map: {name: [(x, y, number)]}. before: what lies there already, from lay()."""
     t = {k: v.T for k, v in tiles.items()}
+    free, level = _free(t)
+    grass = (sg.tile_types(t) == sg.TT_CLEAR) & (t["m5"] >> 2 & 7 < 2)  # neither rocks nor woods
+    for x, y, _ in before:
+        free[x, y] = False
+    out = {}
+    for name, rule in rules(spec).items():
+        rng, designs, rows, placed = np.random.default_rng([seed, zlib.crc32(name.encode())]), numbers(rule, own), [], np.zeros(free.shape, bool)
+        spots, gap = np.argwhere(wanted[name] & free & (grass if rule["grow"] == "scattered" else True)), rule.get("apart", 0)
+        for x, y in rng.permutation(spots) if gap else spots:
+            fit = [n for n, slopes in designs if slopes or level[x, y]]
+            if not fit or gap and placed[max(x - gap + 1, 0):x + gap, max(y - gap + 1, 0):y + gap].any():
+                continue
+            rows.append((int(x), int(y), fit[int(rng.integers(len(fit)))]))
+            placed[x, y], free[x, y] = True, False
+        out[name] = rows
+    return out
+
+
+def _free(t) -> tuple[np.ndarray, np.ndarray]:
+    """Tiles where a cover may lie, and those that are level. t: tiles as [x, y]."""
     kind, h = sg.tile_types(t), t["height"].astype(int)
-    rng = np.random.default_rng(seed)
 
     def near(types, tiles):
         return ndi.binary_dilation(np.isin(kind, types), np.ones((2 * tiles + 1,) * 2))
@@ -60,6 +145,15 @@ def lay(tiles, wanted: dict[str, np.ndarray], seed=0) -> list[tuple[int, int, in
     free &= ~near((sg.TT_ROAD, sg.TT_TUNNELBRIDGE), 1)
     level = np.zeros(h.shape, bool)
     level[:-1, :-1] = (h[:-1, :-1] == h[1:, :-1]) & (h[:-1, :-1] == h[:-1, 1:]) & (h[:-1, :-1] == h[1:, 1:])
+    return free, level
+
+
+def lay(tiles, wanted: dict[str, np.ndarray], seed=0) -> list[tuple[int, int, int]]:
+    """What to put where on this map: (x, y, number of the object)."""
+    t = {k: v.T for k, v in tiles.items()}
+    kind, h = sg.tile_types(t), t["height"].astype(int)
+    rng = np.random.default_rng(seed)
+    free, level = _free(t)
     out = []
     way = _noise(h.shape, 3, seed + 1) > 0.5  # neighbouring vineyards run the same way
     for x, y in np.argwhere(wanted["vines"] & free):

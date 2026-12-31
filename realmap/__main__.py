@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import (banks, dams, engine, industries, landmarks, landscape, package, plan, preview, railland, riverfront, rivers, roads, savegame,
+from . import (banks, dams, drawings, engine, industries, landmarks, landscape, package, plan, preview, railland, riverfront, rivers, roads, savegame,
                screenshot, start, terrain, towers)
 from .nearby import Nearby
 from .region import ROOT, Region
@@ -184,7 +184,7 @@ def famous(region: Region, heights, water, towns, planned, land, nearby):
     for t in ((c.get("towers") or {}).get("known") or {}).values():
         if "tile" in t:
             taken[tuple(t["tile"])] = True
-    return landmarks.place(region, c.get("landmarks") or {}, nearby, heights, water, {t["name"]: t["tile"] for t in towns}, taken)
+    return landmarks.place(region, c.get("landmarks") or {}, nearby, heights, water, {t["name"]: t["tile"] for t in towns}, taken, own=drawings.own(c))
 
 
 def cmd_build(region: Region, args) -> None:
@@ -221,6 +221,7 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
                      climate=c["climate"], start_year=c["start_year"], seed=c["seed"], land=land,
                      settings={"economy.town_min_distance": 10, **c.get("settings", {})})
     b.locks = locks
+    b.own = drawings.own(c)
     b.landmarks, homeless = famous(region, heights, water, here, planned, land, nearby)
     b.trees = np.where(landmarks.view(b.landmarks, trees.shape), 0, trees).T
     if c.get("landscape"):
@@ -279,7 +280,7 @@ def cmd_finish(region: Region, args) -> None:
     for end, scn in zip(wanted(region, args), maps):
         plain, work = out / f"{region.key}{end}.scn", out / f"work{end}-1"
         save = savegame.Savegame.load(scn)
-        engine.renew(save, work / "donor")
+        engine.renew(save, work / "donor", drawings.own(region.config))
         save.save(scn)
         dress(region, scn, plain, cover, water, work)
         if region.config.get("roads"):
@@ -287,18 +288,23 @@ def cmd_finish(region: Region, args) -> None:
 
 
 def dress(region: Region, bare: Path, scn: Path, cover, water, work: Path) -> None:
-    """Lay vineyards, reeds, dry steppe and pastures on what is still empty."""
+    """Lay vineyards, reeds, dry steppe, pastures and the region's own landscapes on what is still empty."""
     save, spec, c = savegame.Savegame.load(bare), region.config.get("landscape"), region.config
     if spec:
         places = spec.get("vineyards") or {}
         vines = cached(region, "vineyards", lambda r: vineyards.load(r, places), places)
         tiles = save.tiles()
         rows = landscape.lay(tiles, landscape.choose(region, spec, vines, cover, water, c["seed"]), c["seed"])
-        towers.cover(save, tiles, rows, c["seed"])
+        mine, more = drawings.own(c), landscape.rules(spec)
+        real = {name: cached(region, f"own-{name}", lambda r, rule=rule: vineyards.load(r, rule["places"], rule["tags"]), [rule["places"], rule["tags"]])
+                for name, rule in more.items() if rule["grow"] == "real"}
+        metres = cached(region, "elevation", elevation.load) if any({"below", "above"} & set(rule) for rule in more.values()) else None
+        added = landscape.lay_own(tiles, spec, landscape.choose_own(region, spec, real, cover, water, metres, c["seed"]), rows, mine, c["seed"])
+        towers.cover(save, tiles, rows + [r for some in added.values() for r in some], c["seed"])
         towers.settle(save)
         save.set_tiles(tiles)
         count = Counter("vineyards" if n in landscape.VINES else "reeds" if n in landscape.REEDS else "pasture" if n >= landscape.SHEEP else "steppe" for _, _, n in rows)
-        print("landscape: " + ", ".join(f"{n} tiles of {k}" for k, n in count.items()))
+        print("landscape: " + ", ".join(f"{n} tiles of {k}" for k, n in [*count.items(), *((name, len(r)) for name, r in added.items())]))
     save.save(scn)
     engine.check(save, work, scn)
 
@@ -352,6 +358,17 @@ def cmd_new(_, args) -> None:
     print("The map is a square standing on its corner, so the corners of that box are not on it.")
 
 
+def cmd_drawings(region: Region, args) -> None:
+    """Start the region's own drawings; from the second time on, draw them and make the graphics file."""
+    key = region.config.get("drawings") or region.key
+    if not (drawings.lists() / f"{key}.yaml").exists():
+        for path in drawings.start(key, region.config["name"]):
+            print(path)
+        print(f"Fill both, then run this again. {region.dir / 'region.yaml'} uses them now.")
+        return
+    print(drawings.make(key))
+
+
 def main() -> None:
     a = argparse.ArgumentParser(prog="realmap")
     sub = a.add_subparsers(required=True)
@@ -373,7 +390,7 @@ def main() -> None:
     s.add_argument("--zoom", type=int, default=0, help="0 normal size, 1 half, 2 a quarter")
     s.add_argument("--out")
     s.set_defaults(run=cmd_look)
-    for name, f in (("draft", cmd_draft), ("resite", cmd_resite), ("build", cmd_build), ("finish", cmd_finish)):
+    for name, f in (("drawings", cmd_drawings), ("draft", cmd_draft), ("resite", cmd_resite), ("build", cmd_build), ("finish", cmd_finish)):
         s = sub.add_parser(name)
         s.add_argument("region")
         s.set_defaults(run=f)

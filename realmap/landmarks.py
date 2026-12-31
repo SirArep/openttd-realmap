@@ -14,7 +14,16 @@ NUMBER = {**{n: FIRST + i for i, n in enumerate(NAMES)}, **{n: MORE_FIRST + i fo
 LONG = {"parliament": 2, "buda_castle": 2, "schonbrunn": 2}  # tiles along x; the others stand on one
 
 
-def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[int, int]], taken, reach=9) -> tuple[list[dict], list[str]]:
+def design(name: str, own=None):
+    """(number, tiles long) of a design: of the region's own (a drawings.Own), or of those for everybody."""
+    if own and own.items.get(name, {}).get("kind") == "landmark":
+        return own.number(name), own.items[name].get("long", 1)
+    if name not in NUMBER:
+        raise ValueError(f"no landmark is drawn under the name {name!r}; there are {', '.join([*(own.items if own else ()), *NUMBER])}")
+    return NUMBER[name], LONG.get(name, 1)
+
+
+def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[int, int]], taken, reach=9, own=None) -> tuple[list[dict], list[str]]:
     """A level, dry and free place for each, near where it belongs. Returns (landmarks, names of those without one).
 
     at: longitude and latitude; high: look for the highest place around; tile: put by hand, no search.
@@ -29,7 +38,7 @@ def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[in
         ok[max(x - 4, 0):x + 5, y] = ok[x, max(y - 4, 0):y + 5] = False
     out, failed = [], []
     for name, s in specs.items():
-        n = LONG.get(s["design"], 1)
+        number, n = design(s["design"], own)
         if "tile" in s:
             best = tuple(s["tile"])
         else:
@@ -50,7 +59,7 @@ def place(region, specs: dict, nearby, heights, water, towns: dict[str, tuple[in
         if water[x:x + n, y].any() or np.ptp(h[x:x + n + 1, y:y + 2]):
             raise ValueError(f"{name}: the ground at {x}, {y} is not level and dry")
         ok[max(x - 1, 0):x + n + 1, max(y - 1, 0):y + 2] = False  # streets fit between two of them
-        out.append({"name": name, "at": (int(x), int(y)), "number": NUMBER[s["design"]], "long": n})
+        out.append({"name": name, "at": (int(x), int(y)), "number": number, "long": n})
     return out, failed
 
 

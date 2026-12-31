@@ -13,7 +13,7 @@ import numpy as np
 from scipy.ndimage import binary_dilation, uniform_filter
 from PIL import Image
 
-from . import savegame as sg, towers
+from . import drawings, savegame as sg, towers
 
 ROOT = Path(__file__).resolve().parent.parent
 BINARY = ROOT / "vendor/openttd/openttd"
@@ -54,11 +54,17 @@ class Build:
     locks: object = ()  # rows of x, y, direction up, see dams.build()
     covers: bool = False  # will vineyards and the like be laid over the map later? See landscape.lay()
     land: object = None  # railland.Land: ground that towns must leave to the player
+    own: drawings.Own | None = None  # drawings of the region's own
 
     @property
     def objects(self) -> bool:
         """Does the map need our own file of objects?"""
         return bool(self.towers or self.landmarks or self.covers or self.land)
+
+    @property
+    def files(self) -> list[str]:
+        """The graphics files the map needs."""
+        return drawings.files(self.own) if self.objects else []
 
 
 @dataclass
@@ -106,8 +112,8 @@ def _config(b: Build, peak: int) -> str:
     for k, v in s.items():
         sec, name = k.split(".", 1)
         sections.setdefault(sec, []).append(f"{name} = {v}")
-    if b.objects:
-        sections["newgrf"] = [f"{towers.GRF} ="]
+    if b.files:
+        sections["newgrf"] = [f"{f} =" for f in b.files]
     sections["game_scripts"] = ["RealmapBuilder ="]
     return "\n".join(f"[{k}]\n" + "\n".join(v) + "\n" for k, v in sections.items())
 
@@ -137,15 +143,17 @@ def _nut_function(name: str, rows: list, arg: str = "") -> str:
 
 
 def add_on(work: Path) -> None:
+    """Put our own graphics files where the game finds them."""
     (work / "newgrf").mkdir(parents=True, exist_ok=True)
-    shutil.copy(ROOT / "newgrf" / towers.GRF, work / "newgrf")
+    for f in (ROOT / "newgrf").glob("*.grf"):
+        shutil.copy(f, work / "newgrf")
 
 
 def throwaway(b: Build, work: Path) -> sg.Savegame:
     """A tiny map with one town, made by an ordinary game, to take records from."""
     add_on(work)
     flat = Build(np.ones((64, 64), np.uint8), np.zeros((64, 64), bool), climate=b.climate,
-                 start_year=b.start_year, seed=b.seed, towers=b.towers, landmarks=b.landmarks, covers=b.covers, land=b.land,
+                 start_year=b.start_year, seed=b.seed, towers=b.towers, landmarks=b.landmarks, covers=b.covers, land=b.land, own=b.own,
                  settings={**b.settings, "difficulty.number_towns": 4,
                            "game_creation.custom_town_number": 1})
     heightmap_image(flat.heights, 1).save(work / "heightmap.png")
@@ -154,15 +162,18 @@ def throwaway(b: Build, work: Path) -> sg.Savegame:
     donor = sg.Savegame.load(work / "save/autosave/exit.sav")
     if list(donor.table("CITY")) != [0]:
         raise EngineError("the throwaway map should have exactly one town")
+    here = {g["filename"] for g in donor.table("NGRF").values()}
+    if refused := [f for f in b.files if f not in here]:
+        raise EngineError(f"the game does not accept {', '.join(refused)}")
     return donor
 
 
-def renew(save: sg.Savegame, work: Path) -> None:
-    """Let a finished map use the present realmap-objects.grf, which may have more items than the one it was built with."""
-    donor = throwaway(Build(np.ones((64, 64), np.uint8), np.zeros((64, 64), bool), covers=True), work)
+def renew(save: sg.Savegame, work: Path, own: drawings.Own | None = None) -> None:
+    """Let a finished map use the present graphics files, which may have more items than those it was built with."""
+    donor = throwaway(Build(np.ones((64, 64), np.uint8), np.zeros((64, 64), bool), covers=True, own=own), work)
     old, new = save.table("OBID"), donor.table("OBID")
-    if not donor.table("NGRF") or any(new.get(k) != v for k, v in old.items()):
-        raise EngineError(f"{towers.GRF} has changed too much for this map; build it again")
+    if any(new.get(k) != v for k, v in old.items()):
+        raise EngineError("the graphics files have changed too much for this map; build it again")
     for name in ("NGRF", "OBID"):
         save[name].data = bytearray(donor[name].data)
 
@@ -176,8 +187,6 @@ def seed_town(b: Build, save: sg.Savegame, work: Path) -> None:
     # The scenario editor ignores the add-on graphics in the settings; an ordinary game does not.
     for name in ("NGRF", "OBID"):
         save[name].data = bytearray(donor[name].data)
-    if b.objects and not donor.table("NGRF"):
-        raise EngineError(f"the game does not accept {towers.GRF}")
 
     t = b.towns[0]
     x, y = t["x"], t["y"]
@@ -323,7 +332,7 @@ def build(b: Build, work: Path, output: Path) -> Report:
         towers.lay_land(save, tiles, b.land, b.seed)
     pinned = towers.pinned(tiles, b.towers)
     towers.set_down(save, tiles, b.landmarks, b.seed)
-    towers.build(save, tiles, pinned, b.seed)  # before the towns grow over their places
+    towers.build(save, tiles, pinned, b.seed, b.own)  # before the towns grow over their places
     save.set_tiles(tiles)
     (gs / "data.nut").write_text(_data_nut(b), encoding="utf-8-sig")  # without the marker, names are read as Latin-1
     for i, state in enumerate(np.random.default_rng(b.seed).integers(1, 2**31, 2)):
@@ -362,7 +371,7 @@ def build(b: Build, work: Path, output: Path) -> Report:
     if b.ground is not None:
         sg.set_ground(tiles, b.ground, b.snow)
     others = towers.sites(tiles, [t for t in b.towers if not t.get("put")])
-    towers.build(final, tiles, others, b.seed)
+    towers.build(final, tiles, others, b.seed, b.own)
     report.towers = pinned + others
     towers.settle(final)
     if b.trees is not None:

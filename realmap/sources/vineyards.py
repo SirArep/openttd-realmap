@@ -1,4 +1,4 @@
-"""Vineyards in named wine regions, from OpenStreetMap."""
+"""Vineyards in named wine regions, and other planted land such as olive groves, from OpenStreetMap."""
 from __future__ import annotations
 
 import hashlib
@@ -14,15 +14,19 @@ from ..region import Region
 from .download import CACHE, HEADERS
 from .waterways import URL
 
-ATTRIBUTION = "Vineyards: (c) OpenStreetMap contributors, ODbL (openstreetmap.org/copyright)."
+ATTRIBUTION = "Vineyards and other planted land: (c) OpenStreetMap contributors, ODbL (openstreetmap.org/copyright)."
 FINE = 5  # samples per tile side
 
 
-def load(region: Region, areas: dict) -> np.ndarray:
-    """Share of each tile (0-1) that is vineyard, [x, y]. areas: {name: [longitude, latitude, km around it]}."""
+def load(region: Region, areas: dict, tags=None) -> np.ndarray:
+    """Share of each tile (0-1) that is vineyard, [x, y]. areas: {name: [longitude, latitude, km around it]}.
+
+    tags: other land to look for, by its tags in OpenStreetMap: {landuse: orchard, trees: olive_trees}, or a list of such sets.
+    """
     if not areas:
         return np.zeros((region.rows, region.cols), np.float32)
-    around = "".join(f'way["landuse"="vineyard"](around:{km * 1000:.0f},{lat},{lon});' for lon, lat, km in areas.values())
+    kinds = ["".join(f'["{k}"="{v}"]' for k, v in t.items()) for t in (tags if isinstance(tags, list) else [tags or {"landuse": "vineyard"}])]
+    around = "".join(f"way{kind}(around:{km * 1000:.0f},{lat},{lon});" for lon, lat, km in areas.values() for kind in kinds)
     query = f"[out:json][timeout:55];({around});out geom;"
     path = CACHE / f"osm/{region.key}-vineyards-{hashlib.sha1(query.encode()).hexdigest()[:10]}.json"
     if not path.exists():

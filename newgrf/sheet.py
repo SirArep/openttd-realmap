@@ -1,4 +1,8 @@
-"""Drawings enlarged on green, to look at: python newgrf/sheet.py out.png [name ...]; without names, all of them."""
+"""Drawings enlarged on green, to look at: python newgrf/sheet.py out.png [what ...]
+
+what: the name of a drawing, a region for all its own drawings, or region:name for one of them. Without it, all of the shared file.
+A cover that is drawn for slopes comes in three of them.
+"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -11,10 +15,9 @@ import landscape
 TIMES = 3
 
 
-def whole(number):
+def whole(job):
     """All tiles of one item in one picture."""
-    name = draw.items()[number][0]
-    pics, _, long = draw.pictures((number, landscape.SLOPES[0] if name.startswith(("vines", "sheep", "hay")) else None))
+    pics, _, long = draw.pictures(job)
     h, w = pics[0].shape
     out = np.zeros((h + 16 * (long - 1), w + 32 * (long - 1)), np.uint8)
     for t, p in enumerate(pics):
@@ -23,13 +26,25 @@ def whole(number):
     return out
 
 
+def jobs(words):
+    regions = {p.stem for p in (draw.HERE / "regions").glob("*.yaml")}
+    out = []
+    for word in words or [None]:
+        key, _, name = (word or "").rpartition(":")
+        key = key or (word if word in regions else None)
+        have = draw.listed(key)
+        names = list(have) if word is None or word == key else [name]
+        if unknown := set(names) - set(have):
+            sys.exit(f"{__doc__}\nunknown: {', '.join(unknown)}\nthere are: {', '.join([*have, *sorted(regions)])}")
+        out += [(key, n, s) for n in names for s in ((0, 1, 6) if have[n][3] and key else (landscape.SLOPES[0],) if have[n][3] else (None,))]
+    return out
+
+
 if __name__ == "__main__":
-    names = [i[0] for i in draw.items()]
-    unknown = set(sys.argv[2:]) - set(names)
-    if len(sys.argv) < 2 or unknown:
-        sys.exit(f"{__doc__}\nunknown: {', '.join(unknown)}\nthere are: {', '.join(names)}")
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
     with ProcessPoolExecutor() as pool:
-        pics = list(pool.map(whole, [names.index(n) for n in sys.argv[2:] or names]))
+        pics = list(pool.map(whole, jobs(sys.argv[2:])))
     cols = min(6, len(pics))
     wide, high = max(p.shape[1] for p in pics) + 8, max(p.shape[0] for p in pics) + 8
     page = np.full((-(-len(pics) // cols) * high, cols * wide, 3), (64, 100, 36), np.uint8)

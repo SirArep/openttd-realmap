@@ -1,7 +1,7 @@
 """Put radio and television towers on a finished map.
 
 Scripts cannot build transmitters, so they are written into the save. The game has one design; the
-others come from newgrf/realmap-objects.grf. A player without that file sees the game's own instead.
+others come from newgrf/realmap-objects.grf, or from the region's own file (drawings.py). A player without that file sees the game's own instead.
 """
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from . import savegame as sg
+from .drawings import SHARED_ID
 
-GRF = "realmap-objects.grf"
 HAND_PICKED = 9999  # as height, so that they come first
 DESIGNS = {"mast": None, "lakihegy": 0, "concrete": 1, "danube": 2, "kamzik": 3, "lattice": 4, "szechenyi": 8}  # number in the file
 
@@ -19,11 +19,11 @@ def choose(region, found: list[dict], least=60, apart=10, known=None, tile=None)
     """The towers to show: those in `known` first, then the tallest, some tiles apart.
 
     known: {name: {at: [lon, lat], design}}, and optionally tile: [x, y] to put it by hand.
-    The design replaces the one guessed from the tags.
+    The design replaces the one guessed from the tags. high: true looks for the top of its mountain.
     tile: from a real position in tiles to the one on the map (Nearby.tile); as it is, by default.
     least: metres; lower ones count only if they are notable enough for Wikidata.
     """
-    rows = [{"name": n, "lon": t["at"][0], "lat": t["at"][1], "design": t["design"], "metres": HAND_PICKED, "put": t.get("tile")} for n, t in (known or {}).items()]
+    rows = [{"name": n, "lon": t["at"][0], "lat": t["at"][1], "design": t["design"], "metres": HAND_PICKED, "put": t.get("tile"), "high": t.get("high", False)} for n, t in (known or {}).items()]
     rows += sorted(({**t, "design": t["kind"]} for t in found if t["metres"] >= least or t["known"]), key=lambda t: -t["metres"])
     out = []
     for t in rows:
@@ -40,7 +40,7 @@ def choose(region, found: list[dict], least=60, apart=10, known=None, tile=None)
 
 
 def _picked(t):
-    return t["metres"] == HAND_PICKED
+    return t["metres"] == HAND_PICKED and not t.get("high")
 
 
 def sites(tiles, chosen: list[dict], near=6, far=14) -> list[dict]:
@@ -89,9 +89,18 @@ def pinned(tiles, chosen: list[dict]) -> list[dict]:
     return out
 
 
-def build(save: sg.Savegame, tiles, placed: list[dict], seed=0) -> None:
+def design(name: str, own=None):
+    """The number of a design: of the region's own (a drawings.Own), or of those for everybody."""
+    if own and own.items.get(name, {}).get("kind") == "tower":
+        return own.number(name)
+    if name not in DESIGNS:
+        raise ValueError(f"no radio tower looks like {name!r}; there are {', '.join([*DESIGNS, *(own.items if own else ())])}")
+    return DESIGNS[name]
+
+
+def build(save: sg.Savegame, tiles, placed: list[dict], seed=0, own=None) -> None:
     """Write the towers, as BuildObject() in object_cmd.cpp would. Call set_tiles() afterwards."""
-    _write(save, tiles, [(*p["at"], DESIGNS[p["design"]]) for p in placed], seed)
+    _write(save, tiles, [(*p["at"], design(p["design"], own)) for p in placed], seed)
 
 
 def lay_land(save: sg.Savegame, tiles, land, seed=0) -> None:
@@ -118,7 +127,8 @@ def settle(save: sg.Savegame) -> None:
 
 
 def _write(save, tiles, rows_in, seed) -> None:
-    own = {r["entity_id"]: i for i, r in save.table("OBID").items()}  # number in the file -> in this save
+    """rows_in: x, y, number in the shared file or (ID of another file, number in it) or None for the game's own mast[, tiles long]."""
+    known = {(r["grfid"], r["entity_id"]): i for i, r in save.table("OBID").items()}  # what the files call it -> what this save does
     n = save.size[0]
     if not rows_in:
         return
@@ -129,7 +139,7 @@ def _write(save, tiles, rows_in, seed) -> None:
         long = long[0] if long else 1
         rows.append({"location.tile": y * n + x, "location.w": long, "location.h": 1, "build_date": date,
                      "town": 1 + town,  # until settle()
-                     "colour": int(rng.integers(16)), "view": 0, "type": 0 if number is None else own[number]})
+                     "colour": int(rng.integers(16)), "view": 0, "type": 0 if number is None else known[number if isinstance(number, tuple) else (SHARED_ID, number)]})
         for i in range(x, x + long):
             tiles["type"][y, i] = sg.TT_OBJECT << 4 | tiles["type"][y, i] & 0x03
             tiles["m1"][y, i] = 3 << 5 | sg.OWNER_NONE  # water class "invalid": on land

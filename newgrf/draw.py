@@ -1,13 +1,17 @@
-"""Draw everything in realmap-objects.grf (radio towers, railway land, landmarks, landscape): python newgrf/draw.py, then build it as README.md says.
+"""Draw everything in realmap-objects.grf (radio towers, railway land, landmarks, landscape): python newgrf/draw.py, then build it as
+docs/how-it-works.md says. With the name of a region it draws that region's own file: python -m realmap drawings <region> does both.
 
 Everything is drawn eight times too big, light from the left like the game's own buildings,
 shrunk with hard edges and dark lines like its pixel art (solid.py), and matched to its palette. Most towers are small 3D shapes (solid.py).
 """
+import importlib.util
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
 import numpy as np
+import yaml
 from nml.palette import raw_palette_data
 from PIL import Image, ImageDraw
 
@@ -15,7 +19,7 @@ import landmarks
 import landscape
 from solid import Solid
 
-K = 8
+K, HERE = 8, Path(__file__).resolve().parent
 GREY, DARK, WHITE, RED = (168, 168, 168), (92, 92, 96), (236, 236, 236), (196, 40, 28)
 BEGIN = "// What follows is written by draw.py."
 PALETTE = np.array(raw_palette_data[0]).reshape(256, 3)
@@ -282,8 +286,17 @@ FLAGS = {"tower": "OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE", "land": "OBJ_FLAG_ON
          "cover": "OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE"}  # anything may be built over it
 CLASS = {"tower": ("RMTW", "STR_CLASS"), "land": ("RMLD", "STR_CLASS_LAND"), "landmark": ("RMLM", "STR_CLASS_LANDMARKS"), "cover": ("RMLS", "STR_CLASS_LANDSCAPE")}
 GRASS = {"tower": "3962", "landmark": "3981", "cover": "3981 + slope_to_sprite_offset(tile_slope)"}  # the game's own
+HEAD = """/* {title}. Written by newgrf/draw.py from newgrf/regions/{key}.yaml: change those, not this. */
+grf {{
+	grfid: "{grfid}";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: {version};
+	min_compatible_version: 1;
+}}
+"""
 NML = """
-spriteset(pic_{name}, "objects.png") {{
+spriteset(pic_{name}, "{png}") {{
 {rects}
 }}
 spritelayout tile_{name} {{
@@ -310,7 +323,7 @@ item(FEAT_OBJECTS, {name}, {number}) {{
 """
 
 
-def nml(number, name, kind, rects, below, height, long) -> str:
+def nml(number, name, kind, rects, below, height, long, png="objects.png") -> str:
     """One item. rects: its pictures: one, one for each tile, or one for each slope."""
     pic, more = f"pic_{name}", ""
     if kind in ("tower", "landmark"):
@@ -324,7 +337,7 @@ def nml(number, name, kind, rects, below, height, long) -> str:
         if kind == "cover":
             dy = 16 + below - height
             more = f"\n\tchildsprite {{ sprite: {pic}{'(slope_to_sprite_offset(tile_slope))' if len(rects) > 1 else ''}; }}"
-    return NML.format(name=name, upper=name.upper(), number=number, ground=GRASS.get(kind, pic), more=more, long=long, cls=CLASS[kind], flags=FLAGS[kind],
+    return NML.format(name=name, png=png, upper=name.upper(), number=number, ground=GRASS.get(kind, pic), more=more, long=long, cls=CLASS[kind], flags=FLAGS[kind],
                       levels=(height - below + 7) // 8 if kind in ("tower", "landmark") else 0,
                       rects="\n".join(f"\t[{', '.join(map(str, (*r, dx, dy)))}]" for r in rects))
 
@@ -342,10 +355,27 @@ def items():
         + [(f.__name__, "landmark", f) for f in landmarks.MORE]  # new things go here, at the end: maps know them by number
 
 
+def regional(key):
+    """The list of a region's own drawings, and the module that draws them."""
+    folder = HERE / "regions"
+    spec = importlib.util.spec_from_file_location(f"regions_{key.replace('-', '_')}", folder / f"{key}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return yaml.safe_load((folder / f"{key}.yaml").read_text(encoding="utf-8")), module
+
+
+def listed(key=None):
+    """{name: (number, kind, what draws it, is it drawn for each slope)} of the shared file, or of a region's own."""
+    if key is None:
+        return {name: (k, kind, draw, name.startswith(("vines", "sheep", "hay"))) for k, (name, kind, draw) in enumerate(items())}
+    c, module = regional(key)
+    return {name: (i["number"], i["kind"], getattr(module, i.get("draw", name)), i.get("slopes", False)) for name, i in c["items"].items()}
+
+
 def pictures(job):
-    """(pictures, pixels below the middle of the tile, tiles long) of an item, or of one of its slopes."""
-    number, slope = job
-    draw = items()[number][2]
+    """(pictures, pixels below the middle of the tile, tiles long) of an item, or of one of its slopes. job: region or None, name, slope or None."""
+    key, name, slope = job
+    draw = listed(key)[name][2]
     made = draw() if slope is None else draw(slope)
     if isinstance(made, np.ndarray):
         return [made], 0, 1
@@ -354,15 +384,18 @@ def pictures(job):
     return [matched(*made.picture(t)) for t in range(made.tiles)], made.below, made.tiles
 
 
-if __name__ == "__main__":
-    here, wide = Path(__file__).parent, 1400
+def write(key=None):
+    """The picture and the nml text of the shared file, or of a region's own."""
+    wide, rows_in = 1400, listed(key)
+    jobs = [(key, name, s) for name, i in rows_in.items() for s in (landscape.SLOPES if i[3] else (None,))]
+    made = {}
     with ProcessPoolExecutor() as pool:
-        jobs = [(k, s) for k, i in enumerate(items()) for s in (landscape.SLOPES if i[0].startswith(("vines", "sheep", "hay")) else (None,))]
-        made = [None] * len(items())
-        for (k, _), (pics, below, long) in zip(jobs, pool.map(pictures, jobs)):
-            made[k] = ((made[k][0] if made[k] else []) + pics, below, long)
+        for (_, name, _), (pics, below, long) in zip(jobs, pool.map(pictures, jobs)):
+            made[name] = ((made[name][0] if name in made else []) + pics, below, long)
+    stem = f"objects-{key}" if key else "objects"
     rows, out, x, y, high = [], [], 1, 1, 0
-    for number, ((name, kind, _), (pics, below, long)) in enumerate(zip(items(), made)):
+    for name, (number, kind, _, _) in rows_in.items():
+        pics, below, long = made[name]
         rects = []
         for p in pics:
             h, w = p.shape
@@ -371,13 +404,29 @@ if __name__ == "__main__":
             rows.append((x, y, p))
             rects.append((x, y, w, h))
             x, high = x + w + 1, max(high, h)
-        out.append(nml(number, name, kind, rects, below, pics[0].shape[0], long))
+        out.append(nml(number, name, kind, rects, below, pics[0].shape[0], long, f"{stem}.png"))
     sheet = np.zeros((y + high + 1, wide), np.uint8)
     for x, y, p in rows:
         sheet[y:y + p.shape[0], x:x + p.shape[1]] = p
     picture = Image.fromarray(sheet, "P")
     picture.putpalette(raw_palette_data[0])
-    picture.save(here / "objects.png")
-    text = here / "objects.nml"
-    head = text.read_text(encoding="utf-8").split(BEGIN)[0]
-    text.write_text(head + BEGIN + "\n" + "".join(out), encoding="utf-8")
+    picture.save(HERE / f"{stem}.png")
+    text = HERE / f"{stem}.nml"
+    if key is None:
+        head = text.read_text(encoding="utf-8").split(BEGIN)[0] + BEGIN + "\n"
+    else:
+        c, _ = regional(key)
+        for name, i in c["items"].items():
+            if made[name][2] != i.get("long", 1):
+                sys.exit(f"{name} is drawn {made[name][2]} tiles long, but {key}.yaml says {i.get('long', 1)}")
+        head = HEAD.format(title=c["title"], key=key, grfid=c["grfid"], version=c["version"])
+        names = {"GRF_NAME": c["title"], "GRF_DESC": c["about"], "CLASS": "Radio towers", "CLASS_LANDMARKS": "Landmarks", "CLASS_LANDSCAPE": "Landscape",
+                 **{name.upper(): i["name"] for name, i in c["items"].items()}}
+        folder = HERE / f"lang-{stem}"
+        folder.mkdir(exist_ok=True)
+        (folder / "english.lng").write_text("##grflangid 0x01\n" + "".join(f"STR_{k:<16}:{' '.join(v.split())}\n" for k, v in names.items()), encoding="utf-8")
+    text.write_text(head + "".join(out), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write(*sys.argv[1:2])

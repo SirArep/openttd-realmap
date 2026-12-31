@@ -15,8 +15,8 @@ How to install
      Linux:    ~/.local/share/openttd
 3. Start OpenTTD, choose "Play Scenario", and pick one of the maps.
 
-If the game says that files are missing, "realmap-objects.grf" is not in the folder "newgrf", or
-OpenTTD was running when you put it there. Close it and start it again.
+If the game says that files are missing, {grfs}
+{are} not in the folder "newgrf", or OpenTTD was running when you put them there. Close it and start it again.
 
 
 Which map?
