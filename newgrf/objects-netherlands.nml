@@ -1,0 +1,567 @@
+/* Realmap Objects Netherlands. Written by newgrf/draw.py from newgrf/regions/netherlands.yaml: change those, not this. */
+grf {
+	grfid: "R\BC\0D\EC";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+spriteset(pic_domtoren, "objects-netherlands.png") {
+	[1, 1, 64, 132, -31, -102]
+}
+spritelayout tile_domtoren {
+	ground { sprite: 3981; }
+	building { sprite: pic_domtoren; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 116; }
+}
+item(FEAT_OBJECTS, domtoren, 0) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_DOMTOREN);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 15;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_domtoren; }
+}
+
+spriteset(pic_westerkerk, "objects-netherlands.png") {
+	[66, 1, 64, 104, -31, -74]
+}
+spritelayout tile_westerkerk {
+	ground { sprite: 3981; }
+	building { sprite: pic_westerkerk; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 88; }
+}
+item(FEAT_OBJECTS, westerkerk, 1) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_WESTERKERK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_westerkerk; }
+}
+
+spriteset(pic_stadhuis, "objects-netherlands.png") {
+	[131, 1, 64, 88, -31, -58]
+}
+spritelayout tile_stadhuis {
+	ground { sprite: 3981; }
+	building { sprite: pic_stadhuis; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 72; }
+}
+item(FEAT_OBJECTS, stadhuis, 2) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_STADHUIS);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_stadhuis; }
+}
+
+spriteset(pic_waag, "objects-netherlands.png") {
+	[196, 1, 64, 98, -31, -68]
+}
+spritelayout tile_waag {
+	ground { sprite: 3981; }
+	building { sprite: pic_waag; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 82; }
+}
+item(FEAT_OBJECTS, waag, 3) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_WAAG);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_waag; }
+}
+
+spriteset(pic_muiderslot, "objects-netherlands.png") {
+	[261, 1, 64, 80, -31, -50]
+}
+spritelayout tile_muiderslot {
+	ground { sprite: 3981; }
+	building { sprite: pic_muiderslot; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 64; }
+}
+item(FEAT_OBJECTS, muiderslot, 4) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_MUIDERSLOT);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 8;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_muiderslot; }
+}
+
+spriteset(pic_paard, "objects-netherlands.png") {
+	[326, 1, 64, 82, -31, -52]
+}
+spritelayout tile_paard {
+	ground { sprite: 3981; }
+	building { sprite: pic_paard; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 66; }
+}
+item(FEAT_OBJECTS, paard, 5) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_PAARD);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 9;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_paard; }
+}
+
+spriteset(pic_kootwijk, "objects-netherlands.png") {
+	[391, 1, 64, 92, -31, -62]
+}
+spritelayout tile_kootwijk {
+	ground { sprite: 3981; }
+	building { sprite: pic_kootwijk; xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 76; }
+}
+item(FEAT_OBJECTS, kootwijk, 6) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_KOOTWIJK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 10;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_kootwijk; }
+}
+
+spriteset(pic_batavia, "objects-netherlands.png") {
+	[456, 1, 110, 112, -54, -68]
+	[567, 1, 110, 112, -54, -68]
+}
+spritelayout tile_batavia {
+	ground { sprite: 3981; }
+	building { sprite: pic_batavia(relative_x); xoffset: 1; yoffset: 1; xextent: 14; yextent: 14; zextent: 82; }
+}
+item(FEAT_OBJECTS, batavia, 7) {
+	property {
+		class: "RMLM";
+		classname: string(STR_CLASS_LANDMARKS);
+		name: string(STR_BATAVIA);
+		climates_available: ALL_CLIMATES;
+		size: [2, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 11;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_batavia; }
+}
+
+spriteset(pic_gerbrandy, "objects-netherlands.png") {
+	[678, 1, 64, 138, -31, -120]
+}
+spritelayout tile_gerbrandy {
+	ground { sprite: 3962; }
+	building { sprite: pic_gerbrandy; xoffset: 7; yoffset: 7; xextent: 2; yextent: 2; zextent: 122; }
+}
+item(FEAT_OBJECTS, gerbrandy, 8) {
+	property {
+		class: "RMTW";
+		classname: string(STR_CLASS);
+		name: string(STR_GERBRANDY);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_IRREMOVABLE);
+		height: 16;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_gerbrandy; }
+}
+
+spriteset(pic_molen, "objects-netherlands.png") {
+	[743, 1, 64, 74, -31, -40]
+}
+spritelayout tile_molen {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_molen; }
+}
+item(FEAT_OBJECTS, molen, 9) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_MOLEN);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_molen; }
+}
+
+spriteset(pic_molen_west, "objects-netherlands.png") {
+	[808, 1, 64, 74, -31, -40]
+}
+spritelayout tile_molen_west {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_molen_west; }
+}
+item(FEAT_OBJECTS, molen_west, 10) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_MOLEN_WEST);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_molen_west; }
+}
+
+spriteset(pic_tulips_red, "objects-netherlands.png") {
+	[873, 1, 64, 60, -31, -26]
+	[938, 1, 64, 60, -31, -26]
+	[1003, 1, 64, 60, -31, -26]
+	[1068, 1, 64, 60, -31, -26]
+	[1133, 1, 64, 60, -31, -26]
+	[1198, 1, 64, 60, -31, -26]
+	[1263, 1, 64, 60, -31, -26]
+	[1328, 1, 64, 60, -31, -26]
+	[1, 140, 64, 60, -31, -26]
+	[66, 140, 64, 60, -31, -26]
+	[131, 140, 64, 60, -31, -26]
+	[196, 140, 64, 60, -31, -26]
+	[261, 140, 64, 60, -31, -26]
+	[326, 140, 64, 60, -31, -26]
+	[391, 140, 64, 60, -31, -26]
+	[456, 140, 64, 60, -31, -26]
+	[521, 140, 64, 60, -31, -26]
+	[586, 140, 64, 60, -31, -26]
+	[651, 140, 64, 60, -31, -26]
+}
+spritelayout tile_tulips_red {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_tulips_red(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, tulips_red, 11) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_TULIPS_RED);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_tulips_red; }
+}
+
+spriteset(pic_tulips_yellow, "objects-netherlands.png") {
+	[716, 140, 64, 60, -31, -26]
+	[781, 140, 64, 60, -31, -26]
+	[846, 140, 64, 60, -31, -26]
+	[911, 140, 64, 60, -31, -26]
+	[976, 140, 64, 60, -31, -26]
+	[1041, 140, 64, 60, -31, -26]
+	[1106, 140, 64, 60, -31, -26]
+	[1171, 140, 64, 60, -31, -26]
+	[1236, 140, 64, 60, -31, -26]
+	[1301, 140, 64, 60, -31, -26]
+	[1, 201, 64, 60, -31, -26]
+	[66, 201, 64, 60, -31, -26]
+	[131, 201, 64, 60, -31, -26]
+	[196, 201, 64, 60, -31, -26]
+	[261, 201, 64, 60, -31, -26]
+	[326, 201, 64, 60, -31, -26]
+	[391, 201, 64, 60, -31, -26]
+	[456, 201, 64, 60, -31, -26]
+	[521, 201, 64, 60, -31, -26]
+}
+spritelayout tile_tulips_yellow {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_tulips_yellow(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, tulips_yellow, 12) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_TULIPS_YELLOW);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_tulips_yellow; }
+}
+
+spriteset(pic_tulips_pink, "objects-netherlands.png") {
+	[586, 201, 64, 60, -31, -26]
+	[651, 201, 64, 60, -31, -26]
+	[716, 201, 64, 60, -31, -26]
+	[781, 201, 64, 60, -31, -26]
+	[846, 201, 64, 60, -31, -26]
+	[911, 201, 64, 60, -31, -26]
+	[976, 201, 64, 60, -31, -26]
+	[1041, 201, 64, 60, -31, -26]
+	[1106, 201, 64, 60, -31, -26]
+	[1171, 201, 64, 60, -31, -26]
+	[1236, 201, 64, 60, -31, -26]
+	[1301, 201, 64, 60, -31, -26]
+	[1, 262, 64, 60, -31, -26]
+	[66, 262, 64, 60, -31, -26]
+	[131, 262, 64, 60, -31, -26]
+	[196, 262, 64, 60, -31, -26]
+	[261, 262, 64, 60, -31, -26]
+	[326, 262, 64, 60, -31, -26]
+	[391, 262, 64, 60, -31, -26]
+}
+spritelayout tile_tulips_pink {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_tulips_pink(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, tulips_pink, 13) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_TULIPS_PINK);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_tulips_pink; }
+}
+
+spriteset(pic_heath, "objects-netherlands.png") {
+	[456, 262, 64, 60, -31, -26]
+	[521, 262, 64, 60, -31, -26]
+	[586, 262, 64, 60, -31, -26]
+	[651, 262, 64, 60, -31, -26]
+	[716, 262, 64, 60, -31, -26]
+	[781, 262, 64, 60, -31, -26]
+	[846, 262, 64, 60, -31, -26]
+	[911, 262, 64, 60, -31, -26]
+	[976, 262, 64, 60, -31, -26]
+	[1041, 262, 64, 60, -31, -26]
+	[1106, 262, 64, 60, -31, -26]
+	[1171, 262, 64, 60, -31, -26]
+	[1236, 262, 64, 60, -31, -26]
+	[1301, 262, 64, 60, -31, -26]
+	[1, 323, 64, 60, -31, -26]
+	[66, 323, 64, 60, -31, -26]
+	[131, 323, 64, 60, -31, -26]
+	[196, 323, 64, 60, -31, -26]
+	[261, 323, 64, 60, -31, -26]
+}
+spritelayout tile_heath {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_heath(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, heath, 14) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_HEATH);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_heath; }
+}
+
+spriteset(pic_heath_pine, "objects-netherlands.png") {
+	[326, 323, 64, 60, -31, -26]
+	[391, 323, 64, 60, -31, -26]
+	[456, 323, 64, 60, -31, -26]
+	[521, 323, 64, 60, -31, -26]
+	[586, 323, 64, 60, -31, -26]
+	[651, 323, 64, 60, -31, -26]
+	[716, 323, 64, 60, -31, -26]
+	[781, 323, 64, 60, -31, -26]
+	[846, 323, 64, 60, -31, -26]
+	[911, 323, 64, 60, -31, -26]
+	[976, 323, 64, 60, -31, -26]
+	[1041, 323, 64, 60, -31, -26]
+	[1106, 323, 64, 60, -31, -26]
+	[1171, 323, 64, 60, -31, -26]
+	[1236, 323, 64, 60, -31, -26]
+	[1301, 323, 64, 60, -31, -26]
+	[1, 384, 64, 60, -31, -26]
+	[66, 384, 64, 60, -31, -26]
+	[131, 384, 64, 60, -31, -26]
+}
+spritelayout tile_heath_pine {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_heath_pine(slope_to_sprite_offset(tile_slope)); }
+}
+item(FEAT_OBJECTS, heath_pine, 15) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_HEATH_PINE);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_heath_pine; }
+}
+
+spriteset(pic_sloot, "objects-netherlands.png") {
+	[196, 384, 64, 40, -31, -6]
+}
+spritelayout tile_sloot {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_sloot; }
+}
+item(FEAT_OBJECTS, sloot, 16) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_SLOOT);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_sloot; }
+}
+
+spriteset(pic_cows, "objects-netherlands.png") {
+	[261, 384, 64, 40, -31, -6]
+}
+spritelayout tile_cows {
+	ground { sprite: 3981 + slope_to_sprite_offset(tile_slope); }
+	childsprite { sprite: pic_cows; }
+}
+item(FEAT_OBJECTS, cows, 17) {
+	property {
+		class: "RMLS";
+		classname: string(STR_CLASS_LANDSCAPE);
+		name: string(STR_COWS);
+		climates_available: ALL_CLIMATES;
+		size: [1, 1];
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		introduction_date: date(1, 1, 1);
+		end_of_life_date: 0xFFFFFFFF;
+		object_flags: bitmask(OBJ_FLAG_ONLY_SE, OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_NO_FOUNDATIONS, OBJ_FLAG_ALLOW_BRIDGE);
+		height: 0;
+		num_views: 1;
+		count_per_map256: 0;
+	}
+	graphics { default: tile_cows; }
+}

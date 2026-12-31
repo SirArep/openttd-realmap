@@ -6,7 +6,7 @@ only what differs. Set a group to `null` there to switch it off.
 Coordinates are always `[longitude, latitude]`, east and north positive. Tiles are `[x, y]` where **x runs to the lower
 left (south-west) and y to the lower right (south-east)** on a map with north at the top.
 
-Contents: [Map](#map), [Terrain](#terrain), [Surface](#surface), [Rivers](#rivers), [Dams](#dams), [Bridges](#bridges),
+Contents: [Map](#map), [Terrain](#terrain), [Sea](#sea), [Surface](#surface), [Rivers](#rivers), [Dams](#dams), [Bridges](#bridges),
 [Towns](#towns), [Industries](#industries), [Landscape](#landscape), [Landmarks and towers](#landmarks-and-towers),
 [Roads](#roads), [Game settings](#game-settings), [Other files](#other-files)
 
@@ -28,8 +28,25 @@ Contents: [Map](#map), [Terrain](#terrain), [Surface](#surface), [Rivers](#river
   castle or the transmitter. `[x, y, level, x2, y2]` gives it a long top. Check it against the real height first: level 1
   is the lowest land of the map, and each level is `metres_per_level` higher.
 
-Sea is where the elevation data says 0 or less. The sea and islands need no setting. Land below sea level, as in the
-Netherlands, would be flooded; that needs a change in `realmap/terrain.py` first.
+- `lowest`: metres of level 1; everything below is level 1 too. Without it, the lowest land decides. In flat country the data sees
+  woods and houses as hills: a `lowest` of 0 and `smooth: 1.5` keep the plains level.
+
+Sea is where the elevation data says 0 or less. The sea and islands need no setting, unless land lies below sea level.
+
+## Sea
+
+For land below sea level, as in the Netherlands. `draft` says so if a region needs it. With `sea: {}`, the land cover decides what is
+water, and only open water that is joined to the sea becomes sea. All land lies at least one level higher, and the game never floods it.
+`regions/netherlands/` has all of this:
+
+- `dikes: {Markerwaarddijk: 2}`: a strip of land through the water, so many tiles wide, too thin for the data. The name is that of its
+  road in OpenStreetMap; or give points: `{wide: 2, along: [[lon, lat], ...]}`.
+- `gaps: {Houtribsluizen: [lon, lat]}`: where ships pass a dike. Main roads get a bridge there. The water must be
+  open on both sides, as a beach across it closes the way; the build report says so (`ships: ... is closed`). Then move the point by a tile or two.
+- `channels: {Noordzeekanaal: 3}`: dug at sea level, so that ships get in without locks. Given like the dikes. Also for narrow straits.
+- `bridges: {Hollandse Brug: [lon, lat]}`: where main roads may cross the sea, up to 7 tiles of water. Elsewhere they only cross rivers.
+
+Canals are not among the rivers by themselves: name them under `rivers: also:`. A wide one that meets the sea lies at sea level from end to end.
 
 ## Surface
 
@@ -43,7 +60,8 @@ Netherlands, would be flooded; that needs a change in `realmap/terrain.py` first
 From OpenStreetMap, which knows rivers by their local name (`Tisza`, `Сава-Sava`). A name that does not exist gives an
 error.
 
-- `min_km`: shorter rivers are left out. 90 for a large map, 60 for 512 tiles.
+- `min_km`: shorter rivers are left out. 90 for a large map, 60 for 512 tiles. Rivers under 50 km and canals are never found by
+  themselves: name them under `also:`, or under `arms:` if they run close beside a bigger one.
 - `wide_from`: share of open water along a river from which it is drawn three tiles wide. **A wide river lies level from end to
   end**, at the height of its lowest place, and pulls lakes on its way down with it. Right for the Danube in Hungary, wrong for the Rhine
   between Lake Constance and Mannheim, which would run in a trench. `draft` and `build` say so (`... is wide and falls ...`). Then

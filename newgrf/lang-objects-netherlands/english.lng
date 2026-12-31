@@ -1,0 +1,24 @@
+##grflangid 0x01
+STR_GRF_NAME        :Realmap Objects Netherlands
+STR_GRF_DESC        :Landmarks, radio towers and landscapes of the Netherlands, for the maps of openttd-realmap.
+STR_CLASS           :Radio towers
+STR_CLASS_LANDMARKS :Landmarks
+STR_CLASS_LANDSCAPE :Landscape
+STR_DOMTOREN        :Dom Tower of Utrecht
+STR_WESTERKERK      :Westerkerk, Amsterdam
+STR_STADHUIS        :Gouda Town Hall
+STR_WAAG            :Weigh House of Alkmaar
+STR_MUIDERSLOT      :Muiden Castle
+STR_PAARD           :Lighthouse of Marken
+STR_KOOTWIJK        :Radio Kootwijk
+STR_BATAVIA         :Batavia, Lelystad
+STR_GERBRANDY       :Gerbrandy Tower
+STR_MOLEN           :Polder windmill
+STR_MOLEN_WEST      :Polder windmill
+STR_TULIPS_RED      :Bulb field
+STR_TULIPS_YELLOW   :Bulb field
+STR_TULIPS_PINK     :Bulb field
+STR_HEATH           :Heath
+STR_HEATH_PINE      :Heath
+STR_SLOOT           :Polder meadow
+STR_COWS            :Polder meadow

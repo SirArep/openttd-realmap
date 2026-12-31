@@ -109,3 +109,18 @@ def test_savegame_round_trip(built):
     for c in s.chunks:
         if c.type >= sg.TABLE:
             s.table(c.name)
+
+
+def test_a_polder_stays_dry_and_a_river_runs_into_the_sea(tmp_path):
+    n = 128
+    h = np.ones((n, n), np.uint8)
+    h[100:] = 0
+    river = np.zeros((n, n), bool)
+    river[40:100, 60] = True
+    b = engine.Build(h, river, [dict(key="t0", name="Polder", x=30, y=50, population=300)], start_year=1950, mouths=True)
+    engine.build(b, tmp_path / "work", tmp_path / "polder.scn")
+    before = sg.Savegame.load(tmp_path / "polder.scn").tiles()
+    assert sg.river_mask(before)[99, 60] and before["height"][99, 60] == 1 and before["height"][100, 60] == 0
+    engine.run(tmp_path / "work", tmp_path / "polder.scn", 3 * engine.TICKS_PER_YEAR)
+    after = sg.Savegame.load(tmp_path / "work/save/autosave/exit.sav").tiles()
+    assert ((sg.tile_types(after) == sg.TT_WATER) == (sg.tile_types(before) == sg.TT_WATER))[:98].all()

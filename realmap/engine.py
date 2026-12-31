@@ -52,6 +52,7 @@ class Build:
     towers: list[dict] = field(default_factory=list)  # radio towers: tile design, see towers.choose()
     landmarks: list[dict] = field(default_factory=list)  # famous buildings, see landmarks.place()
     locks: object = ()  # rows of x, y, direction up, see dams.build()
+    mouths: bool = False  # keep rivers that slope down to the sea as rivers, where the game would make a beach
     covers: bool = False  # will vineyards and the like be laid over the map later? See landscape.lay()
     land: object = None  # railland.Land: ground that towns must leave to the player
     own: drawings.Own | None = None  # drawings of the region's own
@@ -317,6 +318,11 @@ def build(b: Build, work: Path, output: Path) -> Report:
         raise EngineError("the game added rivers of its own")
 
     # 2. Rivers.
+    if b.mouths:  # the game has made a beach of every slope beside the sea
+        wet = b.rivers & (sg.tile_types(tiles) == sg.TT_WATER)
+        beach = wet & (tiles["m5"] >> 4 & 3 == 1)
+        tiles["m5"][wet] = 0  # two more bits may be left of a tree that stood there
+        tiles["type"][beach] = tiles["type"][beach] & 0x0F | sg.TT_CLEAR << 4
     rivers = b.rivers & (sg.tile_types(tiles) != sg.TT_WATER) & land
     for f, v in (("type", 0), ("m5", 0)):  # the editor may have grown a stray tree
         tree = rivers & (sg.tile_types(tiles) == sg.TT_TREES)

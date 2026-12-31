@@ -1,0 +1,166 @@
+# Netherlands. What each setting does: .claude/skills/openttd-real-map/references/region-yaml.md
+name: Netherlands
+centre: [5.13, 52.32]  # longitude, latitude
+size: [512, 512]      # tiles along the upper left and upper right edges (powers of two)
+km_per_tile: 0.2
+north: top              # the map is a square standing on its corner; "upper right" covers an upright one
+climate: temperate
+start_year: 1950
+seed: 1
+terrain:
+  metres_per_level: 12  # smaller = steeper, more dramatic hills
+  lowest: 0             # metres of level 1; all land below, down to -7 m, is level 1 too
+  smooth: 1.5           # tiles; higher = flatter building land. The data sees woods and houses as hills
+  max_level: 90
+sea:                    # land below sea level stays dry; only water that is joined to the sea is sea
+  dikes: {Markerwaarddijk: 2}     # the Houtribdijk, by the name of its road; tiles wide
+  gaps: {Houtribsluizen: [5.4259, 52.5319]}  # where ships pass a dike
+  channels:             # dug at sea level; tiles wide, and points along it if OpenStreetMap has no single name for it
+    Noordzeekanaal: 3
+    IJ: 4
+    Voorzaan: {wide: 2, along: [[4.825, 52.440], [4.833, 52.424]]}
+    Buiten-IJ: {wide: 4, along: [[4.948, 52.382], [4.975, 52.374], [5.02, 52.368]]}
+    Randmeren: {wide: 3, along: [[5.109, 52.347], [5.149, 52.32], [5.209, 52.319], [5.25, 52.321], [5.29, 52.305], [5.315, 52.302],
+      [5.306, 52.292], [5.333, 52.283], [5.36, 52.274], [5.399, 52.25], [5.418, 52.248], [5.472, 52.264], [5.505, 52.269], [5.534, 52.274],
+      [5.564, 52.332], [5.61, 52.36], [5.637, 52.368], [5.67, 52.389], [5.685, 52.39], [5.712, 52.401], [5.733, 52.401], [5.76, 52.412], [5.819, 52.45]]}
+  bridges:              # where main roads may cross the sea
+    Zeeburgerbrug: [4.965, 52.377]
+    Hollandse Brug: [5.137, 52.326]
+    Stichtse Brug: [5.311, 52.297]
+    Nijkerkerbrug: [5.418, 52.248]
+    Harderwijk: [5.622, 52.364]
+    Elburgerbrug: [5.819, 52.450]
+rivers:
+  min_km: 50            # shorter rivers are left out
+  wide_from: 0.98       # share of open water along a river that makes it three tiles wide: the Waal and the Lek, not the canal
+  two_wide: {Amsterdam-Rijnkanaal: [5.44, 51.91]}   # two tiles wide from here to its mouth
+  also: [Noordzeekanaal, IJ, Amsterdam-Rijnkanaal, Noordhollandsch Kanaal, Eem, Amstel]
+  arms: [Vecht, Zaan]  # narrow, and kept apart from the canal beside them
+  skip: [Rhein, La Meuse, Niers, Linge]
+dams:                   # locks between two levels
+  Prins Bernhardsluizen: {river: Amsterdam-Rijnkanaal, at: [5.428, 51.915]}
+# bridges: {Name of a bridge: arch}  # cable-stayed, suspension, arch, truss, cantilever, beam
+drawings: netherlands   # own landmarks, towers and landscapes: newgrf/regions/netherlands.yaml
+landmarks:              # famous buildings. at: longitude, latitude; tile: by hand, in front of the city's name or on the shore
+  Domtoren: {at: [5.1214, 52.0907], tile: [352, 348], design: domtoren}
+  Westerkerk: {at: [4.8836, 52.3744], tile: [300, 181], design: westerkerk}
+  Goudse stadhuis: {at: [4.7106, 52.0117], design: stadhuis}
+  Waag van Alkmaar: {at: [4.7503, 52.6314], tile: [229, 44], design: waag}
+  Muiderslot: {at: [5.0714, 52.3343], design: muiderslot}
+  Paard van Marken: {at: [5.1389, 52.4597], design: paard}
+  Radio Kootwijk: {at: [5.8325, 52.1764], design: kootwijk}
+  Batavia: {at: [5.4353, 52.5222], tile: [102, 246], design: batavia}
+landscape:              # covers that anything can be built over. Places: longitude, latitude, km around it
+  reeds_from: 0.5       # share of marsh
+  own:                  # from this region's own drawings. grow: real, patches or scattered
+    windmills:
+      designs: [molen, molen_west]
+      grow: scattered
+      apart: 9
+      below: 1          # metres: they pump polders dry
+      land: [grass, crop]
+      places:
+        Schermer: [4.86, 52.58, 9]
+        Zaanstreek: [4.80, 52.48, 6]
+        Waterland: [5.00, 52.45, 7]
+        Rijnland: [4.60, 52.18, 9]
+        Groene Hart: [4.85, 52.08, 11]
+        Alblasserwaard: [4.88, 51.90, 9]
+        Vechtstreek: [5.03, 52.25, 7]
+    bulb fields:
+      designs: [tulips_red, tulips_yellow, tulips_pink]
+      grow: patches
+      share: 0.4        # of the open land
+      land: [grass, crop]
+      places:
+        Bollenstreek: [4.53, 52.26, 8]
+        Kennemerland: [4.71, 52.58, 5]
+        West-Friesland: [5.15, 52.71, 7]
+        Flevoland: [5.62, 52.50, 6]
+    heath:
+      designs: [heath, heath, heath_pine]
+      grow: patches
+      share: 0.6
+      land: [grass, bare, marsh]
+      above: 8
+      places:
+        Veluwe: [5.80, 52.20, 14]
+        Ermelosche Heide: [5.66, 52.28, 6]
+        Edese Heide: [5.72, 52.05, 7]
+        Gooi: [5.20, 52.25, 6]
+        Leusderheide: [5.36, 52.11, 6]
+    polder meadows:
+      designs: [sloot, sloot, sloot, sloot, sloot, cows]
+      grow: patches
+      share: 0.5
+      below: 2
+      land: [grass]
+      places:
+        Groene Hart: [4.83, 52.10, 13]
+        Waterland: [5.00, 52.45, 8]
+        Zeevang: [5.00, 52.57, 6]
+        Alblasserwaard: [4.90, 51.90, 9]
+        Eemland: [5.33, 52.24, 5]
+roads:                  # main roads between towns, in a second map
+  detour: 1.8           # a direct road is built if the way over others is longer than this many times
+  detour_real: 1.4      # the same where a real main road runs
+towers:                 # radio and television towers, from OpenStreetMap
+  least: 60             # metres; lower ones only if they are in Wikidata
+  apart: 10             # tiles between them
+  known:                # always shown, with this design
+    Gerbrandytoren: {at: [5.0536, 52.0100], design: gerbrandy}
+    Omroeptoren Hilversum: {at: [5.1645, 52.2426], design: concrete}
+surface:
+  trees_from: 0.45      # share of a tile that must be wooded to get trees
+  rough_from: 500       # metres; open hills above this look rough
+  outcrops_from: 700    # metres; rocky patches on steep slopes above this
+  rocks_from: 1000      # metres; forest starts giving way to bare rock. Set this near the real tree line
+  rocks_full: 1450      # metres; nothing but rock above this
+  snow_from: 1350       # metres; first patches of snow
+  snow_full: 1700       # metres; white all year
+towns:
+  count: 46
+  spacing: 17           # tiles between towns
+  biggest: 9000         # game population of the largest city
+  exponent: 0.6         # lower = small towns closer in size to big ones
+  always:               # wanted whatever their size, with this game population
+    Volendam: 600
+    Enkhuizen: 650
+    Medemblik: 450
+    Monnickendam: 350
+    Muiden: 300
+    Rhenen: 550
+    Spakenburg: 400
+    Oudewater: 400
+    Schoonhoven: 500
+    Katwijk aan Zee: 700
+    Zandvoort: 550
+    Egmond aan Zee: 250
+    Tiel: 1000
+    Elburg: 500
+    Wijk bij Duurstede: 550
+  skip: [Maarssen, Nieuw-Vennep, Uithoorn, Heemskerk, Zaanstad, Houten, Almere Haven, Almere Buiten, Velsen-Zuid, Wageningen, Assendelft, Diemen, Heiloo]
+  names:                # as written where the town is
+    Almere Stad: Almere
+    Katwijk aan Zee: Katwijk
+    Noordwijk-Binnen: Noordwijk
+  city_from: 100000     # real people; "cities" grow twice as fast in the game
+industries:
+  density: 25           # per 256x256 tiles; the game's own: very low 10, low 25, normal 55, high 80
+  longest_haul: 230     # tiles; every producer gets a customer within this distance
+  mix:                  # share of each type; a few more customers are added where needed
+    coal_mine: 5        # there never was a mine here: these are the harbours where the coal came in
+    iron_ore_mine: 3
+    oil_wells: 5
+    power_station: 8
+    steel_mill: 3
+    oil_refinery: 2
+    forest: 13
+    farm: 34
+    sawmill: 8
+    factory: 14
+    bank: 5
+settings:               # any OpenTTD game setting
+  economy.town_growth_rate: 1  # 0 none, 1 slow, 2 normal, 3 fast, 4 very fast
+  construction.extra_tree_placement: 0  # 0 trees never spread, 2 the game's default: spread everywhere
+  difficulty.industry_density: 1  # no random extra industries during play (4 is the game's default)

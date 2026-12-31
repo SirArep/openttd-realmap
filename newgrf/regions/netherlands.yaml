@@ -1,0 +1,29 @@
+# Drawings of the Netherlands: python -m realmap drawings netherlands   (how: .claude/skills/openttd-real-map/references/drawing.md)
+# Each item is drawn by the function of the same name in netherlands.py.
+# number: maps know an item by it. Never change one, and never use it twice.
+# kind: landmark, tower (radio) or cover (landscape that anything can be built over). name: what players see.
+# long: 2 for a landmark of two tiles. slopes: true for a cover that may lie on slopes; its function then takes the slope.
+title: Realmap Objects Netherlands
+about: >-
+  Landmarks, radio towers and landscapes of the Netherlands, for the maps of openttd-realmap.
+grfid: 'R\BC\0D\EC'   # made at random, so that no two files clash; never change it
+version: 1   # one more after every change to anything but the pictures, once a map has been given away
+items:
+  domtoren: {number: 0, kind: landmark, name: Dom Tower of Utrecht}
+  westerkerk: {number: 1, kind: landmark, name: "Westerkerk, Amsterdam"}
+  stadhuis: {number: 2, kind: landmark, name: Gouda Town Hall}
+  waag: {number: 3, kind: landmark, name: Weigh House of Alkmaar}
+  muiderslot: {number: 4, kind: landmark, name: Muiden Castle}
+  paard: {number: 5, kind: landmark, name: Lighthouse of Marken}
+  kootwijk: {number: 6, kind: landmark, name: Radio Kootwijk}
+  batavia: {number: 7, kind: landmark, name: "Batavia, Lelystad", long: 2}
+  gerbrandy: {number: 8, kind: tower, name: Gerbrandy Tower}
+  molen: {number: 9, kind: cover, name: Polder windmill}
+  molen_west: {number: 10, kind: cover, name: Polder windmill}
+  tulips_red: {number: 11, kind: cover, name: Bulb field, slopes: true}
+  tulips_yellow: {number: 12, kind: cover, name: Bulb field, slopes: true}
+  tulips_pink: {number: 13, kind: cover, name: Bulb field, slopes: true}
+  heath: {number: 14, kind: cover, name: Heath, slopes: true}
+  heath_pine: {number: 15, kind: cover, name: Heath, slopes: true}
+  sloot: {number: 16, kind: cover, name: Polder meadow}
+  cows: {number: 17, kind: cover, name: Polder meadow}

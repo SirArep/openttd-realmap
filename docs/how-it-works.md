@@ -14,6 +14,9 @@ Rivers and lakes come from OpenStreetMap. `rivers:` in region.yaml sets the shor
 kept, extra ones by name, and side arms to keep apart so that islands show. Marsh becomes rough
 ground with pools. Big towns on a wide river are founded as two halves and merged in the save.
 
+`sea:` is for land below sea level (`realmap/sea.py`): the land cover and not the height says what is sea, so polders stay dry one level
+above it. It also draws dikes and digs channels that are too thin for the data.
+
 `areas:` under `industries:` sets the least and most of each type in a part of the map: the Great
 Plain is mostly farms, and Tatabánya and Dorog do not get every spare coal mine.
 `extra:` there adds industries on top of the mix, so nothing else has to make room.
@@ -84,6 +87,9 @@ map you like.
 3. OpenTTD loads it again; the GameScript in `gamescript/` places and grows the
    towns and builds the industries.
 4. Python adds forests, then removes the builder script.
+
+Settings that nothing reads stop every command with a message; a new one goes into `SETTINGS` in `realmap/region.py` too. `realmap/ships.py`
+finds which waters of the finished map are joined for ships.
 
 ## Packages
 

@@ -7,6 +7,7 @@
 | `towns: 40/42 placed` | The land is too steep or wet there. Raise `smooth` or `metres_per_level`, or drop the town |
 | `apart: Villach` | No road can reach it. Usually terrain too steep: `metres_per_level: 45`, `smooth: 1.0`. Next, too few bridges on a river around it. A town behind an estuary or at the edge, whose real road leaves the map, stays apart: move the centre, `skip:` it, or accept it and say so |
 | `river system near ... does not reach the map edge` | Normal where a river ends in the sea, a lake or underground. Otherwise `skip:` it or lower `min_km` |
+| `sea: 36% of the map is land below sea level` | It will be under water. Write `sea: {}` into `region.yaml`; see "Sea" in `region-yaml.md` |
 | `rivers: X is wide and falls 170 m` | It would lie in a trench, as wide rivers are drawn level. `wide_from: 2`, and `two_wide:` from where the valley gets flat. Harmless for a short river at the edge |
 | `rivers: X is a part of Y` | OpenStreetMap lists a section once more. `skip: [X]` |
 | `no room for X on its real side of the river` | It was put on the other bank. Look at it. A tiny stream does not matter; a big river does |
@@ -17,6 +18,9 @@
 | `no room for the radio tower X` | Fine, unless it is a famous one. Then give it a `tile:` |
 | `plots that could not be levelled` | Industries that may be missing. Move them in `plan.yaml` |
 | `no customer in reach` | Raise `longest_haul` or add a customer |
+| `settings that mean nothing: known (it belongs under towers:)` | A slip of the pen, or too little space before the line. Nothing would read it |
+| `ships: 59659 tiles of water in one piece: Lek; Amsterdam ...` | Ships reach all the rivers and towns named in one line. If a port and the sea are in two lines, something closes the way: a slope without a lock (`dams:`), a beach, or a strait too thin for the data (`sea: channels:`) |
+| `ships: X is closed` | A gap in a dike with a beach or land across it. Move its point by a tile or two |
 | `flaws in 10 tries` | Lower is better. Only compare builds of the same region |
 
 ## The map looks wrong

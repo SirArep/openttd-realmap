@@ -115,6 +115,19 @@ def rivers(region: Region) -> list[dict]:
     return _parents_first(sorted(out, key=lambda r: -r["km"]))
 
 
+def lines(region: Region, wanted: dict) -> dict[str, LineString]:
+    """The course of anything in tiles (col, row): along its own points [[lon, lat], ...], or by its name in OpenStreetMap,
+    such as the road on a dike, if it has none."""
+    convert, parts = _to_tiles(region), {}
+    given = {n: LineString(convert(along)) for n, along in wanted.items() if along}
+    names = set(wanted) - set(given)
+    for x in _query(region, "lines", "(" + "".join(f'way["name"="{n}"];' for n in sorted(names)) + ");") if names else ():
+        parts.setdefault(x["name"], []).extend(LineString(convert(run)) for _, runs in x["lines"] for run in runs)
+    if missing := names - set(parts):
+        raise ValueError(f"nothing called {', '.join(sorted(missing))} in OpenStreetMap here")
+    return given | {n: _course(p, 4 / region.km) for n, p in parts.items()}
+
+
 def _parents_first(found: list[dict]) -> list[dict]:
     """Every river after the ones it starts from or flows into, so it can be joined to them."""
     ends = [[Point(c) for g in getattr(r["geometry"], "geoms", [r["geometry"]]) for c in (g.coords[0], g.coords[-1])]
