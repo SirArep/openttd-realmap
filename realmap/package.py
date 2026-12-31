@@ -50,8 +50,9 @@ def _summary(region: Region) -> str:
     if famous:
         rows.append(f"Radio towers drawn after the real ones: {', '.join(famous)}.")
     if c.get("landscape"):
-        more = "".join(f", {name}" for name in c["landscape"].get("own") or {})
-        rows.append(f"Vineyards, reeds or pastures{more} where the real ones are. You can build straight over them.")
+        rows.append("Vineyards, reeds or pastures where the real ones are. You can build straight over them.")
+        if more := ", ".join(c["landscape"].get("own") or {}):
+            rows.append(f"Typical of the region, in the places known for it: {more}. You can build over these too.")
     rows += [f"Starts in {c['start_year']}. It is a game map: towns are smaller than the real ones, and many are missing."]
     return "What is on it\n-------------\n" + "\n".join(
         textwrap.fill(r, 96, initial_indent="  - ", subsequent_indent="    ") for r in rows) + "\n"

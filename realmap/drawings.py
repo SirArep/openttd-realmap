@@ -37,6 +37,7 @@ items:
 CODE = '''"""Drawings of {name}, after the real ones. x runs to the lower left, y to the lower right; see solid.py."""
 import numpy as np
 
+from draw import CONCRETE, GRAVEL, band, disc, fence, hoops  # for radio towers
 from landmarks import *  # noqa: F403: the colours, and wall, tower, spire, dome, onion, mound, rampart, flag
 from landscape import *  # noqa: F403
 from solid import Solid
@@ -48,6 +49,24 @@ from solid import Solid
 #     mound(c, 7.9, 6)
 #     c.box(-4, 4, -3, 3, 5, 18, wall(PALE, (8, 11), (13, 16), panes=5), TILES)
 #     tower(c, 4, 3, 1.5, 5, 28, PALE, 8, TILES, rows=((23, 26),))
+#     return c
+
+
+# def tv_tower():
+#     c = Solid(48, 108)
+#     c.ground(disc(5), PAVING)
+#     c.body([(0, 2), (50, 1.4)], CONCRETE)
+#     c.body([(50, 1.8), (53, 4), (59, 4)], band(PALE, GLASS, (55, 57)))
+#     c.body([(59, 0.9), (84, 0.5)], hoops(4))
+#     return c
+
+
+# def olives(slope):  # a cover with slopes: true
+#     c, z, rng = Solid(64, 60, 18), ground_of(slope), np.random.default_rng(slope)
+#     specks(c, z, (148, 96, 64), 0.5, rng)
+#     for x in (-5, 0, 5):
+#         for y in (-5, 0, 5):
+#             c.body([(z(x, y) + 2, 1), (z(x, y) + 5, 1.6), (z(x, y) + 8, 0.5)], (132, 148, 104), at=(x, y))
 #     return c
 '''
 

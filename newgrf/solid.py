@@ -138,7 +138,8 @@ class Solid:
         s = np.floor(self._screen(p) * K).astype(int)
         ok = (s >= 0).all(1) & (s[:, 0] < self.w * K) & (s[:, 1] < self.h * K)
         if not ok.all():
-            raise ValueError(f"the picture is too small: {self._screen(p).min(0)} to {self._screen(p).max(0)}")
+            (x0, y0), (x1, y1) = self._screen(p).min(0), self._screen(p).max(0)
+            raise ValueError(f"Solid({self.w}, {self.h}) is too small: the drawing runs from {x0:.0f} to {x1:.0f} across and from {y0:.0f} to {y1:.0f} down")
         depth = 0.612 * (p[:, 0] + p[:, 1]) + 0.5 * p[:, 2] / UP
         order = np.argsort(depth, kind="stable")  # nearest last, so that it wins
         front = np.full((self.h * K, self.w * K), -1)

@@ -19,12 +19,12 @@ rivers:
   # skip: [Name]        # rivers that end in nothing or run oddly
 # bridges: {Name of a bridge: arch}  # cable-stayed, suspension, arch, truss, cantilever, beam
 drawings: slovenia      # own landmarks, towers and landscapes: newgrf/regions/slovenia.yaml
-landmarks:              # famous buildings. at: longitude, latitude; high: on the highest place around
-  Ljubljanski grad: {at: [14.508, 46.049], design: ljubljana, high: true}
+landmarks:              # famous buildings. at: longitude, latitude; high: on the highest place around; tile: by hand
+  Ljubljanski grad: {at: [14.508, 46.049], tile: [282, 218], design: ljubljana}  # tile: by hand, in front of the city's name
   Blejski otok: {at: [14.090, 46.362], design: bled}
   Predjamski grad: {at: [14.127, 45.816], design: predjama}
   "Cerkev sv. Jurija, Piran": {at: [13.568, 45.529], design: piran}
-  Zagrebačka katedrala: {at: [15.980, 45.814], design: zagreb}
+  Zagrebačka katedrala: {at: [15.980, 45.814], tile: [157, 417], design: zagreb}
   Burg Hochosterwitz: {at: [14.453, 46.755], design: hochosterwitz, high: true}
   Castello di Miramare: {at: [13.712, 45.703], design: miramare}
   Uhrturm: {at: [15.437, 47.074], design: graz}
@@ -61,7 +61,7 @@ landscape:              # covers that anything can be built over. Places: longit
         Ljubljansko barje: [14.45, 45.97, 11]
         Dolenjska: [15.05, 45.90, 16]
         Mirnska dolina: [15.15, 45.97, 9]
-    sheep in Bohinj:
+    mountain sheep:
       designs: [sheep]
       grow: scattered
       apart: 5

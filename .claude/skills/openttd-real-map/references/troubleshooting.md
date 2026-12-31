@@ -24,20 +24,24 @@
 - **A lake where there is none:** a flood reservoir that is normally dry; the land cover decides.
 - **An industry or tower inside the city, or on the wrong side of it:** places near a city follow the drawn city. Run
   `resite`, or set `tile:`.
+- **A landmark or tower is missing:** the report names it after "no room for". Give it `high: true` on a mountain, move `at:` a
+  little, or set `tile:`. If it is there but hidden, look for trees or a town name in front of it.
+- **Few tiles of a landscape:** its places are wooded, too high for `below:`, or OpenStreetMap does not have it there.
 - **Too much forest or a grey-green mountain range:** `surface:`.
 
 ## Building fails
 
 - Everything runs in `build/<region>/work-N/`; the log of the game is there. Without a window OpenTTD hides load errors and
   quietly plays its title screen instead. Load the file with `-D 127.0.0.1:<port>` to see the message.
-- `the game does not accept realmap-objects.grf`: rebuild the file, and use nml 0.9 or newer.
+- `the game does not accept realmap-objects.grf` (or the region's own file): rebuild the file, and use nml 0.9 or newer.
+- `... .grf is missing: python -m realmap drawings ...`: the region has drawings of its own that are not made yet. Run that command.
 - `... has changed too much for this map; build it again`: a number changed in the graphics file. If that was not intended,
-  see "Adding it to the file" in `drawing.md`.
+  see "Changing a file later" in `drawing.md`.
 - Building needs Linux on x86-64 or WSL. Finished maps run everywhere.
 
 ## In the game
 
-- **"Missing files" or `realmap-objects.grf` unknown:** the file is not in the `newgrf` folder, or the game was running when it
+- **"Missing files" or `realmap-objects...grf` unknown:** a region with drawings of its own needs two files. One is not in the `newgrf` folder, or the game was running when it
   was copied there. OpenTTD looks for add-ons only when it starts, so **restart it**.
 - **A new version of the map shows no change:** a saved game keeps its old map. Start a new one from Play Scenario.
 - **An older game cannot open the map:** it needs OpenTTD 16.0 or newer.

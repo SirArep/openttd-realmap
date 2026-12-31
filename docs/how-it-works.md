@@ -32,13 +32,18 @@ come from `newgrf/realmap-objects.grf`, which players put into the `newgrf` fold
 `scenario` folder. Without it they see the game's own mast instead. To change them, edit
 `newgrf/draw.py` and run, in `newgrf/`: `../.venv/bin/python draw.py` and
 `../.venv/bin/nmlc -c --grf realmap-objects.grf objects.nml`.
-Landmarks are in `newgrf/landmarks.py`, vineyards, reeds and steppe in `newgrf/landscape.py`. `draw.py` also writes
+A region can have a file of its own beside it (`drawings:` in region.yaml): its list and drawings are in `newgrf/regions/`, and
+`python -m realmap drawings <region>` makes `newgrf/realmap-objects-<region>.grf` (`realmap/drawings.py`). Each file has its own ID, so
+regions never get in each other's way. Players need both files. How to draw: `.claude/skills/openttd-real-map/references/drawing.md`.
+Landmarks of the shared file are in `newgrf/landmarks.py`, vineyards, reeds and steppe in `newgrf/landscape.py`. `draw.py` also writes
 the items into `objects.nml`. Most things are small 3D shapes (`newgrf/solid.py`), projected the way the game looks at its world.
 The game knows the file by everything except its pictures: as long as only those change, finished maps
 and saved games keep working. Any other change to `objects.nml` needs new maps, and a higher `version`.
 `landmarks:` names famous buildings and where they are; they are set down before the towns grow (`realmap/landmarks.py`).
+A tower marked `high: true` stands on its mountain top, where one tile is levelled for it.
 `landscape:` lays vineyards (OpenStreetMap), reeds (marsh in the land cover), dry steppe and pastures on what is empty at the
-end, after the main roads (`realmap/landscape.py`). Anything can be built over them. `<map>-bare.scn` is the map without them.
+end, after the main roads (`realmap/landscape.py`). Landscapes of the region's own (`own:`) come after these: at real areas from OpenStreetMap, in patches,
+or scattered. Anything can be built over them. `<map>-bare.scn` is the map without them.
 `dams:` lets a big river rise by one level at a real dam, with one lock (`realmap/dams.py`). Ships cannot climb a river
 anywhere else, so without a dam broad rivers stay level from end to end.
 `build` makes four maps, for two switches: with main roads (`-roads`) or not, and with ground reserved for

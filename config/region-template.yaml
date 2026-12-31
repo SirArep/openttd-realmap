@@ -18,19 +18,22 @@ rivers:
   # also: [Name]        # shorter ones wanted anyway, by OpenStreetMap name
   # skip: [Name]        # rivers that end in nothing or run oddly
 # bridges: {{Name of a bridge: arch}}  # cable-stayed, suspension, arch, truss, cantilever, beam
-# landmarks: {{Name: {{at: [lon, lat], design: name}}}}  # designs: realmap/landmarks.py; new ones: drawing.md of the skill
+# Landmarks, famous towers and typical landscapes are a main feature: python -m realmap drawings, and drawing.md of the skill
+# landmarks: {{Name: {{at: [lon, lat], design: name, high: true}}}}  # high: on the highest place around. Ready ones: realmap/landmarks.py
 landscape:              # covers that anything can be built over. Places: longitude, latitude, km around it
   # vineyards: {{Region: [lon, lat, 14]}}    # real ones, from OpenStreetMap
   # puszta: {{Region: [lon, lat, 10]}}       # dry steppe with sweep wells and grey cattle
   # pastures: {{Region: [lon, lat, 14]}}     # sheep, hay stacks and huts on open grass
   reeds_from: 0.5       # share of marsh
+  # own:                # from the region's own drawings. grow: real (as in OpenStreetMap), patches or scattered
+  #   olive groves: {{designs: [olives], grow: real, tags: {{landuse: orchard, trees: olive_trees}}, places: {{Region: [lon, lat, 14]}}}}
 roads:                  # main roads between towns, in a second map
   detour: 1.8           # a direct road is built if the way over others is longer than this many times
   detour_real: 1.4      # the same where a real main road runs
 towers:                 # radio and television towers, from OpenStreetMap
   least: 60             # metres; lower ones only if they are in Wikidata
   apart: 10             # tiles between them
-  # known: {{Name: {{at: [lon, lat], design: concrete}}}}  # mast, lakihegy, concrete, danube, kamzik, lattice, szechenyi
+  # known: {{Name: {{at: [lon, lat], design: concrete, high: true}}}}  # high: on its mountain top. Ready: mast, lakihegy, concrete, danube, kamzik, lattice, szechenyi
 surface:
   trees_from: 0.45      # share of a tile that must be wooded to get trees
   rough_from: 500       # metres; open hills above this look rough

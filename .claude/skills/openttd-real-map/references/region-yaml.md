@@ -91,15 +91,51 @@ Objects laid on empty land after everything else. The player can build straight 
 - `puszta: {Hortobágy: [...]}`: dry grassland with sweep wells and grey cattle. A Hungarian picture; use it for steppe.
 - `pastures: {Podhale: [...]}`: flocks of sheep, hay stacks and huts on open grass. For mountains and hills.
 
-A region with something else of its own (olive groves, windmills, dykes) needs new drawings: `drawing.md`.
+### Landscapes of the region's own
+
+`own:` lays what `newgrf/regions/<key>.py` draws (see `drawing.md`). A new landscape needs a drawing and these settings, no code:
+
+```yaml
+landscape:
+  own:
+    hayracks:                       # any name; the build report and the readme show it
+      designs: [toplar, kozolec, kozolec]  # one is picked at random; twice = twice as often. Shared ones too: sheep, hay, hut, vines_x...
+      grow: scattered
+      apart: 6                      # tiles between two of them
+      land: [grass, crop]           # land cover they stand on: grass, crop, bare, marsh, tree, built
+      below: 800                    # metres; above: works too
+      places: {Bohinj: [13.95, 46.30, 12]}  # longitude, latitude, km around it
+    olive groves:
+      designs: [olives]
+      grow: real
+      tags: [{landuse: orchard, trees: olive_trees}, {landuse: orchard, crop: olive}]  # OpenStreetMap; one set of tags or several
+      tiles: [0, 90]                # at least and at most for each place, the densest first
+      places: {Istria: [13.65, 45.32, 14]}
+    karst:
+      designs: [karst_rock, karst_wall]
+      grow: patches
+      share: 0.45                   # of the land in the middle of a place; thins out towards its edge
+      places: {Kras: [13.88, 45.76, 11]}
+```
+
+- `real`: where OpenStreetMap has it. Also `from`: share of a tile. For groves, orchards, hop gardens.
+- `patches`: wide patches on open land. For heath, lavender, rocky ground, tulip fields.
+- `scattered`: single things some tiles apart. For hayracks, windmills, wells, flocks.
+
+A design without `slopes: true` in its list needs level ground.
 
 ## Landmarks and towers
 
 - `landmarks: {Name: {at: [lon, lat], design: spis, high: true}}`. `high` looks for the highest place around; `tile: [x, y]`
-  puts it by hand. Designs are listed in `realmap/landmarks.py`. Each is one real building, so use them only for that one.
+  puts it by hand. Designs are those of the region's own file and, for everybody, those in `realmap/landmarks.py`. Each is one
+  real building, so use them only for that one.
 - `towers: {least: 60, apart: 10, known: {Name: {at: [...], design: concrete}}}`. All others come from OpenStreetMap by
   height. Designs: `mast` (the game's own), `lattice`, `concrete`, `danube` (a slim tower with a revolving restaurant),
-  `lakihegy`, `kamzik`, `szechenyi`. Write `towers: {}` for the defaults and leave it out for none.
+  `lakihegy`, `kamzik`, `szechenyi`, and towers of the region's own file. `high: true` puts one on the top of its mountain and
+  levels the ground there; use it for every tower on a peak. Write `towers: {}` for the defaults and leave it out for none.
+- `drawings: slovenia` switches on the graphics file of the region's own, `newgrf/realmap-objects-slovenia.grf`. `realmap drawings`
+  writes this line. A design is looked up there first, then in the shared file. To leave everything of this out, remove
+  `landmarks:`, `towers: known:` and `landscape: own:`.
 
 ## Roads
 

@@ -2,10 +2,11 @@
 name: openttd-real-map
 description: >-
   Makes playable OpenTTD scenarios of real places from open map data: true terrain, rivers and coasts, real towns under
-  their local names, industries at real sites, real bridges, main roads, landmarks and landscapes. Use this whenever
+  their local names, industries at real sites, real bridges, main roads, and, drawn for each region, its famous landmarks,
+  radio towers and typical landscapes. Use this whenever
   someone wants an OpenTTD (Transport Tycoon) map of a real country, region, island or city area, says things like
   "make me a map of Bavaria" or "can I play OpenTTD in my home county", or wants to change, extend, check, install,
-  package or share a map made this way, add a landmark drawing or a NewGRF object to it, or asks why a town, river,
+  package or share a map made this way, add a landmark, a radio tower, a landscape or another NewGRF object to it, or asks why a town, river,
   bridge or industry on it is in the wrong place. Also use it for questions about regions/*/region.yaml or plan.yaml.
 ---
 
@@ -13,7 +14,11 @@ description: >-
 
 The program in this repository (`realmap/`, run from the repository root) turns open map data into an OpenTTD scenario.
 It drives an unmodified OpenTTD 16.0 without a window. Your part is what a program cannot do: knowing the area, choosing
-what makes it recognisable, looking at the result with a player's eye, and fixing what is off.
+what makes it recognisable, drawing it, looking at the result with a player's eye, and fixing what is off.
+
+**Landmarks, famous radio towers and typical landscapes are a main feature.** Every map gets them, drawn after the real ones,
+unless the person says no. They are what makes somebody say "that is my city" and not "that is a map". A map without them is
+not finished.
 
 If the current folder is not that repository (no `realmap/` and `setup.sh`), ask where it is before anything else.
 
@@ -36,6 +41,9 @@ You need the area and little else. Propose the rest and say what you chose:
 
 Ask which places matter to them personally. A village of 2,000 people where someone grew up is worth more on the map
 than a town of 40,000 they never heard of, and `towns: always:` puts it there.
+
+Say in one sentence that the map will also get its famous buildings, radio towers and typical landscapes, and that they can be
+left out, all or any of the three. Do not wait for an answer: the first rough map comes without new drawings anyway.
 
 ### 2. Set up and draft
 
@@ -62,6 +70,9 @@ This is where a generated map becomes a good one. Read `plan.yaml` and use what 
   every spare mine. `industries: areas:` does this.
 - **Mountains.** The snow, rock and terrain numbers must fit the area; see "Tuning" below.
 - **Rivers.** Which one is the big one? Which should be wider? Read what the draft prints about rivers.
+- **What is drawn already.** Vineyards, reeds, steppe and mountain pastures are only settings (`landscape:`): use them where they
+  are real, on the whole map. Name the famous towers under `towers: known:`. If a ready landmark lies on the map
+  (`realmap/landmarks.py`: Budapest, Vienna, Bratislava, Kraków, Graz and others), put it in.
 
 Then draft again with `--force`. It replaces `plan.yaml`, so put lasting changes into `region.yaml` and `sites.yaml`,
 and edit `plan.yaml` by hand only at the end. Mark industries placed by hand with `why: placed by hand`.
@@ -104,26 +115,44 @@ cities, the coast, the highest mountains, the widest river, and every place the 
 
 Tell the person what you found, including what is still wrong.
 
-### 6. Improve in rounds
+### 6. Give it its landmarks, towers and landscapes
+
+Do this for every map, once the rough one is right, unless the person declined. Propose a list of your own with one line each, say
+that you will draw these, and go on; they can strike or add as they like. Take:
+
+- **Landmarks:** 5 to 8 on 512x512 tiles, 15 to 20 on 1024x1024, spread over the **whole** map, neighbouring countries included. One
+  that people would draw from memory for each big city, and castles or churches seen from afar in between.
+- **Radio and television towers:** the 2 to 5 that people know by sight, usually above the big cities or on a famous mountain. The
+  others come from OpenStreetMap by themselves with a plain mast.
+- **Landscapes:** 1 to 3 that a traveller would remember: hayracks, olive groves, windmills, lavender, hop gardens, terraces.
+
+`references/drawing.md` tells how to choose, study, draw and place them. In short:
+
+```bash
+.venv/bin/python -m realmap drawings slovenia          # first time: starts the region's own list and drawings
+.venv/bin/python newgrf/sheet.py out.png slovenia      # look at them enlarged
+.venv/bin/python -m realmap drawings slovenia          # later: makes newgrf/realmap-objects-slovenia.grf
+.venv/bin/python -m realmap build slovenia             # with landmarks:, towers: known: and landscape: own: in region.yaml
+```
+
+Then look at **every one of them in the game**, beside the game's houses, and show the person. `regions/slovenia/` with
+`newgrf/regions/slovenia.py` is a full example of all three kinds.
+
+### 7. Improve in rounds
 
 Take their remarks one round at a time, and commit each working state. When they report something odd ("why is
 Székesfehérvár left of Győr?"), look for the cause in the method and not only at that one spot: the same fault is usually
 in twenty other places.
 
-Once the basics are right, offer, and do not push, the things that give a map character. Each has its reference:
+Once all this is right, offer, and do not push, what makes single places special:
 
-- **Vineyards, reeds, steppe, mountain pastures** (`landscape:`): cheap and pretty, one setting. Cover the whole map,
-  not only the country it is named after.
-- **Radio towers** (`towers:`): come by themselves; name the famous ones.
-- **Landmarks** (`landmarks:`): own drawings, see `references/drawing.md`. A handful over the whole area. Too many
-  cheapen each other.
 - **A designed riverfront** for the one city everybody knows, and **ground for stations**: `references/cities.md`.
 - **Locks** (`dams:`), so that ships can sail a big river. A minor detail: one or two.
 
-### 7. Hand it over
+### 8. Hand it over
 
-`realmap package slovenia` makes one zip with the maps, the graphics file, a readme and the licenses. To install or
-publish, read `references/sharing.md` first: a running game reads the graphics file, so replacing it then can crash it,
+`realmap package slovenia` makes one zip with the maps, the graphics files, a readme and the licenses. To install or
+publish, read `references/sharing.md` first: a running game reads the graphics files, so replacing one then can crash it,
 and nothing is ever published without a clear yes.
 
 ## What makes such a map good
@@ -170,7 +199,9 @@ Change one group of numbers at a time and build again; it is quick.
 
 - `references/region-yaml.md`: every setting of a region, with examples. Read it when editing `region.yaml`.
 - `references/cities.md`: designed riverfronts, ground for stations, bridges, hills by hand. For the big cities.
-- `references/drawing.md`: how to draw a landmark that fits the game's graphics, and how the graphics file works.
+- `references/drawing.md`: landmarks, radio towers and landscapes: choosing, drawing in the game's style, and the graphics file of
+  a region. Read it for step 6 of every map.
 - `references/troubleshooting.md`: messages of draft and build, and problems in the game.
 - `references/sharing.md`: installing, the zip, licenses, the online library.
-- `regions/hungary/` is a full example with everything in it, `regions/slovenia/` a small one with the sea and high mountains.
+- `regions/hungary/` is a full example with everything in it, `regions/slovenia/` a smaller one with the
+  sea, high mountains, and a graphics file of its own.
