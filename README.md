@@ -10,6 +10,11 @@ It drives an unmodified OpenTTD 16.0; the finished maps need nothing but the gam
 
 ![Budapest: the Danube with its bridges, Margit-sziget, the Parliament and the castle](docs/budapest.webp)
 
+## Download
+
+The finished maps are on the [releases page](https://github.com/SirArep/openttd-realmap/releases/latest), one zip for each. A readme inside
+says how to install them.
+
 ## Examples
 
 ### Hungary
@@ -87,7 +92,7 @@ here to the OpenTTD project: it does not accept work made with an LLM.
 |---|---|
 | The program and everything not named below | [GPL-2.0](LICENSE), version 2 only, like OpenTTD |
 | The drawings: `newgrf/objects*.png` and `newgrf/realmap-objects*.grf` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `regions/*/plan.yaml`, `docs/hungary.webp`, `docs/slovenia.webp`, and the maps you make | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
+| `regions/*/plan.yaml`, `docs/hungary.webp`, `docs/slovenia.webp`, the maps you make, and the pre-release `map-data` (its other sources: see its `LICENSE.txt`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), because they contain OpenStreetMap data |
 
 Copyright (C) 2026 SirArep.
 

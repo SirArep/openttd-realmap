@@ -28,6 +28,7 @@ Run the tests before saying that a change works.
 - Keep `cache/`. It holds downloads from public servers that should not be asked twice.
 - Do not commit `build/`, `cache/`, `vendor/` or `.venv/`.
 - After a change to the drawings, rebuild and commit the graphics file (`docs/how-it-works.md`).
-- Do not upload or publish packages or maps. `package` only writes files.
+- Do not upload or publish packages or maps. `package` only writes files. Only `.github/workflows/release.yml` publishes, when the
+  maintainer pushes a version tag: do not push one unasked.
 - Do not send anything from here to the OpenTTD project: it does not accept work made with an LLM.
 - Contributions and licenses: `CONTRIBUTING.md`.

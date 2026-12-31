@@ -1,0 +1,163 @@
+name: Release
+
+# A pushed tag like v1.0 builds every region and puts one zip for each on the release page.
+# Started by hand (Actions > Release > Run workflow), it only builds: the zips are then on the page of the run.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  regions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      keys: ${{ steps.list.outputs.keys }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          keys=$(python3 -c 'import json, pathlib; print(json.dumps(sorted(p.parent.name for p in pathlib.Path("regions").glob("*/plan.yaml"))))')
+          echo "keys=$keys" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: regions
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        region: ${{ fromJSON(needs.regions.outputs.keys) }}
+    env:
+      REGION: ${{ matrix.region }}
+    defaults:
+      run:
+        shell: bash  # stops when any part of a pipe fails
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      # The same files as in tests.yml.
+      - uses: actions/cache@v4
+        with:
+          path: vendor/dl
+          key: openttd-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      # Map data from earlier runs, so that the public servers are not asked twice.
+      # Actions caches would not do: one tag cannot read those of another.
+      - name: Get the map data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p cache/layers cache/osm cache/wikidata out
+          if gh release download map-data --pattern "$REGION.tar.gz" --dir "$RUNNER_TEMP"; then
+            tar -xzf "$RUNNER_TEMP/$REGION.tar.gz"
+          else
+            echo "::notice::No kept map data for $REGION: the build downloads it from the public servers"
+          fi
+          find cache/{layers,osm,wikidata} -type f | sort > "$RUNNER_TEMP/before"
+      - name: Build the maps
+        run: |
+          .venv/bin/python -m realmap build "$REGION" 2>&1 | tee "$RUNNER_TEMP/report"
+      - name: Make the zip
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'test' }}
+        run: |
+          .venv/bin/python -m realmap package "$REGION"
+          mv "build/$REGION/"*" for OpenTTD.zip" "out/$REGION-${VERSION//\//-}.zip"
+      - name: Show the report
+        if: always()
+        run: |
+          { echo "## $REGION"; echo '```'; cat "$RUNNER_TEMP/report"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zip-${{ matrix.region }}
+          path: out/*.zip
+          if-no-files-found: error
+          overwrite: true
+      # Also after a failed build, so that a second try goes on from there. "land" is worked out from the rest.
+      - name: Pack new map data
+        id: data
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/before" ] || exit 0
+          find cache/{layers,osm,wikidata} -type f ! -name '*-land-*' | sort > "$RUNNER_TEMP/after"
+          if [ -n "$(comm -13 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after")" ]; then
+            .venv/bin/python -m realmap.package > cache/LICENSE.txt  # the licenses ask that it goes with the data
+            tar -czf "$REGION.tar.gz" cache/LICENSE.txt -T "$RUNNER_TEMP/after"
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.data.outputs.new == 'true'
+        with:
+          name: data-${{ matrix.region }}
+          path: ${{ matrix.region }}.tar.gz
+          overwrite: true
+
+  keep-data:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: data-*
+          path: data
+          merge-multiple: true
+      - name: Keep new map data for the next release
+        run: |
+          ls data/*.tar.gz 2>/dev/null || { echo "Nothing new"; exit 0; }
+          gh release view map-data > /dev/null 2>&1 || gh release create map-data --prerelease --latest=false \
+            --title "Map data for the builds" \
+            --notes "Not for players: the open map data that the maps are built from, kept so that the public servers are not asked twice. Contains information from OpenStreetMap, (c) [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), made available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/), and data from Copernicus, ESA WorldCover, Wikidata and Natural Earth. All credits and terms are in cache/LICENSE.txt in each file."
+          gh release upload map-data data/*.tar.gz --clobber
+
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: zip-*
+          path: zips
+          merge-multiple: true
+      - name: Put the zips on the release page
+        run: |
+          cat > notes.md <<'END'
+          One zip for each map, under **Assets** below. Each has the maps, the graphics files they need, and a readme that says how to install them.
+
+          You need [OpenTTD](https://www.openttd.org) 16.0 or newer. Unpack the zip into your OpenTTD folder, start the game and choose "Play Scenario".
+
+          The maps contain data from OpenStreetMap contributors and others; the license and all sources are in each zip. They are provided as they are, without warranty.
+          END
+          if gh release view "$TAG" > /dev/null 2>&1; then  # a second try, or a release written by hand
+            gh release upload "$TAG" zips/*.zip --clobber
+          else
+            gh release create "$TAG" zips/*.zip --verify-tag --title "Maps $TAG" --notes-file notes.md
+          fi

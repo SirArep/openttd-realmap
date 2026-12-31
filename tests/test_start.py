@@ -68,3 +68,10 @@ def test_numbers_of_landmarks_match_the_drawings():
 def test_readme_of_any_region_can_be_written():
     text = package.about(Region.load("slovenia"), True)
     assert "real towns" in text and max(map(len, text.splitlines())) <= 96
+
+
+def test_readme_does_not_count_the_towns_of_the_region_it_is_based_on():
+    r = Region.load("hungary-512")
+    text = package.about(r, True)
+    assert f"{len(plan.read(r)['towns'])} real towns" in text and "18 landmarks" not in text
+    assert "158 real towns" in package.about(Region.load("hungary"), True)
