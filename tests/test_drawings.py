@@ -48,6 +48,23 @@ def test_a_number_cannot_be_used_twice(folder):
         drawings.read("my-land", folder)
 
 
+def test_a_name_cannot_smuggle_code_into_the_drawings(folder):
+    for wrong in ('X"""\nprint(1)\n"""', "X\\", "X\nY", "a/b", "", None):
+        with pytest.raises(ValueError, match="name"):
+            drawings.start("my-land", wrong, folder)
+    assert not (folder / "newgrf").exists()
+    drawings.start("my-land", "Côte d'Azur", folder)
+    compile((folder / "newgrf/regions/my-land.py").read_text(encoding="utf-8"), "my-land.py", "exec")
+
+
+@pytest.mark.parametrize("key", ["../x", "../../build/x", "/tmp/x", "x/y", "X", "x\n", ""])
+def test_drawings_only_come_from_their_folder(folder, key):
+    draw = pytest.importorskip("draw")
+    for f in (lambda: drawings.read(key, folder), lambda: drawings.start(key, "X", folder), lambda: draw.regional(key)):
+        with pytest.raises(ValueError, match="key"):
+            f()
+
+
 def test_a_design_of_the_region_comes_first():
     assert landmarks.design("castle", OWN) == ((1234, 0), 2)
     assert landmarks.design("graz", OWN) == landmarks.design("graz") == (landmarks.NUMBER["graz"], 1)

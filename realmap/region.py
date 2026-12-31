@@ -11,6 +11,7 @@ and Y east.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -32,6 +33,20 @@ def _transformer(a, b) -> Transformer:
 _TURN = {"top": -45, "upper right": 0}
 
 
+def check_key(key) -> str:
+    """The short name of a region or of its drawings. It becomes part of paths, so it may not lead anywhere else."""
+    if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):
+        raise ValueError(f"a region's key may only have small letters, digits and hyphens, not {key!r}")
+    return key
+
+
+def check_name(name) -> str:
+    """The name to show. It goes into file names and into the text of new files, so nothing that ends either."""
+    if not isinstance(name, str) or not name.strip() or not name.isprintable() or set(name) & set('"\\/<>:|?*'):
+        raise ValueError(f'a region\'s name must be one line of text without " \\ / < > : | ? *, not {name!r}')
+    return name
+
+
 def _merged(path: Path) -> dict:
     """Settings of a region. With "based_on: <region>" they only change those of the other one."""
     c = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -42,7 +57,7 @@ def _merged(path: Path) -> dict:
         if not (isinstance(old, dict) and isinstance(new, dict)):
             return new
         return {**old, **{k: over(old.get(k), v) for k, v in new.items()}}
-    return over(_merged(path.parent.parent / c["based_on"] / "region.yaml"), c)
+    return over(_merged(path.parent.parent / check_key(c["based_on"]) / "region.yaml"), c)
 
 
 @dataclass
@@ -52,8 +67,9 @@ class Region:
 
     @classmethod
     def load(cls, key: str) -> "Region":
-        path = ROOT / "regions" / key / "region.yaml"
+        path = ROOT / "regions" / check_key(key) / "region.yaml"
         r = cls(key, _merged(path))
+        check_name(r.config.get("name"))
         for n in r.config["size"]:
             if n not in (64, 128, 256, 512, 1024, 2048, 4096):
                 raise ValueError(f"map side {n} is not a power of two from 64 to 4096")

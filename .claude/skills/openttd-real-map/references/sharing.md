@@ -17,6 +17,10 @@ Rules that prevent trouble:
 - Do not open `private.cfg` or `secrets.cfg` there.
 - Maps and graphics files belong together: install all of them, then tell the person to restart the game.
 
+## A region from somebody else
+
+`newgrf/regions/<key>.py` is a program: read it before running `realmap drawings <key>`. The YAML files are only settings.
+
 ## For friends
 
 `.venv/bin/python -m realmap package <region>` writes `build/<region>/<Name> for OpenTTD.zip` with maps, graphics files, readme and

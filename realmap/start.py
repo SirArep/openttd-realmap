@@ -1,9 +1,7 @@
 """Start a new region: its region.yaml with sensible numbers for its size, and an empty list of industrial places."""
 from __future__ import annotations
 
-import re
-
-from .region import ROOT, Region
+from .region import ROOT, Region, check_key, check_name
 
 SITES = """# Industrial places picked by hand, many of them historical. Accurate to the town, not to the pit.
 # These win over sites found in OpenStreetMap. Types: config/industries.yaml. One line each:
@@ -13,8 +11,8 @@ SITES = """# Industrial places picked by hand, many of them historical. Accurate
 
 
 def new(key: str, name: str, centre, size: int, km: float, population: int = 12000) -> Region:
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):
-        raise ValueError("the region's key may only have small letters, digits and hyphens")
+    check_key(key)
+    check_name(name)
     folder = ROOT / "regions" / key
     if folder.exists():
         raise ValueError(f"{folder} exists already")

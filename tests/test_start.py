@@ -28,6 +28,29 @@ def test_new_region_has_sensible_settings(folder, size, km):
         start.new("my-land", "My Land", (14.8, 46.0), size, km)
 
 
+@pytest.mark.parametrize("name", ["../../x", "/tmp/x", "Trentino/Südtirol", "C:x", 'X"""', "X\nsize: 1", " "])
+def test_names_that_do_not_fit_into_a_file_name_are_refused(folder, name):
+    with pytest.raises(ValueError, match="name"):
+        start.new("my-land", name, (14.8, 46.0), 256, 0.5)
+    assert not (folder / "regions").exists()
+
+
+@pytest.mark.parametrize("name", ["Baden-Württemberg", "St. Gallen", "Côte d'Azur", "Łódź (city)"])
+def test_real_names_are_fine(folder, name):
+    assert start.new("my-land", name, (14.8, 46.0), 256, 0.5).config["name"] == name
+
+
+def test_settings_cannot_lead_out_of_the_folder(folder):
+    file = start.new("my-land", "My Land", (14.8, 46.0), 256, 0.5).dir / "region.yaml"
+    good = file.read_text(encoding="utf-8")
+    for text, what in ((good + "\nbased_on: ../../x\n", "key"), (good.replace("name: My Land", "name: ../../x"), "name")):
+        file.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError, match=what):
+            Region.load("my-land")
+    with pytest.raises(ValueError, match="key"):
+        Region.load("../regions/my-land")
+
+
 def test_skipped_towns_are_left_out(folder):
     r = start.new("a", "A", (14.8, 46.0), 256, 0.5)
     r.config["towns"]["skip"] = ["Wrong"]

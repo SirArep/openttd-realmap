@@ -1,7 +1,8 @@
 affine>=3.0.1
 nml>=0.9.0
 numpy>=2.2.6
-pillow>=12.3.0
+pillow>=13.0.0; python_version >= "3.11"
+pillow>=12.3.0; python_version < "3.11"  # the last for 3.10; 13 fixes many security flaws
 pyproj>=3.7.1
 pyshp>=3.2.0
 pytest>=9.2.0

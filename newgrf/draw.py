@@ -5,6 +5,7 @@ Everything is drawn eight times too big, light from the left like the game's own
 shrunk with hard edges and dark lines like its pixel art (solid.py), and matched to its palette. Most towers are small 3D shapes (solid.py).
 """
 import importlib.util
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
@@ -357,6 +358,8 @@ def items():
 
 def regional(key):
     """The list of a region's own drawings, and the module that draws them."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):  # what is loaded here is run
+        raise ValueError(f"{key!r} is not the key of a region")
     folder = HERE / "regions"
     spec = importlib.util.spec_from_file_location(f"regions_{key.replace('-', '_')}", folder / f"{key}.py")
     module = importlib.util.module_from_spec(spec)

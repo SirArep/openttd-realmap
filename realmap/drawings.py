@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from .region import ROOT
+from .region import ROOT, check_key, check_name
 
 SHARED = "realmap-objects.grf"
 SHARED_ID = int.from_bytes(b"RMT\x01", "little")  # as the game writes it into saves
@@ -101,7 +101,7 @@ def lists(root: Path | None = None) -> Path:
 
 def read(key: str, root: Path | None = None) -> dict:
     """The list of a region's drawings, checked."""
-    c = yaml.safe_load((lists(root) / f"{key}.yaml").read_text(encoding="utf-8"))
+    c = yaml.safe_load((lists(root) / f"{check_key(key)}.yaml").read_text(encoding="utf-8"))
     c["items"] = c.get("items") or {}
     id_bytes(c["grfid"])
     numbers = [i["number"] for i in c["items"].values()]
@@ -132,6 +132,8 @@ def files(mine: Own | None) -> list[str]:
 
 def start(key: str, name: str, root: Path | None = None) -> list[Path]:
     """An empty list and an empty file of drawings, and the switch in region.yaml."""
+    check_key(key)
+    check_name(name)  # it goes into a program
     root = root or ROOT
     folder = lists(root)
     made = {folder / f"{key}.yaml": LIST, folder / f"{key}.py": CODE}
