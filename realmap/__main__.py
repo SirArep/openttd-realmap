@@ -12,9 +12,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import binary_dilation
 
 from . import (banks, dams, drawings, engine, industries, landmarks, landscape, package, plan, preview, railland, riverfront, rivers, roads, savegame,
-               screenshot, start, terrain, towers)
+               screenshot, sea, start, terrain, towers)
 from .nearby import Nearby
 from .region import ROOT, Region
 from .sources.download import CACHE
@@ -51,17 +52,27 @@ def layers(region: Region, towns: list[dict]):
     for line in rivers.doubts(region, metres, cover["water"], found):
         print(f"rivers: {line}")
     room = [(t["tile"], t["population"]) for t in towns]
+    spec, gaps, spans = c.get("sea"), [], []
+    if spec is not None:
+        gaps, spans = ([tuple(map(int, region.to_tile(*at))) for at in (spec.get(k) or {}).values()] for k in ("gaps", "bridges"))
+    elif (lost := sea.drowned(metres, cover)) > 0.005:
+        print(f"sea: {lost:.0%} of the map is land below sea level and will be under water. Write sea: {{}} into region.yaml to keep it dry")
 
     def carve(_):
-        heights = terrain.make_room(terrain.levels(metres, **c["terrain"]), room)
-        heights, water, courses = rivers.build(region, heights, metres, cover, found, waterways.lakes(region, cover["water"] + cover["marsh"]))
+        coast = near = None
+        if spec is not None:
+            named = waterways.lines(region, {n: along for k in ("dikes", "channels") for n, (_, along) in sea.strips(spec, k).items()})
+            coast, dikes = sea.shape(spec, metres, cover, named, gaps)
+            near = binary_dilation(coast | dikes, np.ones((3, 3)))
+        heights = terrain.make_room(terrain.levels(metres, **c["terrain"], sea=coast), room)
+        heights, water, courses = rivers.build(region, heights, metres, cover, found, waterways.lakes(region, cover["water"] + cover["marsh"]), near)
         number = {r["name"]: i for i, r in enumerate(found)}
         steps = {n: {**d, "tile": region.to_tile(*d["at"])} for n, d in (c.get("dams") or {}).items()}
         heights, locks = dams.build(steps, heights, water, courses, metres, number, c["seed"])
         return {"heights": heights, "water": water, "courses": courses, "locks": locks}
 
-    code = [Path(m.__file__).read_text(encoding="utf-8") for m in (terrain, rivers, waterways, dams)]
-    land = cached(region, "land", carve, [c["terrain"], c["rivers"], c.get("dams"), room, code])
+    code = [Path(m.__file__).read_text(encoding="utf-8") for m in (terrain, rivers, waterways, dams, sea)]
+    land = cached(region, "land", carve, [c["terrain"], c["rivers"], c.get("dams"), room, code, spec])
     real = {r["name"]: banks.real_course(r) for r in found}
     rows, heights, water, fronts = land["courses"], land["heights"], land["water"], {}
     for name, spec in (c.get("riverfronts") or {}).items():
@@ -77,7 +88,7 @@ def layers(region: Region, towns: list[dict]):
     for t in towns:
         if t["name"] in fronts:
             banks.use_front(t, fronts[t["name"]], c["riverfronts"][t["name"]]["river"], crossings)
-    return metres, cover, heights, water, towns, banks.road_sites(crossings, drawn), Nearby(towns, cover["built"], real, drawn, wide, water), land["locks"]
+    return metres, cover, heights, water, towns, banks.road_sites(crossings, drawn) + [(*at, banks.DESIGNS["beam"]) for at in gaps + spans], Nearby(towns, cover["built"], real, drawn, wide, water), land["locks"]
 
 
 def located(region: Region, rows: list[dict]) -> list[dict]:
@@ -232,6 +243,7 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
                      climate=c["climate"], start_year=c["start_year"], seed=c["seed"], land=land,
                      settings={"economy.town_min_distance": 10, **c.get("settings", {})})
     b.locks = locks
+    b.mouths = "sea" in c
     b.own = mine
     b.landmarks, homeless = famous(region, heights, water, here, planned, land, nearby, masts)
     seen = b.landmarks + [{"at": t["put"], "long": 1} for t in masts if t.get("high") and t.get("put")]

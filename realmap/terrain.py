@@ -139,11 +139,14 @@ def surface(metres, heights, cover, trees_from=0.45, most_trees=4, rough_from=50
     return trees.astype(np.uint8), ground.astype(np.uint8), snow.astype(np.uint8)
 
 
-def levels(metres: np.ndarray, metres_per_level=40, smooth=0.8, max_level=60) -> np.ndarray:
-    """0 is sea, 1 the lowest land. Broad plains come out flat, mountains keep their shape."""
-    sea = metres <= 0
+def levels(metres: np.ndarray, metres_per_level=40, smooth=0.8, max_level=60, lowest=None, sea=None) -> np.ndarray:
+    """0 is sea, 1 the lowest land. Broad plains come out flat, mountains keep their shape.
+
+    lowest: metres of level 1, and all land below it is level 1 too. sea: where it is (sea.py), if not everywhere at 0 m or less.
+    """
+    sea = metres <= 0 if sea is None else sea
     land = metres[~sea]
-    base = np.percentile(land, 1) if land.size else 0
+    base = lowest if lowest is not None else np.percentile(land, 1) if land.size else 0
     z = gaussian_filter(np.where(sea, 0, metres), smooth)
     h = np.clip(1 + (z - base) / metres_per_level, 1, max_level).round().astype(int)
     h = fit_slopes(h)

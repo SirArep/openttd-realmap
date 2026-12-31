@@ -259,8 +259,10 @@ def allowed(h: np.ndarray) -> np.ndarray:
     return out
 
 
-def build(region, heights, metres, cover, found, named_lakes):
+def build(region, heights, metres, cover, found, named_lakes, sea=None):
     """All rivers (in the order given) and lakes.
+
+    sea: tiles of the sea and its dikes, if they are known (sea.py). No lake may take them in.
 
     Returns (heights, water tiles, courses as drawn: rows of x, y, river number, whether wide).
     """
@@ -279,8 +281,10 @@ def build(region, heights, metres, cover, found, named_lakes):
         courses += [(2 * i + middle, 2 * j + middle, number, width > 1) for part in net.paths[before:] for i, j in part]
         for arm in r["arms"]:
             net.add(arm, 1, 15)
-    lake = lakes(cover["water"], named_lakes, cover["marsh"], smallest=round(3 / region.km ** 2) if region.km < 1 else 5)
-    for x, y in net.stranded(lake):
+    sea = np.zeros(heights.shape, bool) if sea is None else sea
+    inland = [np.where(sea, 0, a) for a in (cover["water"], named_lakes, cover["marsh"])]
+    lake = lakes(*inland, smallest=round(3 / region.km ** 2) if region.km < 1 else 5) & ~sea
+    for x, y in net.stranded(lake | sea):
         lon, lat = region.to_lonlat(x, y)
         print(f"river system near {lat:.2f} N {lon:.2f} E does not reach the map edge")
     heights, water = net.carve(heights, metres, lake)

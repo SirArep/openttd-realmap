@@ -1,0 +1,163 @@
+# What goes on the map. Edit freely, then run: python -m realmap build netherlands
+towns:
+- {name: Amsterdam, lon: 4.88969, lat: 52.37403, population: 8190, city: true, people: 741636, country: NL, source: 'geonames:2759794'}
+- {name: Utrecht, lon: 5.12222, lat: 52.09083, population: 5450, city: true, people: 376435, country: NL, source: 'geonames:2745912'}
+- {name: Almere, lon: 5.21413, lat: 52.37025, population: 3460, city: true, people: 176432, country: NL, source: 'geonames:2759879'}
+- {name: Haarlem, lon: 4.63683, lat: 52.38084, population: 3290, city: true, people: 162543, country: NL, source: 'geonames:2755003'}
+- {name: Amersfoort, lon: 5.3875, lat: 52.155, population: 3010, city: true, people: 139914, country: NL, source: 'geonames:2759821'}
+- {name: Hoofddorp, lon: 4.68889, lat: 52.3025, population: 2920, city: true, people: 132734, country: NL, source: 'geonames:2753801'}
+- {name: Leiden, lon: 4.49306, lat: 52.15833, population: 2740, city: true, people: 119713, country: NL, source: 'geonames:2751773'}
+- {name: Alkmaar, lon: 4.74861, lat: 52.63167, population: 2380, city: false, people: 94853, country: NL, source: 'geonames:2759899'}
+- {name: Hilversum, lon: 5.17639, lat: 52.22333, population: 2210, city: false, people: 83640, country: NL, source: 'geonames:2754064'}
+- {name: Purmerend, lon: 4.95972, lat: 52.505, population: 2150, city: false, people: 80117, country: NL, source: 'geonames:2748413'}
+- {name: Lelystad, lon: 5.475, lat: 52.50833, population: 2150, city: false, people: 79811, country: NL, source: 'geonames:2751738'}
+- {name: Amstelveen, lon: 4.86389, lat: 52.30083, population: 2150, city: false, people: 79639, country: NL, source: 'geonames:2759798'}
+- {name: Gouda, lon: 4.70833, lat: 52.01667, population: 2020, city: false, people: 71952, country: NL, source: 'geonames:2755420'}
+- {name: Zaandam, lon: 4.82643, lat: 52.43854, population: 2020, city: false, people: 71708, country: NL, source: 'geonames:2744118'}
+- {name: Alphen aan den Rijn, lon: 4.65546, lat: 52.12917, population: 1990, city: false, people: 70251, country: NL, source: 'geonames:2759875'}
+- {name: Hoorn, lon: 5.05972, lat: 52.6425, population: 1970, city: false, people: 68852, country: NL, source: 'geonames:2753638'}
+- {name: Ede, lon: 5.65833, lat: 52.03333, population: 1950, city: false, people: 67670, country: NL, source: 'geonames:2756429'}
+- {name: Nieuwegein, lon: 5.08056, lat: 52.02917, population: 1840, city: false, people: 61489, country: NL, source: 'geonames:2750325'}
+- {name: Veenendaal, lon: 5.55891, lat: 52.02863, population: 1830, city: false, people: 61271, country: NL, source: 'geonames:2745774'}
+- {name: Zeist, lon: 5.23333, lat: 52.09, population: 1830, city: false, people: 60949, country: NL, source: 'geonames:2743977'}
+- {name: Woerden, lon: 4.88333, lat: 52.085, population: 1590, city: false, people: 48431, country: NL, source: 'geonames:2744248'}
+- {name: Heerhugowaard, lon: 4.84862, lat: 52.67144, population: 1580, city: false, people: 47580, country: NL, source: 'geonames:2754659'}
+- {name: Soest, lon: 5.29167, lat: 52.17333, population: 1520, city: false, people: 45021, country: NL, source: 'geonames:2747034'}
+- {name: Huizen, lon: 5.24167, lat: 52.29917, population: 1450, city: false, people: 41273, country: NL, source: 'geonames:2753468'}
+- {name: Harderwijk, lon: 5.62083, lat: 52.34167, population: 1430, city: false, people: 40516, country: NL, source: 'geonames:2754848'}
+- {name: Nijkerk, lon: 5.48611, lat: 52.22, population: 1380, city: false, people: 38335, country: NL, source: 'geonames:2750065'}
+- {name: Beverwijk, lon: 4.65694, lat: 52.48333, population: 1370, city: false, people: 37585, country: NL, source: 'geonames:2758998'}
+- {name: Barneveld, lon: 5.58472, lat: 52.14, population: 1310, city: false, people: 35095, country: NL, source: 'geonames:2759407'}
+- {name: Gorinchem, lon: 4.97243, lat: 51.83652, population: 1300, city: false, people: 34736, country: NL, source: 'geonames:2755434'}
+- {name: Epe, lon: 5.98333, lat: 52.3475, population: 1270, city: false, people: 33385, country: NL, source: 'geonames:2756059'}
+- {name: Bussum, lon: 5.16111, lat: 52.27333, population: 1230, city: false, people: 31334, country: NL, source: 'geonames:2758064'}
+- {name: Bergen, lon: 4.70417, lat: 52.66917, population: 1190, city: false, people: 29715, country: NL, source: 'geonames:2759154'}
+- {name: Dronten, lon: 5.71806, lat: 52.525, population: 1150, city: false, people: 28073, country: NL, source: 'geonames:2756559'}
+- {name: Culemborg, lon: 5.22778, lat: 51.955, population: 1120, city: false, people: 26826, country: NL, source: 'geonames:2757872'}
+- {name: Zaltbommel, lon: 5.24444, lat: 51.81, population: 1110, city: false, people: 26383, country: NL, source: 'geonames:2744102'}
+- {name: Geldermalsen, lon: 5.28889, lat: 51.88083, population: 1090, city: false, people: 25734, country: NL, source: 'geonames:2755633'}
+- {name: Waddinxveen, lon: 4.65139, lat: 52.045, population: 1080, city: false, people: 25338, country: NL, source: 'geonames:2745096'}
+- {name: Baarn, lon: 5.2875, lat: 52.21167, population: 1060, city: false, people: 24584, country: NL, source: 'geonames:2759544'}
+- {name: Noordwijk, lon: 4.44474, lat: 52.234, population: 1050, city: false, people: 24363, country: NL, source: 'geonames:2749812'}
+- {name: Castricum, lon: 4.66944, lat: 52.54833, population: 1040, city: false, people: 23790, country: NL, source: 'geonames:2757991'}
+- {name: Bilthoven, lon: 5.20139, lat: 52.13, population: 1030, city: false, people: 23248, country: NL, source: 'geonames:2758927'}
+- {name: Putten, lon: 5.60694, lat: 52.25917, population: 1020, city: false, people: 23168, country: NL, source: 'geonames:2748392'}
+- {name: Lisse, lon: 4.55694, lat: 52.26, population: 1000, city: false, people: 22321, country: NL, source: 'geonames:2751547'}
+- {name: De Meern, lon: 5.03611, lat: 52.08167, population: 1000, city: false, people: 22116, country: NL, source: 'geonames:2757295'}
+- {name: Volendam, lon: 5.07083, lat: 52.495, population: 600, city: false, people: 22000, country: NL, source: 'geonames:2745340'}
+- {name: Elburg, lon: 5.84306, lat: 52.4475, population: 500, city: false, people: 21844, country: NL, source: 'geonames:2756232'}
+- {name: Enkhuizen, lon: 5.29167, lat: 52.70333, population: 650, city: false, people: 18738, country: NL, source: 'geonames:2756077'}
+- {name: Oudewater, lon: 4.86806, lat: 52.025, population: 400, city: false, people: 9836, country: NL, source: 'geonames:2748979'}
+- {name: Egmond aan Zee, lon: 4.62705, lat: 52.6204, population: 250, city: false, people: 2505, country: NL, source: 'geonames:2756301'}
+- {name: Muiden, lon: 5.06944, lat: 52.33, population: 300, city: false, people: 7325, country: NL, source: 'geonames:2750569'}
+- {name: Zandvoort, lon: 4.53306, lat: 52.37125, population: 550, city: false, people: 16325, country: NL, source: 'geonames:2744042'}
+- {name: Spakenburg, lon: 5.37857, lat: 52.25397, population: 400, city: false, people: 4375, country: NL, source: 'geonames:2746981'}
+- {name: Schoonhoven, lon: 4.84861, lat: 51.9475, population: 500, city: false, people: 12352, country: NL, source: 'geonames:2747506'}
+- {name: Wijk bij Duurstede, lon: 5.34167, lat: 51.97417, population: 550, city: false, people: 17465, country: NL, source: 'geonames:2744483'}
+- {name: Monnickendam, lon: 5.0375, lat: 52.45833, population: 350, city: false, people: 2015, country: NL, source: 'geonames:2750641'}
+- {name: Medemblik, lon: 5.10556, lat: 52.77167, population: 450, city: false, people: 8655, country: NL, source: 'geonames:2751073'}
+- {name: Tiel, lon: 5.42917, lat: 51.88667, population: 1000, city: false, people: 40702, country: NL, source: 'geonames:2746331'}
+- {name: Katwijk, lon: 4.39861, lat: 52.20333, population: 700, city: false, people: 20010, country: NL, source: 'geonames:2753010'}
+- {name: Rhenen, lon: 5.56806, lat: 51.95917, population: 550, city: false, people: 18061, country: NL, source: 'geonames:2748185'}
+industries:
+- {type: coal_mine, name: Westhaven Amsterdam, lon: 4.80371, lat: 52.41106, why: hand-picked place}
+- {type: coal_mine, name: Hoogovenhaven, lon: 4.58664, lat: 52.48652, why: hand-picked place}
+- {type: coal_mine, name: Merwedehaven, lon: 5.00687, lat: 51.84586, why: hand-picked place}
+- {type: coal_mine, name: Waalhaven Tiel, lon: 5.39697, lat: 51.87867, why: hand-picked place}
+- {type: coal_mine, name: Zaandam, lon: 4.77068, lat: 52.383, why: same field as Westhaven Amsterdam}
+- {type: iron_ore_mine, name: Buitenhaven IJmuiden, lon: 4.60949, lat: 52.49043, why: hand-picked place}
+- {type: iron_ore_mine, name: Uddel, lon: 5.76987, lat: 52.24964, why: hand-picked place}
+- {type: iron_ore_mine, name: Orderbos, lon: 5.92032, lat: 52.20933, why: hand-picked place}
+- {type: oil_wells, name: Papekop, lon: 4.84945, lat: 52.07945, why: hand-picked place}
+- {type: oil_wells, name: Zoetermeer, lon: 4.52984, lat: 52.06936, why: hand-picked place}
+- {type: oil_wells, name: Wassenaar, lon: 4.42368, lat: 52.13106, why: hand-picked place}
+- {type: oil_wells, name: Oudewater, lon: 4.79606, lat: 52.04627, why: same field as Papekop}
+- {type: oil_wells, name: Leiden, lon: 4.48194, lat: 52.10089, why: same field as Wassenaar}
+- {type: power_station, name: Hemweg, lon: 4.82687, lat: 52.36664, why: hand-picked place}
+- {type: power_station, name: Velsen, lon: 4.68878, lat: 52.47296, why: hand-picked place}
+- {type: power_station, name: Lage Weide, lon: 5.05158, lat: 52.1001, why: hand-picked place}
+- {type: power_station, name: Flevocentrale, lon: 5.53676, lat: 52.57349, why: hand-picked place}
+- {type: power_station, name: Haarlem, lon: 4.66869, lat: 52.40426, why: hand-picked place}
+- {type: power_station, name: Leiden, lon: 4.47663, lat: 52.1822, why: hand-picked place}
+- {type: steel_mill, name: Hoogovens, lon: 4.66343, lat: 52.50845, why: hand-picked place}
+- {type: steel_mill, name: Demka Zuilen, lon: 5.12174, lat: 52.123, why: hand-picked place}
+- {type: steel_mill, name: Linden Staalbouw, lon: 4.99877, lat: 52.51057, why: 'osm:node/2875613510'}
+- {type: oil_refinery, name: Mobil Amsterdam, lon: 4.76001, lat: 52.41728, why: hand-picked place}
+- {type: forest, name: Kroondomein Het Loo, lon: 5.90069, lat: 52.27047, why: hand-picked place}
+- {type: forest, name: Speulderbos, lon: 5.67888, lat: 52.26026, why: hand-picked place}
+- {type: forest, name: Edese Bos, lon: 5.69924, lat: 52.07079, why: hand-picked place}
+- {type: forest, name: Leersumse Veld, lon: 5.44939, lat: 52.02979, why: hand-picked place}
+- {type: forest, name: Austerlitz, lon: 5.31974, lat: 52.06947, why: hand-picked place}
+- {type: forest, name: Lage Vuursche, lon: 5.2189, lat: 52.18016, why: hand-picked place}
+- {type: forest, name: Horsterwold, lon: 5.48043, lat: 52.30931, why: hand-picked place}
+- {type: forest, name: Haarlem, lon: 4.61337, lat: 52.33667, why: wooded land}
+- {type: forest, name: Elburg, lon: 5.84691, lat: 52.40426, why: wooded land}
+- {type: forest, name: Harderwijk, lon: 5.75058, lat: 52.35142, why: wooded land}
+- {type: forest, name: Epe, lon: 5.88875, lat: 52.17776, why: wooded land}
+- {type: forest, name: Epe, lon: 5.84777, lat: 52.32926, why: wooded land}
+- {type: forest, name: Putten, lon: 5.73625, lat: 52.21423, why: wooded land}
+- {type: farm, name: Beemster, lon: 4.92152, lat: 52.54985, why: hand-picked place}
+- {type: farm, name: Schermer, lon: 4.82944, lat: 52.60049, why: hand-picked place}
+- {type: farm, name: Haarlemmermeer, lon: 4.70108, lat: 52.27855, why: hand-picked place}
+- {type: farm, name: Bollenstreek, lon: 4.5399, lat: 52.24481, why: hand-picked place}
+- {type: farm, name: Betuwe, lon: 5.34995, lat: 51.92071, why: hand-picked place}
+- {type: farm, name: Tielerwaard, lon: 5.25111, lat: 51.85984, why: hand-picked place}
+- {type: farm, name: Alblasserwaard, lon: 4.8815, lat: 51.87998, why: hand-picked place}
+- {type: farm, name: Krimpenerwaard, lon: 4.78017, lat: 51.96996, why: hand-picked place}
+- {type: farm, name: Ronde Venen, lon: 4.87966, lat: 52.21043, why: hand-picked place}
+- {type: farm, name: Gelderse Vallei, lon: 5.50157, lat: 52.10971, why: hand-picked place}
+- {type: farm, name: Eemland, lon: 5.33074, lat: 52.22324, why: hand-picked place}
+- {type: farm, name: Waterland, lon: 5.01147, lat: 52.43687, why: hand-picked place}
+- {type: farm, name: Zeevang, lon: 5.01534, lat: 52.54617, why: hand-picked place}
+- {type: farm, name: Wieringermeer, lon: 5.0209, lat: 52.82958, why: hand-picked place}
+- {type: farm, name: Drieban, lon: 5.20109, lat: 52.67964, why: hand-picked place}
+- {type: farm, name: Oostelijk Flevoland, lon: 5.65027, lat: 52.4701, why: hand-picked place}
+- {type: farm, name: Swifterbant, lon: 5.64103, lat: 52.57054, why: hand-picked place}
+- {type: farm, name: Zuidelijk Flevoland, lon: 5.39986, lat: 52.35909, why: hand-picked place}
+- {type: farm, name: Harderwijk, lon: 5.49337, lat: 52.37028, why: farmland}
+- {type: farm, name: Medemblik, lon: 4.95818, lat: 52.77104, why: farmland}
+- {type: farm, name: Hoorn, lon: 5.09654, lat: 52.6822, why: farmland}
+- {type: farm, name: Hoofddorp, lon: 4.7203, lat: 52.21634, why: farmland}
+- {type: farm, name: Dronten, lon: 5.77204, lat: 52.54322, why: farmland}
+- {type: farm, name: Leiden, lon: 4.5357, lat: 52.09354, why: farmland}
+- {type: farm, name: Lelystad, lon: 5.52955, lat: 52.46803, why: farmland}
+- {type: farm, name: Haarlem, lon: 4.73543, lat: 52.37654, why: farmland}
+- {type: farm, name: Dronten, lon: 5.7461, lat: 52.47727, why: farmland}
+- {type: farm, name: Spakenburg, lon: 5.40778, lat: 52.29807, why: farmland}
+- {type: farm, name: Medemblik, lon: 5.09436, lat: 52.79785, why: farmland}
+- {type: farm, name: Lelystad, lon: 5.56761, lat: 52.5289, why: farmland}
+- {type: farm, name: Medemblik, lon: 5.03545, lat: 52.88932, why: farmland}
+- {type: farm, name: Bergen, lon: 4.76161, lat: 52.72485, why: farmland}
+- {type: farm, name: Lelystad, lon: 5.41062, lat: 52.4188, why: farmland}
+- {type: farm, name: Heerhugowaard, lon: 4.84971, lat: 52.69459, why: farmland}
+- {type: sawmill, name: Zaandam, lon: 4.76181, lat: 52.45161, why: hand-picked place}
+- {type: sawmill, name: Houthavens Amsterdam, lon: 4.84739, lat: 52.40482, why: hand-picked place}
+- {type: sawmill, name: Alkmaar, lon: 4.73548, lat: 52.60403, why: hand-picked place}
+- {type: sawmill, name: Apeldoorn, lon: 5.95965, lat: 52.21033, why: hand-picked place}
+- {type: sawmill, name: Utrecht, lon: 5.13619, lat: 52.05818, why: hand-picked place}
+- {type: sawmill, name: Harderwijk, lon: 5.64068, lat: 52.36084, why: hand-picked place}
+- {type: factory, name: Verkade Zaandam, lon: 4.85522, lat: 52.48363, why: hand-picked place}
+- {type: factory, name: Van Houten Weesp, lon: 4.99108, lat: 52.30721, why: hand-picked place}
+- {type: factory, name: Droste Haarlem, lon: 4.64992, lat: 52.41054, why: hand-picked place}
+- {type: factory, name: Kaasmarkt Alkmaar, lon: 4.71034, lat: 52.61411, why: hand-picked place}
+- {type: factory, name: Kaarsenfabriek Gouda, lon: 4.67065, lat: 52.01407, why: hand-picked place}
+- {type: factory, name: Leidse Wolspinnerij, lon: 4.52274, lat: 52.13669, why: hand-picked place}
+- {type: factory, name: Scheepjeswol Veenendaal, lon: 5.58966, lat: 52.04458, why: hand-picked place}
+- {type: factory, name: Werkspoor Utrecht, lon: 5.06606, lat: 52.07087, why: hand-picked place}
+- {type: factory, name: Philips Hilversum, lon: 5.18792, lat: 52.20179, why: hand-picked place}
+- {type: factory, name: Sigarenfabriek Culemborg, lon: 5.22253, lat: 51.93613, why: hand-picked place}
+- {type: factory, name: Glasfabriek Leerdam, lon: 5.09097, lat: 51.8904, why: hand-picked place}
+- {type: factory, name: Lelystad, lon: 5.4714, lat: 52.48346, why: hand-picked place}
+- {type: factory, name: Enkhuizen, lon: 5.25554, lat: 52.70756, why: hand-picked place}
+- {type: steel_mill, name: Elburg, lon: 5.87064, lat: 52.45622, why: customer for Uddel}
+- {type: power_station, name: Schoonhoven, lon: 4.83985, lat: 51.96885, why: customer for Merwedehaven}
+- {type: power_station, name: Culemborg, lon: 5.2637, lat: 51.95134, why: customer for Waalhaven Tiel}
+- {type: oil_refinery, name: Waddinxveen, lon: 4.61871, lat: 52.05326, why: customer for Papekop}
+- {type: sawmill, name: Almere, lon: 5.23584, lat: 52.34791, why: large town}
+- {type: sawmill, name: Haarlem, lon: 4.68134, lat: 52.38651, why: large town}
+- {type: factory, name: Amsterdam, lon: 4.83943, lat: 52.35142, why: large town}
+- {type: bank, name: Amsterdam, lon: 4.88703, lat: 52.37567, why: large town}
+- {type: bank, name: Utrecht, lon: 5.12175, lat: 52.08996, why: large town}
+- {type: bank, name: Almere, lon: 5.21514, lat: 52.37335, why: large town}
+- {type: bank, name: Haarlem, lon: 4.63567, lat: 52.38379, why: large town}
+- {type: bank, name: Amersfoort, lon: 5.38623, lat: 52.15577, why: large town}
