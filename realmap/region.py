@@ -47,6 +47,40 @@ def check_name(name) -> str:
     return name
 
 
+_PLACE = {"at", "design", "high", "tile"}
+# Every setting there is; None: anything goes, as names of places or settings of the game. "*" is any name.
+SETTINGS = {
+    **dict.fromkeys(("name", "based_on", "centre", "size", "km_per_tile", "north", "climate", "start_year", "seed", "drawings",
+                     "settings", "bridges", "riverfronts", "terrain_by_hand")),
+    "terrain": dict.fromkeys(("metres_per_level", "lowest", "smooth", "max_level")),
+    "sea": dict.fromkeys(("dikes", "gaps", "channels", "bridges")),
+    "rivers": dict.fromkeys(("min_km", "wide_from", "two_wide", "also", "arms", "skip")),
+    "dams": {"*": dict.fromkeys(("river", "at"))},
+    "surface": dict.fromkeys(("trees_from", "most_trees", "rough_from", "outcrops_from", "rocks_from", "rocks_full", "snow_from", "snow_full")),
+    "towns": dict.fromkeys(("count", "spacing", "biggest", "exponent", "city_from", "always", "skip", "names")),
+    "industries": {**dict.fromkeys(("density", "longest_haul", "mix")), "areas": {"*": dict.fromkeys(("box", "below", "least", "most", "extra"))}},
+    "landscape": dict.fromkeys(("vineyards", "vineyard_from", "vineyard_tiles", "reeds_from", "puszta", "pastures", "own")),
+    "landmarks": {"*": dict.fromkeys(_PLACE)},
+    "towers": {"least": None, "apart": None, "known": {"*": dict.fromkeys(_PLACE)}},
+    "roads": dict.fromkeys(("detour", "detour_real")),
+    **dict.fromkeys(("stations", "crossings"), {"*": dict.fromkeys(("town", "along", "tracks", "from", "to", "streets", "beside", "tunnel", "up"))}),
+}
+
+
+def unknown(config, known=SETTINGS, path="") -> list[str]:
+    """Settings that nothing would read, such as one with a slip of the pen or with too little space before it."""
+    out = []
+    if known is None or not isinstance(config, dict):
+        return out
+    for k, v in config.items():
+        if k not in known and "*" not in known:
+            homes = [g for g, s in SETTINGS.items() if g != path[:-2] and s and "*" not in s and k in s]
+            out.append(f"{path}{k}" + (f" (it belongs under {' or '.join(f'{g}:' for g in homes)})" if homes else ""))
+        else:
+            out += unknown(v, known.get(k, known.get("*")), f"{path}{k}: ")
+    return out
+
+
 def _merged(path: Path) -> dict:
     """Settings of a region. With "based_on: <region>" they only change those of the other one."""
     c = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -70,6 +104,8 @@ class Region:
         path = ROOT / "regions" / check_key(key) / "region.yaml"
         r = cls(key, _merged(path))
         check_name(r.config.get("name"))
+        if wrong := unknown(r.config):
+            raise ValueError(f"{path} has settings that mean nothing: {'; '.join(wrong)}. Look at the spelling and at the space before them")
         for n in r.config["size"]:
             if n not in (64, 128, 256, 512, 1024, 2048, 4096):
                 raise ValueError(f"map side {n} is not a power of two from 64 to 4096")

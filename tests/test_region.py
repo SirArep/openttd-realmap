@@ -1,7 +1,7 @@
 import numpy as np
 
-from realmap import terrain
-from realmap.region import Region
+from realmap import region, terrain
+from realmap.region import ROOT, Region
 
 
 def on_screen(tile):
@@ -99,3 +99,12 @@ def test_a_region_can_build_on_another():
     assert small.km == 1 and small.config["size"] == [512, 512]
     assert small.config["bridges"] == big.config["bridges"] and small.config["terrain"]["smooth"] == big.config["terrain"]["smooth"]
     assert small.file("sites.yaml") == big.file("sites.yaml")
+
+
+def test_settings_that_nothing_reads_are_named():
+    for path in (ROOT / "regions").glob("*/region.yaml"):
+        assert region.unknown(Region.load(path.parent.name).config) == []
+    fine = {"towers": {"least": 60, "known": {"Tower": {"at": [5, 52], "design": "mast"}}}, "landmarks": None, "settings": {"economy.x": 1}, "bridges": {"Any": "arch"}}
+    assert region.unknown(fine) == []
+    slips = region.unknown({"known": {"Tower": {}}, "towns": {"cuont": 3}, "landmarks": {"Castle": {"at": [5, 52], "desing": "x"}}})
+    assert slips == ["known (it belongs under towers:)", "towns: cuont", "landmarks: Castle: desing"]

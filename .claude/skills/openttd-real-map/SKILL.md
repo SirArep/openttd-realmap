@@ -95,7 +95,7 @@ and edit `plan.yaml` by hand only at the end. Mark industries placed by hand wit
 A large map takes one to two minutes. Up to four maps come out: with main roads or not, and, if `stations:` are set,
 with ground reserved for railways or not. Every line that is not a success needs a decision. `references/troubleshooting.md`
 says what each one means; the ones to insist on are all towns placed, all industries placed, and **all towns on the main
-network**.
+network**. The lines that start with `ships:` say which ports ships can reach from each other: compare them with the real waterways.
 
 Towns grow at random, so every build is a different map. Keep a copy of a map somebody liked (`build/saved/`) before
 building again. `realmap finish slovenia` lays only roads and landscape anew and leaves the towns alone; prefer it when
