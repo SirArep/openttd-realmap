@@ -11,6 +11,7 @@ terrain:
   metres_per_level: {metres}  # smaller = steeper, more dramatic hills
   smooth: 0.6           # tiles; higher = flatter building land
   max_level: 90
+# sea: {{}}               # keeps land below sea level dry; draft says if it is needed. Dikes, channels: region-yaml.md, Sea
 rivers:
   min_km: {river_km}            # shorter rivers are left out
   wide_from: 0.8        # share of open water along a river that makes it three tiles wide

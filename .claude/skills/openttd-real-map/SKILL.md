@@ -36,6 +36,7 @@ You need the area and little else. Propose the rest and say what you chose:
 |---|---|---|
 | Size | 1024x1024 at 0.5 km per tile (about 720 km corner to corner) | Room for 150 towns with railways between them. At 1 km per tile, towns crowd each other and favourite small places are missing |
 | Smaller area | 512x512 at 0.5 km | A small country; builds in a fifth of the time. Good for a first try |
+| A few cities | 512x512 at 0.2 km (about 145 km corner to corner) | Room for villages, small rivers and the shape of a coast. See "Small areas" under "Tuning" |
 | North | at the top | The map is then a square standing on its corner, which reads like a printed map |
 | Climate, start | temperate, 1950 | Only temperate industries are set up in `config/industries.yaml` |
 
@@ -68,9 +69,13 @@ This is where a generated map becomes a good one. Read `plan.yaml` and use what 
   in English or without accents.
 - **Industries.** Write `sites.yaml`: 20 to 60 real places from general knowledge, historical ones included. Mines and
   steelworks that closed long ago make a 1950 map come alive. OpenStreetMap alone gives an odd selection.
+  Where there never was a mine, use the harbours where coal and ore were landed, so that power stations and steelworks still get
+  their cargo, and tell the person that you did.
 - **Character of each part.** A plain that is all farms should be mostly farms, and a small coalfield should not get
   every spare mine. `industries: areas:` does this.
 - **Mountains.** The snow, rock and terrain numbers must fit the area; see "Tuning" below.
+- **Land below sea level.** If `draft` prints a line that starts with `sea:`, polders would be under water: set `sea:` in `region.yaml`
+  (`references/region-yaml.md`, Sea). Then look for dikes, canals and straits that are too thin for the data, and name them there.
 - **Rivers.** Which one is the big one? Which should be wider? Read what the draft prints about rivers, and act on every line that
   starts with `rivers:`. Wide rivers are drawn level from end to end, so one that falls far must be wide only in its lowest part
   (`references/region-yaml.md`, Rivers).
@@ -192,6 +197,10 @@ decides.
 
 Change one group of numbers at a time and build again; it is quick.
 
+**Small areas.** The numbers above are for 0.5 km per tile. `regions/netherlands/` works well at 0.2 km with `metres_per_level: 12` (hills
+as steep as 30 at 0.5 km), `smooth: 1.5`, 46 towns with `spacing: 17`, and `biggest: 9000`, since cities take up more tiles. Name small rivers
+and canals yourself: the program finds only rivers over 50 km, whatever `min_km` says.
+
 ## Good habits
 
 - Work from the repository root. Read `docs/how-it-works.md` before changing code. Run
@@ -211,4 +220,4 @@ Change one group of numbers at a time and build again; it is quick.
 - `references/troubleshooting.md`: messages of draft and build, and problems in the game.
 - `references/sharing.md`: installing, the zip, licenses, the online library.
 - `regions/hungary/` is a full example with everything in it, `regions/slovenia/` a smaller one with the
-  sea, high mountains, and a graphics file of its own.
+  sea, high mountains, and a graphics file of its own, `regions/netherlands/` a small flat area with land below sea level, dikes and canals.

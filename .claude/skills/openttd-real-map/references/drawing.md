@@ -26,7 +26,8 @@ Contents: [The region's own file](#the-regions-own-file), [Landmarks](#landmarks
 Quickest way: copy from `newgrf/regions/slovenia.py`, which has seven landmarks, three towers and five covers.
 
 **How to study a building.** Read its Wikipedia article for height, shape, material and colour, and look at the article's picture (one
-polite request for all of them: `action=query&prop=pageimages&titles=A|B|C`). Write down the three things that make it special
+polite request for all of them: `action=query&prop=pageimages&titles=A|B|C`). Ask the Wikipedia of the country too, with the local names: it
+has many buildings that the English one lacks. Write down the three things that make it special
 before drawing. If you cannot find out how something looks, say so, and use a ready design or leave it out. Do not make it up.
 
 ## Landmarks
@@ -104,7 +105,10 @@ lines at outlines and under eaves, a light corner where two walls meet, a little
 - Small things on open ground (a well, cattle) vanish unless they are larger than life and stand on ground of another
   colour. Put bare soil or darker grass under them.
 - Rock under a castle: fine speckles, not large blotches, which look like camouflage.
-- Colours are matched to the game's 256. Avoid pale, washed-out ones.
+- Colours are matched to the game's 256. Avoid pale, washed-out ones. There are few purples: a muted one, as for heather, turns grey, so take
+  a strong one such as (140, 72, 140).
+- A surface of your own, put into `c.parts` point by point (a sail), needs a point at least every 1/8 pixel, about 0.03 units along x or y and
+  0.08 in z. With fewer, it vanishes or shows only in part.
 
 ## Changing a file later
 

@@ -60,7 +60,8 @@ Canals are not among the rivers by themselves: name them under `rivers: also:`. 
 From OpenStreetMap, which knows rivers by their local name (`Tisza`, `Сава-Sava`). A name that does not exist gives an
 error.
 
-- `min_km`: shorter rivers are left out. 90 for a large map, 60 for 512 tiles.
+- `min_km`: shorter rivers are left out. 90 for a large map, 60 for 512 tiles. Rivers under 50 km and canals are never found by
+  themselves: name them under `also:`, or under `arms:` if they run close beside a bigger one.
 - `wide_from`: share of open water along a river from which it is drawn three tiles wide. **A wide river lies level from end to
   end**, at the height of its lowest place, and pulls lakes on its way down with it. Right for the Danube in Hungary, wrong for the Rhine
   between Lake Constance and Mannheim, which would run in a trench. `draft` and `build` say so (`... is wide and falls ...`). Then
