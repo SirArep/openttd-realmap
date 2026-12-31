@@ -7,6 +7,8 @@
 | `towns: 40/42 placed` | The land is too steep or wet there. Raise `smooth` or `metres_per_level`, or drop the town |
 | `apart: Villach` | No road can reach it. Usually terrain too steep: `metres_per_level: 45`, `smooth: 1.0`. Next, too few bridges on a river around it. A town behind an estuary or at the edge, whose real road leaves the map, stays apart: move the centre, `skip:` it, or accept it and say so |
 | `river system near ... does not reach the map edge` | Normal where a river ends in the sea, a lake or underground. Otherwise `skip:` it or lower `min_km` |
+| `rivers: X is wide and falls 170 m` | It would lie in a trench, as wide rivers are drawn level. `wide_from: 2`, and `two_wide:` from where the valley gets flat. Harmless for a short river at the edge |
+| `rivers: X is a part of Y` | OpenStreetMap lists a section once more. `skip: [X]` |
 | `no room for X on its real side of the river` | It was put on the other bank. Look at it. A tiny stream does not matter; a big river does |
 | `no such place in the region` | Name in `always:` as GeoNames writes it, or it is off the map. Try it without accents, or in English |
 | `no river called X` | OpenStreetMap writes it differently, often in two languages |
@@ -25,7 +27,8 @@
 - **An industry or tower inside the city, or on the wrong side of it:** places near a city follow the drawn city. Run
   `resite`, or set `tile:`.
 - **A landmark or tower is missing:** the report names it after "no room for". Give it `high: true` on a mountain, move `at:` a
-  little, or set `tile:`. If it is there but hidden, look for trees or a town name in front of it.
+  little, or set `tile:`. If it is there but hidden, look for trees, tall houses or a town name in front of it ("In a city" in
+  `drawing.md`). `look` finds it by its name.
 - **Few tiles of a landscape:** its places are wooded, too high for `below:`, or OpenStreetMap does not have it there.
 - **Too much forest or a grey-green mountain range:** `surface:`.
 

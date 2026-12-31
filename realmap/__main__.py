@@ -48,6 +48,8 @@ def layers(region: Region, towns: list[dict]):
     c = region.config
     metres, cover = cached(region, "elevation", elevation.load), cached(region, "landcover", landcover.load, list(landcover.CLASSES))
     found = waterways.rivers(region)
+    for line in rivers.doubts(region, metres, cover["water"], found):
+        print(f"rivers: {line}")
     room = [(t["tile"], t["population"]) for t in towns]
 
     def carve(_):
@@ -269,6 +271,12 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
     kinds = savegame.tile_types(savegame.Savegame.load(bare).tiles())
     homeless += [m["name"] for m in b.landmarks if kinds[m["at"][1], m["at"][0]] != savegame.TT_OBJECT]
     print(f"landmarks: {len(c.get('landmarks') or {}) - len(homeless)}" + (f", no room for {', '.join(homeless)}" if homeless else ""))
+    famed = {**{m["name"]: m["at"] for m in b.landmarks if m["name"] not in homeless},
+             **{t["name"]: t["at"] for t in report.towers if t["name"] in ((c.get("towers") or {}).get("known") or {})}}
+    famed = {n: [int(v) for v in at] for n, at in famed.items()}
+    (out / f"places{end}.json").write_text(json.dumps(famed, ensure_ascii=False), encoding="utf-8")  # for look
+    if famed:
+        print("  at: " + "; ".join(f"{n} {x},{y}" for n, (x, y) in famed.items()))
     print(f"bridges: {len(report.bridges)}, radio towers: {len(report.towers)} of {len(b.towers)}")
     if c.get("roads"):
         add_roads(region, bare, scn, here, sites_for_bridges, cover, water, works[0])
@@ -347,16 +355,20 @@ def cmd_look(region: Region, args) -> None:
     scn = ROOT / "build" / region.key / f"{region.key}{args.map}.scn"
     save = savegame.Savegame.load(scn)
     towns = {t["name"]: (t["xy"] % save.size[0], t["xy"] // save.size[0]) for t in save.table("CITY").values()}
+    famed = scn.parent / f"places{args.map.removesuffix('-roads')}.json"
+    famed = json.loads(famed.read_text(encoding="utf-8")) if famed.exists() else {}
     spots = []
-    for text in args.places:  # a town, "x,y" in tiles, or "lon;lat"
+    for text in args.places:  # a town, a landmark or famous tower, "x,y" in tiles, or "lon;lat"
         if text in towns:
             spots.append(towns[text])
+        elif text in famed:
+            spots.append(tuple(famed[text]))
         elif ";" in text:
             spots.append(tuple(map(int, region.to_tile(*map(float, text.split(";"))))))
         elif text.replace(",", "").isdigit() and text.count(",") == 1:
             spots.append(tuple(map(int, text.split(","))))
         else:
-            sys.exit(f"no town called {text}; or give x,y in tiles or lon;lat in degrees")
+            sys.exit(f"no town, landmark or famous tower called {text}; or give x,y in tiles or lon;lat in degrees")
     out = Path(args.out or scn.parent / "look.png").resolve()
     screenshot.sheet(scn, scn.parent / "look", spots, args.zoom, out)
     print("\n".join([f"{out}", *(f"  {t}: tile {x},{y}" for t, (x, y) in zip(args.places, spots))]))
@@ -396,10 +408,10 @@ def main() -> None:
     s.set_defaults(run=cmd_new, region=None)
     s = sub.add_parser("look")
     s.add_argument("region")
-    s.add_argument("places", nargs="+", help='towns, tiles "x,y", or "lon;lat"')
+    s.add_argument("places", nargs="+", help='towns, landmarks and famous towers by name, tiles "x,y", or "lon;lat"')
     s.add_argument("--map", default="", choices=("", "-roads", "-rail", "-rail-roads"))
     s.add_argument("--zoom", type=int, default=0, help="0 normal size, 1 half, 2 a quarter")
-    s.add_argument("--out")
+    s.add_argument("--out", help="picture to write, ending in .png")
     s.set_defaults(run=cmd_look)
     for name, f in (("drawings", cmd_drawings), ("draft", cmd_draft), ("resite", cmd_resite), ("build", cmd_build), ("finish", cmd_finish)):
         s = sub.add_parser(name)

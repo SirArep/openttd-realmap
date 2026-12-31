@@ -22,6 +22,7 @@ from shapely.ops import linemerge
 
 from .terrain import limit_slopes
 
+FALL = 3  # levels that a wide river may fall on the map before doubts() speaks up
 NEAR = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
@@ -284,6 +285,35 @@ def build(region, heights, metres, cover, found, named_lakes):
         print(f"river system near {lat:.2f} N {lon:.2f} E does not reach the map edge")
     heights, water = net.carve(heights, metres, lake)
     return heights, water | pools(heights, cover["marsh"], region.config["seed"]), np.array(courses)
+
+
+def doubts(region, metres, water, found) -> list[str]:
+    """What to look at in the settings: wide rivers that fall far, as they are drawn level, and rivers that are listed twice.
+
+    water: share of open water; found: as from waterways.rivers().
+    """
+    c, step, out = region.config["rivers"], region.config["terrain"].get("metres_per_level", 40), []
+    low = ndi.minimum_filter(metres, 3)
+    for r in found:
+        g, locks = r["geometry"], sum(d["river"] == r["name"] for d in (region.config.get("dams") or {}).values())
+        for o in found:
+            if o["km"] > r["km"] and np.mean([o["geometry"].distance(g.interpolate(d)) for d in np.arange(0, g.length, 5)]) < 1.5:
+                out.append(f"{r['name']} is a part of {o['name']}, listed once more: put it under rivers: skip:")
+                break
+        p = np.array([g.interpolate(d).coords[0] for d in np.arange(0, g.length, 3)]).astype(int)
+        p = p[((p >= 0) & (p < np.array(metres.shape)[::-1])).all(1)]
+        start = (c.get("two_wide") or {}).get(r["name"])
+        if len(p) < 2 or start is None and (r.get("arm") or _fill(g, water) < c["wide_from"]):
+            continue
+        z = low[p[:, 1], p[:, 0]]
+        if start is not None and _fill(g, water) < c["wide_from"]:  # wide from there on only
+            z, p = (z, p) if z[0] >= z[-1] else (z[::-1], p[::-1])
+            z = z[np.hypot(*(p[:, ::-1] - np.array(region.to_tile(*start))).T).argmin():]
+        fall = float(z.max() - z.min())
+        if fall > (FALL + locks) * step:
+            out.append(f"{r['name']} is wide and falls {fall:.0f} m, but wide rivers are drawn level: it will lie up to {fall / step:.0f} levels deep. "
+                       "Raise wide_from: and give the lower part alone two_wide:")
+    return out
 
 
 def pools(h, marsh, seed=0, share=0.45) -> np.ndarray:

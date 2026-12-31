@@ -62,6 +62,8 @@ This is where a generated map becomes a good one. Read `plan.yaml` and use what 
 
 - **Towns.** Is anything important missing, or present that should not be? GeoNames has mistakes: a village with the
   people of a whole municipality, or suburbs as towns. Fix them with `always:`, `skip:` and `names:` in `region.yaml`.
+  Around a very big city, suburbs crowd out the towns that people miss elsewhere. A metropolis on the very corner of the map is
+  better skipped.
 - **Names** as written where the town is (Wien, Košice, Timișoara), unless the person wants otherwise. GeoNames has some
   in English or without accents.
 - **Industries.** Write `sites.yaml`: 20 to 60 real places from general knowledge, historical ones included. Mines and
@@ -69,7 +71,9 @@ This is where a generated map becomes a good one. Read `plan.yaml` and use what 
 - **Character of each part.** A plain that is all farms should be mostly farms, and a small coalfield should not get
   every spare mine. `industries: areas:` does this.
 - **Mountains.** The snow, rock and terrain numbers must fit the area; see "Tuning" below.
-- **Rivers.** Which one is the big one? Which should be wider? Read what the draft prints about rivers.
+- **Rivers.** Which one is the big one? Which should be wider? Read what the draft prints about rivers, and act on every line that
+  starts with `rivers:`. Wide rivers are drawn level from end to end, so one that falls far must be wide only in its lowest part
+  (`references/region-yaml.md`, Rivers).
 - **What is drawn already.** Vineyards, reeds, steppe and mountain pastures are only settings (`landscape:`): use them where they
   are real, on the whole map. Name the famous towers under `towers: known:`. If a ready landmark lies on the map
   (`realmap/landmarks.py`: Budapest, Vienna, Bratislava, Kraków, Graz and others), put it in.
@@ -135,7 +139,9 @@ that you will draw these, and go on; they can strike or add as they like. Take:
 .venv/bin/python -m realmap build slovenia             # with landmarks:, towers: known: and landscape: own: in region.yaml
 ```
 
-Then look at **every one of them in the game**, beside the game's houses, and show the person. `regions/slovenia/` with
+Then look at **every one of them in the game**, beside the game's houses, and show the person. The build report says where each
+landmark and famous tower stands, and `look` takes their names: `look slovenia "Blejski otok" Sljeme --map=-roads`. In big cities,
+houses may hide them; `references/drawing.md` tells where to put them instead. Look again after every build, as towns grow differently. `regions/slovenia/` with
 `newgrf/regions/slovenia.py` is a full example of all three kinds.
 
 ### 7. Improve in rounds
@@ -180,6 +186,7 @@ decides.
   can climb: use 45 or so, with `smooth: 1.0`. Towns that "stay apart" in the report are the sign.
 - `surface:` The tree line and the snow line differ: about 1,350 m for first snow suits the Tatras, 1,700 m the
   south-eastern Alps, less further north. Bare green mountains or a white country both mean these are wrong.
+- `terrain: max_level`. Mountains higher than `max_level` times `metres_per_level` above the lowest land come out cut off flat.
 - `rivers: min_km`. Too low gives a tangle of blue lines, too high leaves towns without their river.
 - `towns: count` and `spacing`, if names overlap or the map feels empty.
 

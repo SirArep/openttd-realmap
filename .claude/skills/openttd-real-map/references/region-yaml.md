@@ -22,7 +22,8 @@ Contents: [Map](#map), [Terrain](#terrain), [Surface](#surface), [Rivers](#river
 - `metres_per_level`: height of one step. 30 for hills and plains, 45 for high mountains at 0.5 km per tile. With larger
   tiles use more (about 45 for 1 km), to keep slopes alike.
 - `smooth`: blurs the terrain by so many tiles. 0.6 keeps shapes, 1.0 gives more building land.
-- `max_level`: up to 255 in the game; 90 is plenty.
+- `max_level`: up to 255 in the game. 90 levels of 30 m are 2,700 m, which is plenty; with fewer metres per level, or high Alps on
+  the map, raise it, or the peaks are cut off flat.
 - `terrain_by_hand: {Name: [x, y, level]}` raises a small hill that is too narrow for the data, such as the one with the
   castle or the transmitter. `[x, y, level, x2, y2]` gives it a long top. Check it against the real height first: level 1
   is the lowest land of the map, and each level is `metres_per_level` higher.
@@ -43,9 +44,15 @@ From OpenStreetMap, which knows rivers by their local name (`Tisza`, `Сава-S
 error.
 
 - `min_km`: shorter rivers are left out. 90 for a large map, 60 for 512 tiles.
-- `wide_from`: share of open water along a river from which it is drawn three tiles wide.
-- `two_wide: {Tisza: [21.41, 48.12]}`: two tiles wide from there to its mouth. For the second river of the country.
-- `also: [Name]`: shorter ones wanted anyway. `skip: [Name]`: those that end in nothing.
+- `wide_from`: share of open water along a river from which it is drawn three tiles wide. **A wide river lies level from end to
+  end**, at the height of its lowest place, and pulls lakes on its way down with it. Right for the Danube in Hungary, wrong for the Rhine
+  between Lake Constance and Mannheim, which would run in a trench. `draft` and `build` say so (`... is wide and falls ...`). Then
+  set `wide_from: 2`, so that no river gets wide by itself, and widen the lower part with `two_wide:`.
+- `two_wide: {Tisza: [21.41, 48.12]}`: two tiles wide from there to its mouth. For the second river of the country,
+  or for the lower part of one that falls far: `{Rhein: [7.80, 48.52]}`, from above Strasbourg on. That part is drawn level, too, so start where the
+  valley gets flat; one of the `dams:` gives one level more. Narrow parts slope as they should.
+- `also: [Name]`: shorter ones wanted anyway. `skip: [Name]`: those that end in nothing,
+  and parts of a river that OpenStreetMap lists once more under a name of their own (`Oberrhein` beside `Rhein`); `draft` names them.
 - `arms: [Name]`: a side arm kept apart, so that the island between shows.
 
 A map with too many rivers is tiresome to build on. If in doubt leave the small ones out.
@@ -67,6 +74,7 @@ its type: `bridges: {Margit híd: arch}`. Words: `beam`, `arch`, `suspension`, `
 - `count`, `spacing` (tiles), `biggest` (people in the game's largest city), `exponent` (0.6; lower makes small towns
   closer in size to big ones), `city_from` (real people; cities grow twice as fast).
 - `always: {Village: 250}`: on the map whatever its size, with this many people in the game.
+- `biggest` is for the largest city around, even if it is under `skip:`. Without that city, raise the number until the next ones fit.
 - `skip: [Name]`: leave out. `names: {Vienna: Wien}`: rename; other settings use the new name.
 
 For the largest city, 12,000 on 1024 tiles and 7,000 on 512 look right. Much more and it swallows its surroundings.
@@ -127,7 +135,7 @@ A design without `slopes: true` in its list needs level ground.
 ## Landmarks and towers
 
 - `landmarks: {Name: {at: [lon, lat], design: spis, high: true}}`. `high` looks for the highest place around; `tile: [x, y]`
-  puts it by hand. Designs are those of the region's own file and, for everybody, those in `realmap/landmarks.py`. Each is one
+  puts it by hand, as in a city whose name or houses hide it (`drawing.md`). Designs are those of the region's own file and, for everybody, those in `realmap/landmarks.py`. Each is one
   real building, so use them only for that one.
 - `towers: {least: 60, apart: 10, known: {Name: {at: [...], design: concrete}}}`. All others come from OpenStreetMap by
   height. Designs: `mast` (the game's own), `lattice`, `concrete`, `danube` (a slim tower with a revolving restaurant),

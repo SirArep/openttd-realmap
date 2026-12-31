@@ -83,3 +83,23 @@ def test_a_dry_flood_reservoir_is_no_lake(monkeypatch):
     wet[80:100, 80:90] = 1
     out = waterways.lakes(r, wet)
     assert out[90, 95] == 1 and out[30, 30] == 0
+
+
+def test_wide_rivers_that_fall_far_and_rivers_listed_twice_are_pointed_out():
+    settings = {"centre": [19, 47], "size": [128, 128], "km_per_tile": 0.5, "north": "top", "terrain": {"metres_per_level": 30}}
+    metres, water = np.tile(400.0 - 3 * np.arange(128)[:, None], (1, 128)), np.ones((128, 128))  # falls towards high x
+    whole = {"name": "Rhein", "km": 64, "geometry": LineString([(60, 0), (60, 127)]), "arms": []}
+    part = {"name": "Oberrhein", "km": 30, "geometry": LineString([(60, 60), (60, 120)]), "arms": []}
+
+    def doubts(found, **c):
+        return rivers.doubts(Region("test", {**settings, "rivers": {"wide_from": 2, **c}}), metres, water, found)
+
+    assert doubts([whole]) == []  # narrow
+    assert "falls" in doubts([whole], wide_from=0.8)[0]
+    (one,) = doubts([whole, part])
+    assert one.startswith("Oberrhein is a part of Rhein")
+    r = Region("test", settings)
+    lon, lat = r.to_lonlat(110, 60)
+    assert doubts([whole], two_wide={"Rhein": [float(lon), float(lat)]}) == []  # only the last, level part
+    lon, lat = r.to_lonlat(5, 60)
+    assert len(doubts([whole], two_wide={"Rhein": [float(lon), float(lat)]})) == 1
