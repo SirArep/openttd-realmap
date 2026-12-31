@@ -18,6 +18,9 @@
 | `no room for the radio tower X` | Fine, unless it is a famous one. Then give it a `tile:` |
 | `plots that could not be levelled` | Industries that may be missing. Move them in `plan.yaml` |
 | `no customer in reach` | Raise `longest_haul` or add a customer |
+| `settings that mean nothing: known (it belongs under towers:)` | A slip of the pen, or too little space before the line. Nothing would read it |
+| `ships: 59659 tiles of water in one piece: Lek; Amsterdam ...` | Ships reach all the rivers and towns named in one line. If a port and the sea are in two lines, something closes the way: a slope without a lock (`dams:`), a beach, or a strait too thin for the data (`sea: channels:`) |
+| `ships: X is closed` | A gap in a dike with a beach or land across it. Move its point by a tile or two |
 | `flaws in 10 tries` | Lower is better. Only compare builds of the same region |
 
 ## The map looks wrong

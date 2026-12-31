@@ -41,8 +41,8 @@ water, and only open water that is joined to the sea becomes sea. All land lies 
 
 - `dikes: {Markerwaarddijk: 2}`: a strip of land through the water, so many tiles wide, too thin for the data. The name is that of its
   road in OpenStreetMap; or give points: `{wide: 2, along: [[lon, lat], ...]}`.
-- `gaps: {Houtribsluizen: [lon, lat]}`: where ships pass a dike. Main roads get a bridge there. Look at it from close up: the water must be
-  open on both sides, and a beach across it closes the way. Move the point by a tile or two if so.
+- `gaps: {Houtribsluizen: [lon, lat]}`: where ships pass a dike. Main roads get a bridge there. The water must be
+  open on both sides, as a beach across it closes the way; the build report says so (`ships: ... is closed`). Then move the point by a tile or two.
 - `channels: {Noordzeekanaal: 3}`: dug at sea level, so that ships get in without locks. Given like the dikes. Also for narrow straits.
 - `bridges: {Hollandse Brug: [lon, lat]}`: where main roads may cross the sea, up to 7 tiles of water. Elsewhere they only cross rivers.
 

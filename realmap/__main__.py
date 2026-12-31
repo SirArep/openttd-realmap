@@ -15,7 +15,7 @@ import numpy as np
 from scipy.ndimage import binary_dilation
 
 from . import (banks, dams, drawings, engine, industries, landmarks, landscape, package, plan, preview, railland, riverfront, rivers, roads, savegame,
-               screenshot, sea, start, terrain, towers)
+               screenshot, sea, ships, start, terrain, towers)
 from .nearby import Nearby
 from .region import ROOT, Region
 from .sources.download import CACHE
@@ -280,7 +280,8 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
     for t in b.towers:
         if t["tile"] not in {p["tile"] for p in report.towers}:
             print(f"  no room for the radio tower {t['name'] or t['tile']}")
-    kinds = savegame.tile_types(savegame.Savegame.load(bare).tiles())
+    tiles = savegame.Savegame.load(bare).tiles()
+    kinds = savegame.tile_types(tiles)
     homeless += [m["name"] for m in b.landmarks if kinds[m["at"][1], m["at"][0]] != savegame.TT_OBJECT]
     print(f"landmarks: {len(c.get('landmarks') or {}) - len(homeless)}" + (f", no room for {', '.join(homeless)}" if homeless else ""))
     famed = {**{m["name"]: m["at"] for m in b.landmarks if m["name"] not in homeless},
@@ -289,6 +290,9 @@ def build_map(region: Region, end: str, reserve: bool) -> None:
     (out / f"places{end}.json").write_text(json.dumps(famed, ensure_ascii=False), encoding="utf-8")  # for look
     if famed:
         print("  at: " + "; ".join(f"{n} {x},{y}" for n, (x, y) in famed.items()))
+    gaps = {n: tuple(map(int, region.to_tile(*at))) for n, at in ((c.get("sea") or {}).get("gaps") or {}).items()}
+    for line in ships.report(ships.waters(tiles), {n: course.p for n, course in nearby.drawn.items()}, {t["name"]: t["tile"] for t in here}, gaps):
+        print(f"ships: {line}")
     print(f"bridges: {len(report.bridges)}, radio towers: {len(report.towers)} of {len(b.towers)}")
     if c.get("roads"):
         add_roads(region, bare, scn, here, sites_for_bridges, cover, water, works[0])

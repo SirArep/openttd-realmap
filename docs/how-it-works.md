@@ -88,6 +88,9 @@ map you like.
    towns and builds the industries.
 4. Python adds forests, then removes the builder script.
 
+Settings that nothing reads stop every command with a message; a new one goes into `SETTINGS` in `realmap/region.py` too. `realmap/ships.py`
+finds which waters of the finished map are joined for ships.
+
 ## Packages
 
 `python -m realmap package <region>` makes the zip for friends. `python -m realmap package hungary --library` puts one zip file per package into `build/publish/`, with `LISTING.txt`: what
